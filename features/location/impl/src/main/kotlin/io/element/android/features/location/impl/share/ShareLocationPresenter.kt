@@ -24,7 +24,7 @@ import im.vector.app.features.analytics.plan.Composer
 import io.element.android.features.location.api.LocationService
 import io.element.android.features.location.api.live.ActiveLiveLocationShareManager
 import io.element.android.features.location.impl.common.LocationConstraintsCheck
-import io.element.android.features.location.impl.common.MapDefaults
+import io.element.android.features.location.impl.common.LocationDefaults
 import io.element.android.features.location.impl.common.SendLiveLocationPermissions
 import io.element.android.features.location.impl.common.actions.LocationActions
 import io.element.android.features.location.impl.common.checkLocationConstraints
@@ -78,12 +78,11 @@ class ShareLocationPresenter(
         fun create(timelineMode: Timeline.Mode): ShareLocationPresenter
     }
 
-    private val permissionsPresenter = permissionsPresenterFactory.create(MapDefaults.permissions)
+    private val permissionsPresenter = permissionsPresenterFactory.create(LocationDefaults.permissions)
 
     @Composable
     override fun present(): ShareLocationState {
         val permissionsState: PermissionsState = permissionsPresenter.present()
-        var trackUserPosition: Boolean by remember { mutableStateOf(permissionsState.isAnyGranted && locationActions.isLocationEnabled()) }
         val appName by remember { derivedStateOf { buildMeta.applicationName } }
         var dialogState: ShareLocationState.Dialog by remember {
             mutableStateOf(ShareLocationState.Dialog.None)
@@ -108,7 +107,6 @@ class ShareLocationPresenter(
             if (locationConstraints is LocationConstraintsCheck.PermissionShouldBeRequested) {
                 permissionsState.eventSink(PermissionsEvent.RequestPermissions)
             }
-            trackUserPosition = locationConstraints is LocationConstraintsCheck.Success
             dialogState = ShareLocationState.Dialog.Constraints(locationConstraints.toDialogState())
         }
 
@@ -158,8 +156,6 @@ class ShareLocationPresenter(
                 is ShareLocationEvent.ShareStaticLocation -> scope.launch {
                     shareStaticLocation(event)
                 }
-                ShareLocationEvent.StartTrackingUserLocation -> checkLocationConstraints()
-                ShareLocationEvent.StopTrackingUserLocation -> trackUserPosition = false
                 ShareLocationEvent.DismissDialog -> {
                     pendingLiveLocationShare = false
                     dialogState = ShareLocationState.Dialog.None
@@ -203,7 +199,6 @@ class ShareLocationPresenter(
             mapTilerConfig = mapTilerConfig,
             currentUser = currentUser,
             dialogState = dialogState,
-            trackUserLocation = trackUserPosition,
             userLocationState = userLocationState,
             canShareLiveLocation = timelineMode.canShareLiveLocation(),
             appName = appName,
@@ -221,7 +216,7 @@ class ShareLocationPresenter(
                 body = generateBody(geoUri),
                 geoUri = geoUri,
                 description = null,
-                zoomLevel = MapDefaults.DEFAULT_ZOOM.toInt(),
+                zoomLevel = LocationDefaults.DEFAULT_ZOOM.toInt(),
                 assetType = if (event.isPinned) AssetType.PIN else AssetType.SENDER,
                 inReplyToEventId = inReplyToEventId,
             )

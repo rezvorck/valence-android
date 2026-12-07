@@ -48,7 +48,6 @@ fun Project.configureCommonQualityChecks() {
         config.from(isolated.rootProject.projectDirectory.file("tools/detekt/detekt.yml"))
     }
     dependencies.add("detektPlugins", catalog.detekt.compose.rules)
-    dependencies.add("detektPlugins", dependencies.project(mapOf("path" to ":tests:detekt-rules")))
 
     tasks.withType<Detekt>().configureEach {
         exclude("io/element/android/tests/konsist/failures/**")
@@ -75,7 +74,7 @@ fun Project.configureCommonQualityChecks() {
         detektFull.configure { dependsOn(tasks.named { it in names }) }
     }
     pluginManager.withPlugin("com.android.application") {
-        dependOnDetektTasks("detektGplayDebug", "detektGplayDebugUnitTest")
+        dependOnDetektTasks("detektDebug", "detektDebugUnitTest")
     }
     pluginManager.withPlugin("com.android.library") {
         dependOnDetektTasks("detektDebug", "detektDebugUnitTest")

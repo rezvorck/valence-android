@@ -491,4 +491,21 @@
   <string name="screen_room_title">"Чат"</string>
   <string name="screen_space_list_parent_space">"%1$s пространство"</string>
   <string name="test_language_identifier">"ru"</string>
+  <string name="a11y_active">"Активно"</string>
+  <string name="a11y_inactive">"Неактивно"</string>
+  <string name="a11y_state_collapsed">"Свёрнуто"</string>
+  <string name="a11y_state_expanded">"Развёрнуто"</string>
+  <string name="action_clear_all">"Очистить всё"</string>
+  <string name="action_got_it">"Понятно"</string>
+  <string name="common_chats">"Чаты"</string>
+  <string name="common_forward_to">"Переслать в"</string>
+  <string name="common_header_rooms">"Комнаты"</string>
+  <string name="common_no_results_for">"Нет результатов для «%1$s». Попробуйте другой запрос."</string>
+  <string name="common_results_for">"Результаты для «%1$s»"</string>
+  <string name="common_signed_in">"Вход выполнен"</string>
+  <string name="common_spoiler">"Спойлер"</string>
+  <string name="error_camera_unavailable">"Камера недоступна"</string>
+  <string name="screen_room_image_packs_title">"Эмодзи и стикеры"</string>
+  <string name="screen_room_image_packs_usage_emoji">"Эмодзи"</string>
+  <string name="screen_room_image_packs_usage_stickers">"Стикеры"</string>
 </resources>

@@ -99,6 +99,13 @@ fun BugReportView(
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))
+            PreferenceRow {
+                Text(
+                    text = stringResource(id = R.string.screen_bug_report_destination),
+                    style = ElementTheme.typography.fontBodySmRegular,
+                    color = ElementTheme.colors.textSecondary,
+                )
+            }
             PreferenceDivider()
             ListItem(
                 content = {

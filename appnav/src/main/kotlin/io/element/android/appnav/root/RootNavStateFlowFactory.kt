@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onEach
 
-private const val SAVE_INSTANCE_KEY = "io.element.android.x.RootNavStateFlowFactory.SAVE_INSTANCE_KEY"
+private const val SAVE_INSTANCE_KEY = "ru.rezvorck.valence.RootNavStateFlowFactory.SAVE_INSTANCE_KEY"
 
 /**
  * This class is responsible for creating a flow of [RootNavState].

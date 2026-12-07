@@ -28,12 +28,10 @@ class LabsPresenterTest {
         val availableFeatures = listOf(
             FakeFeature(
                 key = "feature_1",
-                title = "Feature 1",
                 isInLabs = true,
             ),
             FakeFeature(
                 key = "feature_2",
-                title = "Feature 3",
                 isInLabs = true,
             )
         )
@@ -58,7 +56,6 @@ class LabsPresenterTest {
         val availableFeatures = listOf(
             FakeFeature(
                 key = "feature_1",
-                title = "Feature 1",
                 isInLabs = true,
             ),
         )
@@ -83,7 +80,6 @@ class LabsPresenterTest {
         val availableFeatures = listOf(
             FakeFeature(
                 key = FeatureFlags.Threads.key,
-                title = "Threads",
                 isInLabs = true,
             ),
         )

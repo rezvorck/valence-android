@@ -44,19 +44,6 @@ class ShareLocationViewTest : RobolectricTest() {
     }
 
     @Test
-    fun `test fab click`() = runAndroidComposeUiTest {
-        val eventsRecorder = EventsRecorder<ShareLocationEvent>()
-        setShareLocationView(
-            aShareLocationState(
-                eventSink = eventsRecorder
-            ),
-            navigateUp = EnsureNeverCalled(),
-        )
-        onNodeWithTag(TestTags.floatingActionButton.value).performClick()
-        eventsRecorder.assertSingle(ShareLocationEvent.StartTrackingUserLocation)
-    }
-
-    @Test
     fun `when permission denied is displayed user can open the settings`() = runAndroidComposeUiTest {
         val eventsRecorder = EventsRecorder<ShareLocationEvent>()
         setShareLocationView(

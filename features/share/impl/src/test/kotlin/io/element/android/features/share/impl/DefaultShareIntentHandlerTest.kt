@@ -297,7 +297,7 @@ class DefaultShareIntentHandlerTest : RobolectricTest() {
     }
 
     private companion object {
-        const val A_PACKAGE_NAME = "io.element.android.x"
-        const val AN_ACTIVITY_NAME = "io.element.android.x.MainActivity"
+        const val A_PACKAGE_NAME = "ru.rezvorck.valence"
+        const val AN_ACTIVITY_NAME = "ru.rezvorck.valence.MainActivity"
     }
 }

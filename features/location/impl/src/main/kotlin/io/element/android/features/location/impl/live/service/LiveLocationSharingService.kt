@@ -1,5 +1,6 @@
 /*
- * Copyright (c) 2026 Element Creations Ltd.
+ * Copyright (c) 2025 Element Creations Ltd.
+ * Copyright 2023-2025 New Vector Ltd.
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial.
  * Please see LICENSE files in the repository root for full details.
@@ -14,6 +15,8 @@ import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import dev.zacsweers.metro.Inject
+import io.element.android.features.location.impl.common.userlocation.LocationEvent
+import io.element.android.features.location.impl.common.userlocation.LocationRequest
 import io.element.android.features.location.impl.common.userlocation.createLocationProvider
 import io.element.android.features.location.impl.di.LocationBindings
 import io.element.android.features.location.impl.live.notification.LiveLocationSharingNotificationCreator
@@ -28,21 +31,13 @@ import io.element.android.libraries.push.api.notifications.NotificationIdProvide
 import io.element.android.services.appnavstate.api.AppForegroundStateService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import org.maplibre.compose.location.LocationAccuracy
-import org.maplibre.compose.location.LocationEvent
-import org.maplibre.compose.location.LocationRequest
-import org.maplibre.compose.location.LocationUnavailableReason
-import org.maplibre.spatialk.units.extensions.inMeters
-import org.maplibre.spatialk.units.extensions.meters
 import timber.log.Timber
 import kotlin.time.Duration.Companion.seconds
-import io.element.android.features.location.api.Location as ApiLocation
 
 private const val UPDATE_INTERVAL_IN_SECOND = 10
 
@@ -59,7 +54,6 @@ class LiveLocationSharingService : Service() {
 
     override fun onBind(p0: Intent?): IBinder? = null
 
-    @OptIn(FlowPreview::class)
     @SuppressLint("InlinedApi")
     override fun onCreate() {
         super.onCreate()
@@ -88,46 +82,32 @@ class LiveLocationSharingService : Service() {
         }
     }
 
-    // LocationEvent and LocationUnavailableReason are kept open by the library with internal subtypes, so else branches are required
-    @Suppress("ElseCaseInsteadOfExhaustiveWhen")
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun startLocationUpdatesListener() {
         Timber.d("LiveLocationSharingService listening to location updates")
         val locationProvider = createLocationProvider(context = applicationContext)
         appPreferencesStore.getLiveLocationMinimumDistanceInMetersUpdateFlow()
             .flatMapLatest { minDistanceMeters ->
-                val locationRequest = LocationRequest {
-                    // High accuracy is required: with Balanced, some fused providers (e.g. microG) never enable
-                    // the GPS, so no location update is received when no network location is available.
-                    accuracy = LocationAccuracy.High
-                    minimumInterval = UPDATE_INTERVAL_IN_SECOND.seconds
-                    minimumDistance = minDistanceMeters.meters
-                }
-                locationProvider.updates(locationRequest)
+                locationProvider.updates(
+                    LocationRequest(
+                        minimumInterval = UPDATE_INTERVAL_IN_SECOND.seconds,
+                        minimumDistanceMeters = minDistanceMeters.toDouble(),
+                        highAccuracy = true,
+                    )
+                )
             }
             .onEach { locationEvent ->
                 when (locationEvent) {
-                    is LocationEvent.Update -> {
-                        val location = ApiLocation(
-                            lat = locationEvent.measurement.position.latitude,
-                            lon = locationEvent.measurement.position.longitude,
-                            accuracy = locationEvent.measurement.horizontalAccuracy?.inMeters?.toFloat(),
-                        )
-                        coordinator.dispatch(location)
-                    }
+                    is LocationEvent.Update -> coordinator.dispatch(locationEvent.location)
                     is LocationEvent.Unavailable -> {
                         when (locationEvent.reason) {
-                            LocationUnavailableReason.ServicesDisabled,
-                            LocationUnavailableReason.TemporarilyUnavailable -> Unit
-                            LocationUnavailableReason.Unsupported,
-                            LocationUnavailableReason.PermissionDenied,
-                            // The provider has no classification for the failure, it is unexpected.
-                            null -> coordinator.dispatchUnrecoverableError()
-                            // Reasons added in a future library version: keep sharing rather than hard failing.
-                            else -> Timber.w("Unhandled location unavailable reason: ${locationEvent.reason}")
+                            LocationEvent.Reason.ServicesDisabled,
+                            LocationEvent.Reason.TemporarilyUnavailable -> Unit
+                            LocationEvent.Reason.Unsupported,
+                            LocationEvent.Reason.PermissionDenied,
+                            LocationEvent.Reason.Unknown -> coordinator.dispatchUnrecoverableError()
                         }
                     }
-                    else -> Timber.w("Unhandled location event: $locationEvent")
                 }
             }
             .launchIn(coroutineScope)

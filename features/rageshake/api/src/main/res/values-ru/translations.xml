@@ -5,4 +5,5 @@
   <string name="rageshake_detection_dialog_content">"Похоже, что Вы трясете телефон в раздражении. Хотите открыть экран сообщения об ошибке?"</string>
   <string name="settings_rageshake">"Встряхните"</string>
   <string name="settings_rageshake_detection_threshold">"Порог обнаружения"</string>
+  <string name="preference_rageshake_not_supported">"Встряхивание не поддерживается вашим устройством"</string>
 </resources>

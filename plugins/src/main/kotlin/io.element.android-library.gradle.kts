@@ -11,6 +11,7 @@
  */
 import extension.androidLibraryConfig
 import extension.commonDependencies
+import extension.configureSqlDelightCompat
 import extension.configureTestComponents
 import extension.setupKover
 import org.gradle.accessors.dm.LibrariesForLibs
@@ -42,6 +43,8 @@ kotlin {
 }
 
 setupKover()
+
+configureSqlDelightCompat()
 
 dependencies {
     commonDependencies(libs)

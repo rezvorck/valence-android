@@ -4,4 +4,5 @@
   <string name="screen_signed_out_reason_2">"Вы удалили сессию из другой сессии"</string>
   <string name="screen_signed_out_reason_3">"Администратор вашего сервера аннулировал ваш доступ"</string>
   <string name="screen_signed_out_title">"Вы вышли из системы"</string>
+  <string name="screen_signed_out_subtitle_v2">"Это устройство было удалено по одной из причин, перечисленных ниже. Войдите снова, чтобы подключить устройство к аккаунту."</string>
 </resources>

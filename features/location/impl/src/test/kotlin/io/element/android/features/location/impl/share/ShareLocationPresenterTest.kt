@@ -120,7 +120,6 @@ class ShareLocationPresenterTest {
         shareLocationPresenter.test {
             val state = awaitFirstItem()
             assertThat(state.mapTilerConfig).isNotNull()
-            assertThat(state.trackUserLocation).isTrue()
             assertThat(state.dialogState).isEqualTo(ShareLocationState.Dialog.Constraints(LocationConstraintsDialogState.None))
         }
     }
@@ -154,7 +153,6 @@ class ShareLocationPresenterTest {
             shareLocationPresenter.present()
         }.test {
             val initialState = awaitFirstItem()
-            assertThat(initialState.trackUserLocation).isTrue()
             assertThat(initialState.dialogState).isEqualTo(ShareLocationState.Dialog.Constraints(LocationConstraintsDialogState.None))
         }
     }
@@ -192,7 +190,6 @@ class ShareLocationPresenterTest {
             shareLocationPresenter.present()
         }.test {
             val initialState = awaitFirstItem()
-            assertThat(initialState.trackUserLocation).isFalse()
             assertThat(initialState.dialogState).isEqualTo(
                 ShareLocationState.Dialog.Constraints(LocationConstraintsDialogState.PermissionDenied)
             )
@@ -211,7 +208,6 @@ class ShareLocationPresenterTest {
 
         shareLocationPresenter.test {
             val initialState = awaitFirstItem()
-            assertThat(initialState.trackUserLocation).isFalse()
             assertThat(initialState.dialogState).isEqualTo(
                 ShareLocationState.Dialog.Constraints(LocationConstraintsDialogState.PermissionRationale)
             )
@@ -231,30 +227,9 @@ class ShareLocationPresenterTest {
 
         shareLocationPresenter.test {
             val initialState = awaitFirstItem()
-            assertThat(initialState.trackUserLocation).isFalse()
             assertThat(initialState.dialogState).isEqualTo(
                 ShareLocationState.Dialog.Constraints(LocationConstraintsDialogState.LocationServiceDisabled)
             )
-        }
-    }
-
-    @Test
-    fun `StopTrackingUserLocation event sets trackUserLocation to false`() = runTest {
-        val shareLocationPresenter = createShareLocationPresenter()
-        fakePermissionsPresenter.givenState(
-            aPermissionsState(
-                permissions = PermissionsState.Permissions.AllGranted,
-                shouldShowRationale = false,
-            )
-        )
-
-        shareLocationPresenter.test {
-            val initialState = awaitFirstItem()
-            assertThat(initialState.trackUserLocation).isTrue()
-
-            initialState.eventSink(ShareLocationEvent.StopTrackingUserLocation)
-            val stoppedState = awaitItem()
-            assertThat(stoppedState.trackUserLocation).isFalse()
         }
     }
 

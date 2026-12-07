@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.element.android.features.preferences.impl.R
 import io.element.android.libraries.designsystem.components.preferences.PreferencePage
 import io.element.android.libraries.designsystem.preview.ElementPreview
 import io.element.android.libraries.designsystem.preview.PreviewsDayNight
@@ -33,7 +35,7 @@ fun AppDeveloperSettingsPage(
         onBackClick = {
             onBackClick()
         },
-        title = "Application developer options",
+        title = stringResource(R.string.screen_advanced_settings_title),
     ) {
         AppDeveloperSettingsView(
             state = state,

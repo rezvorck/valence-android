@@ -24,6 +24,7 @@ import io.element.android.libraries.matrix.test.core.aBuildMeta
 import io.element.android.libraries.preferences.test.InMemoryAppPreferencesStore
 import io.element.android.libraries.ui.strings.CommonStrings
 import io.element.android.tests.testutils.WarmUpRule
+import io.element.android.services.toolbox.test.strings.FakeStringProvider
 import io.element.android.tests.testutils.lambda.lambdaRecorder
 import io.element.android.tests.testutils.lambda.value
 import io.element.android.tests.testutils.test
@@ -42,7 +43,6 @@ class AppDeveloperSettingsPresenterTest {
             listOf(
                 FakeFeature(
                     key = "feature_1",
-                    title = "Feature 1",
                     isInLabs = false,
                 )
             )
@@ -194,7 +194,6 @@ class AppDeveloperSettingsPresenterTest {
                 listOf(
                     FakeFeature(
                         key = "feature_1",
-                        title = "Feature 1",
                         isInLabs = false,
                     )
                 )
@@ -214,6 +213,7 @@ class AppDeveloperSettingsPresenterTest {
             ),
             clipboardHelper = clipboardHelper,
             toastHelper = toastHelper,
+            stringProvider = FakeStringProvider(),
         )
     }
 }

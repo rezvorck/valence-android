@@ -40,7 +40,6 @@ dependencies {
     // element-call carries the RTC core, where MatrixBackend lives, as an api dependency.
     implementation(platform("io.element.android:element-call-bom:$elementCallVersion"))
     implementation(libs.element.call.impl)
-    implementation(projects.features.callnative.api)
 
     implementation(projects.appconfig)
     implementation(projects.features.enterprise.api)

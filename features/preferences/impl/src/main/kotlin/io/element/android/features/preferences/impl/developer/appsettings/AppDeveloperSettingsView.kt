@@ -16,6 +16,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.annotation.StringRes
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import io.element.android.compound.theme.ElementTheme
@@ -46,7 +47,6 @@ fun AppDeveloperSettingsView(
     Column(
         modifier = modifier.fillMaxWidth(),
     ) {
-        // Note: this is OK to hardcode strings in this debug screen.
         ListItem(
             content = {
                 Text(text = stringResource(id = CommonStrings.action_view_source))
@@ -60,16 +60,16 @@ fun AppDeveloperSettingsView(
             onClick = { state.eventSink(AppDeveloperSettingsEvent.SetDeveloperModeEnabled(!state.isDeveloperModeEnabled)) }
         )
         PreferenceCategory(
-            title = "Feature flags",
+            title = stringResource(R.string.screen_advanced_settings_feature_flags_section_title),
             showTopDivider = false,
         ) {
             FeatureListContent(state)
         }
         ElementCallCategory(state = state)
-        PreferenceCategory(title = "Rust SDK") {
+        PreferenceCategory(title = stringResource(R.string.screen_advanced_settings_rust_sdk_section_title)) {
             PreferenceDropdown(
-                title = "Tracing log level",
-                supportingText = "Requires app reboot",
+                title = stringResource(R.string.screen_advanced_settings_tracing_log_level),
+                supportingText = stringResource(R.string.screen_advanced_settings_requires_app_reboot),
                 selectedOption = state.tracingLogLevel.dataOrNull(),
                 options = LogLevelItem.entries.toImmutableList(),
                 onSelectOption = { logLevel ->
@@ -77,16 +77,16 @@ fun AppDeveloperSettingsView(
                 }
             )
         }
-        PreferenceCategory(title = "Enable trace logs per SDK feature") {
+        PreferenceCategory(title = stringResource(R.string.screen_advanced_settings_trace_logs_section_title)) {
             Text(
-                text = "Requires app reboot",
+                text = stringResource(R.string.screen_advanced_settings_requires_app_reboot),
                 style = ElementTheme.typography.fontBodyMdRegular,
                 color = ElementTheme.colors.textSecondary,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
             )
             for (logPack in TraceLogPack.entries) {
                 PreferenceSwitch(
-                    title = logPack.title,
+                    title = stringResource(logPack.titleRes()),
                     isChecked = state.tracingLogPacks.contains(logPack),
                     onCheckedChange = { isChecked -> state.eventSink(AppDeveloperSettingsEvent.ToggleTracingLogPack(logPack, isChecked)) }
                 )
@@ -95,10 +95,10 @@ fun AppDeveloperSettingsView(
         RageshakePreferencesView(
             state = state.rageshakeState,
         )
-        PreferenceCategory(title = "Crash") {
+        PreferenceCategory(title = stringResource(R.string.screen_advanced_settings_crash_section_title)) {
             ListItem(
                 content = {
-                    Text("Crash the app 💥")
+                    Text(stringResource(R.string.screen_advanced_settings_crash_the_app))
                 },
                 onClick = { error("This crash is a test.") }
             )
@@ -117,25 +117,35 @@ private fun GitCategory(
     gitSha: String,
     onCopyToClipboard: (String) -> Unit,
 ) {
-    PreferenceCategory(title = "Git") {
+    PreferenceCategory(title = stringResource(R.string.screen_advanced_settings_git_section_title)) {
         ListItem(
-            content = { Text("Git branch") },
+            content = { Text(stringResource(R.string.screen_advanced_settings_git_branch)) },
             supportingContent = { Text(text = gitBranch) },
             onClick = { onCopyToClipboard(gitBranch) }
         )
         ListItem(
-            content = { Text("Git SHA") },
+            content = { Text(stringResource(R.string.screen_advanced_settings_git_sha)) },
             supportingContent = { Text(text = gitSha) },
             onClick = { onCopyToClipboard(gitSha) }
         )
     }
 }
 
+@StringRes
+private fun TraceLogPack.titleRes(): Int = when (this) {
+    TraceLogPack.EVENT_CACHE -> R.string.screen_advanced_settings_trace_pack_event_cache
+    TraceLogPack.SEND_QUEUE -> R.string.screen_advanced_settings_trace_pack_send_queue
+    TraceLogPack.TIMELINE -> R.string.screen_advanced_settings_trace_pack_timeline
+    TraceLogPack.NOTIFICATION_CLIENT -> R.string.screen_advanced_settings_trace_pack_notification_client
+    TraceLogPack.SYNC_PROFILING -> R.string.screen_advanced_settings_trace_pack_sync_profiling
+    TraceLogPack.LATEST_EVENTS -> R.string.screen_advanced_settings_trace_pack_latest_events
+}
+
 @Composable
 private fun ElementCallCategory(
     state: AppDeveloperSettingsState,
 ) {
-    PreferenceCategory(title = "Element Call") {
+    PreferenceCategory(title = stringResource(R.string.screen_advanced_settings_element_call_section_title)) {
         val callUrlState = state.customElementCallBaseUrlState
 
         val supportingText = if (callUrlState.baseUrl.isNullOrEmpty()) {

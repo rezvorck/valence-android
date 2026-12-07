@@ -10,9 +10,6 @@ package io.element.android.features.location.impl.show
 
 import io.element.android.features.enterprise.api.remoteconfig.MapTilerConfig
 import io.element.android.features.location.api.Location
-import io.element.android.features.location.impl.common.ui.LocationConstraintsDialogState
-import io.element.android.features.location.impl.common.ui.LocationMarkerData
-import io.element.android.features.location.impl.common.userlocation.UserLocationState
 import io.element.android.libraries.designsystem.components.PinVariant
 import io.element.android.libraries.designsystem.components.avatar.AvatarData
 import io.element.android.libraries.matrix.api.core.UserId
@@ -22,13 +19,8 @@ import kotlinx.collections.immutable.ImmutableList
 data class ShowLocationState(
     val mapTilerConfig: MapTilerConfig?,
     val isLive: Boolean,
-    val dialogState: LocationConstraintsDialogState,
     val locationShares: ImmutableList<LocationShareItem>,
     val focusedLocation: LocationShareItem?,
-    val isTrackMyLocation: Boolean,
-    val userLocationState: UserLocationState,
-    val appName: String,
-    val hideUserLocationPuck: Boolean,
     val eventSink: (ShowLocationEvent) -> Unit,
 ) {
     val isSheetDraggable = isLive && locationShares.isNotEmpty()
@@ -45,20 +37,15 @@ data class LocationShareItem(
     val isOwnUser: Boolean
 ) {
     val canStopSharing = isLive && isOwnUser
-}
 
-fun LocationShareItem.toMarkerData(): LocationMarkerData {
-    val pinVariant = if (assetType == AssetType.PIN) {
-        PinVariant.PinnedLocation
-    } else {
-        PinVariant.UserLocation(
-            avatarData = avatarData,
-            isLive = isLive,
-        )
-    }
-    return LocationMarkerData(
-        id = userId.value,
-        location = location,
-        variant = pinVariant,
-    )
+    /** How the location is pinned on the map. */
+    val pinVariant: PinVariant
+        get() = if (assetType == AssetType.PIN) {
+            PinVariant.PinnedLocation
+        } else {
+            PinVariant.UserLocation(
+                avatarData = avatarData,
+                isLive = isLive,
+            )
+        }
 }

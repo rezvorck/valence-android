@@ -19,7 +19,6 @@ data class ShareLocationState(
     val mapTilerConfig: MapTilerConfig?,
     val currentUser: MatrixUser,
     val dialogState: Dialog,
-    val trackUserLocation: Boolean,
     val userLocationState: UserLocationState,
     val appName: String,
     val canShareLiveLocation: Boolean,

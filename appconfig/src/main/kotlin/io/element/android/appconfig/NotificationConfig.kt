@@ -27,6 +27,9 @@ object NotificationConfig {
      */
     const val SHOW_QUICK_REPLY_ACTION = true
 
+    /**
+     * Accent colour of the notifications (small icon tint, LED): the Valence accent (Compound `bgAccentRest` of the dark theme).
+     */
     @ColorInt
-    val NOTIFICATION_ACCENT_COLOR: Int = "#FF0DBD8B".toColorInt()
+    val NOTIFICATION_ACCENT_COLOR: Int = "#FF0093BE".toColorInt()
 }

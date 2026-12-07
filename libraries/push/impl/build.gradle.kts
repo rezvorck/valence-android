@@ -37,13 +37,6 @@ android {
                 value = BuildTimeConfig.PUSHER_APP_ID_DEBUG ?: defaultPusherAppId,
             )
         }
-        register("nightly") {
-            matchingFallbacks += listOf("release")
-            buildConfigFieldStr(
-                name = "PUSHER_APP_ID",
-                value = BuildTimeConfig.PUSHER_APP_ID_NIGHTLY ?: defaultPusherAppId,
-            )
-        }
     }
 
     testOptions {

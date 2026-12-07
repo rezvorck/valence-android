@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_flag_show_blocked_users_details_title">"Показывать данные заблокированных пользователей"</string>
+    <string name="feature_flag_show_blocked_users_details_description">"Показывать имя и аватар заблокированных пользователей в списке заблокированных"</string>
+    <string name="feature_flag_sync_on_push_title">"Синхронизация по push"</string>
+    <string name="feature_flag_sync_on_push_description">"Подписываться на синхронизацию комнаты при получении push-уведомления"</string>
+    <string name="feature_flag_only_signed_device_isolation_mode_title">"Исключать незащищённые устройства при отправке и получении сообщений"</string>
+    <string name="feature_flag_only_signed_device_isolation_mode_description">"Этот параметр определяет, как распределяются ключи сквозного шифрования (E2E). При включении устройства, не подтверждённые явно их владельцами, будут исключаться. Чтобы параметр вступил в силу, нужно вручную закрыть и снова открыть приложение."</string>
+    <string name="feature_flag_print_logs_to_logcat_title">"Выводить журналы в logcat"</string>
+    <string name="feature_flag_print_logs_to_logcat_description">"Выводить журналы в logcat в дополнение к файлам журналов. Требуется перезапуск приложения.\n\nПРЕДУПРЕЖДЕНИЕ: журналы станут видны в системных журналах устройства, возможна потеря производительности. Не предназначено для ежедневного использования в release-сборках."</string>
+    <string name="feature_flag_selectable_media_quality_title">"Выбирать качество медиа при загрузке"</string>
+    <string name="feature_flag_selectable_media_quality_description">"Можно выбирать качество для каждого загружаемого вложения."</string>
+    <string name="feature_flag_threads_title">"Треды"</string>
+    <string name="feature_flag_threads_description">"Показывать сообщения тредов отдельной лентой. Для полного вступления настройки в силу требуется перезапуск приложения."</string>
+    <string name="feature_flag_multi_account_title">"Несколько аккаунтов"</string>
+    <string name="feature_flag_multi_account_description">"Разрешить приложению работать с несколькими аккаунтами одновременно.\n\nПРЕДУПРЕЖДЕНИЕ: функция ЭКСПЕРИМЕНТАЛЬНАЯ и НЕСТАБИЛЬНАЯ."</string>
+    <string name="feature_flag_qr_code_login_title">"Вход по QR-коду"</string>
+    <string name="feature_flag_qr_code_login_description">"Разрешить вход на других устройствах по QR-коду."</string>
+    <string name="feature_flag_allow_black_theme_title">"Чёрная тема"</string>
+    <string name="feature_flag_allow_black_theme_description">"Разрешить выбор чёрной темы оформления для экономии заряда на OLED-экранах."</string>
+    <string name="feature_flag_validate_network_when_scheduling_notification_fetching_title">"Проверять подключение к интернету при планировании загрузки уведомлений"</string>
+    <string name="feature_flag_validate_network_when_scheduling_notification_fetching_description">"Загружать события для push-уведомлений только при наличии подключения к интернету. Включение может вызвать проблемы в изолированных сетях."</string>
+    <string name="feature_flag_jump_to_unread_title">"Переход к непрочитанным сообщениям"</string>
+    <string name="feature_flag_jump_to_unread_description">"Показывать кнопку перехода к отметке прочтения, а также счётчик на кнопке прокрутки вниз, когда во время прокрутки приходят новые сообщения."</string>
+    <string name="feature_flag_slash_command_title">"Обрабатывать команды слэша в поле ввода"</string>
+    <string name="feature_flag_slash_command_description">"Разрешить разбор команд слэша в поле ввода сообщения и выполнение действий."</string>
+    <string name="feature_flag_automatic_back_pagination_title">"Автоматическая подгрузка истории комнат"</string>
+    <string name="feature_flag_automatic_back_pagination_description">"Разрешить приложению автоматически подгружать историю в комнатах, заранее загружая старые сообщения в фоне.\nТребуется перезапуск приложения."</string>
+    <string name="feature_flag_unread_indicator_count_title">"Счётчик непрочитанных"</string>
+    <string name="feature_flag_unread_indicator_count_description">"Показывать число непрочитанных сообщений на индикаторе в списке комнат."</string>
+    <string name="feature_flag_send_gallery_messages_title">"Отправка галерей"</string>
+    <string name="feature_flag_send_gallery_messages_description">"Разрешить отправку нескольких медиафайлов одним сообщением."</string>
+    <string name="feature_flag_knock_title">"Запрос на вступление"</string>
+    <string name="feature_flag_knock_description">"Разрешить создание комнат, в которых пользователи могут запросить доступ."</string>
+    <string name="feature_flag_message_search_title">"Поиск по сообщениям"</string>
+    <string name="feature_flag_message_search_description">"Индексировать сообщения локально, чтобы по ним можно было искать. Индексируются только сообщения, полученные пока функция включена."</string>
+    <string name="feature_flag_new_timeline_event_renderer_title">"Новый обработчик событий ленты"</string>
+    <string name="feature_flag_new_timeline_event_renderer_description">"Отрисовывать форматированный текст сообщений средствами Jetpack Compose вместо представления Rich Text Editor."</string>
+    <string name="feature_flag_receive_notifications_from_other_signed_in_accounts_title">"Получать уведомления от других аккаунтов"</string>
+    <string name="feature_flag_receive_notifications_from_other_signed_in_accounts_description">"Получать push-уведомления о событиях, отправленных с других аккаунтов на этом устройстве. Учтите: при нескольких аккаунтах на одном устройстве возможны дублирующиеся уведомления; следует использовать только для тестирования."</string>
+    <string name="feature_flag_timeline_animations_title">"Анимация ленты"</string>
+    <string name="feature_flag_timeline_animations_description">"Включить анимацию в ленте для более плавной работы."</string>
+    <string name="feature_flag_show_all_activity_in_room_list_title">"Показывать всю активность в списке комнат"</string>
+    <string name="feature_flag_show_all_activity_in_room_list_description">"Показывать индикаторы всей активности в списке комнат, используя непрочитанные сообщения вместо уведомлений."</string>
+</resources>

@@ -13,9 +13,9 @@
 # elementx://open/{sessionId}/{roomId}/{threadId} to open a thread
 #
 # There is no intent-filter for this scheme, the Intent has to be explicit, so the component must be provided.
-# Adapt the package name to the installed variant (e.g. io.element.android.x, io.element.android.x.debug, io.element.android.x.nightly).
-PACKAGE="io.element.android.x.debug"
-COMPONENT="${PACKAGE}/io.element.android.x.MainActivity"
+# Adapt the package name to the installed variant (ru.rezvorck.valence).
+PACKAGE="ru.rezvorck.valence"
+COMPONENT="${PACKAGE}/ru.rezvorck.valence.MainActivity"
 
 # Open a session
 # adb shell am start -n ${COMPONENT} -a android.intent.action.VIEW -d elementx://open/@benoit10518:matrix.org

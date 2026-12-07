@@ -11,7 +11,7 @@
       DefaultNotificationConversationService in the Direct Share row of the share sheet.
       The category must match SHARE_TARGET_CATEGORY in that class.
     -->
-    <share-target android:targetClass="io.element.android.x.MainActivity">
+    <share-target android:targetClass="ru.rezvorck.valence.MainActivity">
         <data android:mimeType="*/*" />
         <category android:name="io.element.android.category.SHARE_TARGET" />
     </share-target>

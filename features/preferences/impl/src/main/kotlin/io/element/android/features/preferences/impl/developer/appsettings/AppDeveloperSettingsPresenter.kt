@@ -32,6 +32,7 @@ import io.element.android.libraries.featureflag.api.FeatureFlagService
 import io.element.android.libraries.featureflag.ui.model.FeatureUiModel
 import io.element.android.libraries.preferences.api.store.AppPreferencesStore
 import io.element.android.libraries.ui.strings.CommonStrings
+import io.element.android.services.toolbox.api.strings.StringProvider
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -49,6 +50,7 @@ class AppDeveloperSettingsPresenter(
     private val buildMeta: BuildMeta,
     private val clipboardHelper: ClipboardHelper,
     private val toastHelper: ToastHelper,
+    private val stringProvider: StringProvider,
 ) : Presenter<AppDeveloperSettingsState> {
     @Composable
     override fun present(): AppDeveloperSettingsState {
@@ -144,8 +146,10 @@ class AppDeveloperSettingsPresenter(
                 remember(enabledFeature) {
                     FeatureUiModel(
                         key = enabledFeature.feature.key,
-                        title = enabledFeature.feature.title,
-                        description = enabledFeature.feature.description,
+                        title = stringProvider.getString(enabledFeature.feature.titleRes),
+                        description = enabledFeature.feature.descriptionRes
+                            .takeIf { it != 0 }
+                            ?.let(stringProvider::getString),
                         icon = null,
                         isEnabled = enabledFeature.isEnabled
                     )

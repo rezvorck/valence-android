@@ -8,6 +8,9 @@
 <resources>
     <!-- Must be equal to DarkColorTokens.colorThemeBg -->
     <color name="splashscreen_bg_dark">#FF101317</color>
+    <!-- Valence splash screen: the brand azure / ocean, the glossy logo sits on it -->
+    <color name="splash_bg_light">#FF0284C7</color>
+    <color name="splash_bg_dark">#FF0369A1</color>
     <!-- Must be equal to LightColorTokens.colorThemeBg -->
     <color name="splashscreen_bg_light">#FFFFFFFF</color>
 </resources>

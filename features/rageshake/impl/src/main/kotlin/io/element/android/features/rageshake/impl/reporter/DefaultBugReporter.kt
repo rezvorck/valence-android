@@ -9,9 +9,11 @@
 package io.element.android.features.rageshake.impl.reporter
 
 import android.content.Context
+import android.content.Intent
 import android.os.Build
-import androidx.core.net.toFile
+import androidx.core.content.FileProvider
 import androidx.core.net.toUri
+import androidx.core.net.toFile
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -21,6 +23,7 @@ import io.element.android.features.rageshake.api.logs.LOG_DIRECTORY_NAME
 import io.element.android.features.rageshake.api.logs.createWriteToFilesConfiguration
 import io.element.android.features.rageshake.api.reporter.BugReporter
 import io.element.android.features.rageshake.api.reporter.BugReporterListener
+import io.element.android.features.rageshake.impl.R
 import io.element.android.features.rageshake.impl.crash.CrashDataStore
 import io.element.android.features.rageshake.impl.logs.LEGACY_LOG_DIRECTORY_NAME
 import io.element.android.features.rageshake.impl.screenshot.ScreenshotHolder
@@ -29,7 +32,6 @@ import io.element.android.libraries.androidutils.file.safeDelete
 import io.element.android.libraries.core.coroutine.CoroutineDispatchers
 import io.element.android.libraries.core.data.tryOrNull
 import io.element.android.libraries.core.meta.BuildMeta
-import io.element.android.libraries.core.mimetype.MimeTypes
 import io.element.android.libraries.di.annotations.AppCoroutineScope
 import io.element.android.libraries.di.annotations.ApplicationContext
 import io.element.android.libraries.matrix.api.MatrixClientProvider
@@ -46,24 +48,17 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
-import okhttp3.MediaType.Companion.toMediaTypeOrNull
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.RequestBody.Companion.asRequestBody
-import okhttp3.RequestBody.Companion.toRequestBody
-import okhttp3.Response
-import org.json.JSONException
-import org.json.JSONObject
 import timber.log.Timber
 import java.io.File
 import java.io.IOException
 import java.io.OutputStreamWriter
-import java.net.HttpURLConnection
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 /**
  * BugReporter creates and sends the bug reports.
@@ -71,13 +66,12 @@ import java.util.Locale
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class DefaultBugReporter(
-    @ApplicationContext context: Context,
+    @ApplicationContext private val context: Context,
     @AppCoroutineScope
     private val appCoroutineScope: CoroutineScope,
     private val screenshotHolder: ScreenshotHolder,
     private val crashDataStore: CrashDataStore,
     private val coroutineDispatchers: CoroutineDispatchers,
-    private val okHttpClient: () -> OkHttpClient,
     private val userAgentProvider: UserAgentProvider,
     private val sessionStore: SessionStore,
     private val buildMeta: BuildMeta,
@@ -91,6 +85,7 @@ class DefaultBugReporter(
     companion object {
         // filenames
         private const val LOG_CAT_FILENAME = "logcat.log"
+        const val BUG_REPORT_EMAIL = "rezvorck@gmail.com"
     }
 
     private val logcatCommandDebug = arrayOf("logcat", "-d", "-v", "threadtime", "*:*")
@@ -143,265 +138,125 @@ class DefaultBugReporter(
         ghIssueNumber: Int?,
         listener: BugReporterListener,
     ) {
-        val url = bugReporterUrlProvider.provide().first()
-        if (url == null) {
-            // It should not happen, but if the URL is null, we cannot proceed
-            Timber.e("## sendBugReport() : bug report URL is null")
-            error("Bug report URL is null, cannot send bug report")
-        }
-        // enumerate files to delete
-        val bugReportFiles: MutableList<File> = ArrayList()
-        var response: Response? = null
-
-        // Start at something like 1000 lines to have some 'buffer' in case unexpected lines were added
-        var totalLogLines = 1000L
-
+        // The report and its attachments are handed over to another app: the user sends them to the developer with
+        // Telegram (the preferred way), an email client, or any other app through the share sheet.
+        val temporaryFiles = mutableListOf<File>()
         try {
-            var serverError: String? = null
-            withContext(coroutineDispatchers.io) {
+            val (report, attachments) = withContext(coroutineDispatchers.io) {
                 val crashCallStack = crashDataStore.crashInfo().first()
-                val bugDescription = buildString {
+                val report = buildString {
                     append(problemDescription)
                     ghIssueNumber?.let {
-                        append("\n\nhttps://github.com/element-hq/element-x-android/issues/$it")
+                        append("\n\nhttps://github.com/rezvorck/valence-android/issues/$it")
                     }
                     if (crashCallStack.isNotEmpty() && withCrashLogs) {
                         append("\n\n\n\n--------------------------------- crash call stack ---------------------------------\n")
                         append(crashCallStack)
                     }
-                }.truncateDescription()
-                val gzippedFiles = mutableListOf<File>()
-                var filesTooBig = emptyList<String>()
-
+                    append("\n\n\n\n--------------------------------- application information ---------------------------------\n")
+                    append("App: ${buildMeta.applicationName} ${buildMeta.versionName} (${buildMeta.applicationId}, ${buildMeta.flavorDescription})\n")
+                    append("Git: ${buildMeta.gitRevision} (${buildMeta.gitBranchName})\n")
+                    append("SDK: ${sdkMetadata.sdkGitSha}\n")
+                    append("Device: ${Build.MODEL.trim()}, Android ${Build.VERSION.RELEASE}\n")
+                    append("Locale: ${Locale.getDefault()}\n")
+                    append("User agent: ${userAgentProvider.provide()}\n")
+                    append("Accounts: ${sessionStore.numberOfSessions()}\n")
+                    sessionStore.getLatestSession()?.let { append("Device ID: ${it.deviceId}\n") }
+                    append("Can contact: $canContact\n")
+                    append("Local time: ${LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME)}\n")
+                    currentTracingLogLevel?.let { append("Tracing log level: $it\n") }
+                }
+                val attachments = mutableListOf<File>()
+                var totalSize = 0L
+                fun addAttachment(file: File, temporary: Boolean) {
+                    totalSize += file.length()
+                    attachments.add(file)
+                    if (temporary) temporaryFiles.add(file)
+                }
                 if (withCrashLogs || withDevicesLogs) {
                     saveLogCat()
                         ?.takeIf { it.length() < RageshakeConfig.MAX_LOG_CONTENT_SIZE }
-                        ?.takeIf { countLogLines(it) + totalLogLines < RageshakeConfig.MAX_LOG_LINES_SIZE }
-                        ?.let { logCatFile ->
-                            compressFile(logCatFile).also {
-                                logCatFile.safeDelete()
-                            }
-                        }
-                        ?.let { gzippedLogcat ->
-                            gzippedFiles.add(0, gzippedLogcat)
-                        }
+                        ?.let { logCatFile -> compressFile(logCatFile).also { logCatFile.safeDelete() } }
+                        ?.let { addAttachment(it, temporary = true) }
                 }
-                val sessionData = sessionStore.getLatestSession()
-                val numberOfAccounts = sessionStore.numberOfSessions()
-                val deviceId = sessionData?.deviceId ?: "undefined"
-                val userId = sessionData?.userId?.let { UserId(it) }
-                // build the multi part request
-                val builder = BugReporterMultipartBody.Builder()
-                    .addFormDataPart("text", bugDescription)
-                    .addFormDataPart("app", RageshakeConfig.BUG_REPORT_APP_NAME)
-                    .addFormDataPart("user_agent", userAgentProvider.provide())
-                    .addFormDataPart("user_id", userId?.toString() ?: "undefined")
-                    .addFormDataPart("number_of_accounts", numberOfAccounts.toString())
-                    .addFormDataPart("can_contact", canContact.toString())
-                    .addFormDataPart("device_id", deviceId)
-                    .addFormDataPart("device", Build.MODEL.trim())
-                    .addFormDataPart("locale", Locale.getDefault().toString())
-                    .addFormDataPart("sdk_sha", sdkMetadata.sdkGitSha)
-                    .addFormDataPart("sha", buildMeta.gitRevision)
-                    .addFormDataPart("local_time", LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME))
-                    .addFormDataPart("utc_time", LocalDateTime.ofInstant(Instant.now(), ZoneOffset.UTC).format(DateTimeFormatter.ISO_DATE_TIME))
-                    .addFormDataPart("app_id", buildMeta.applicationId)
-                    // Nightly versions have a custom version name suffix that we should remove for the bug report
-                    .addFormDataPart("Version", buildMeta.versionName.replace("-nightly", ""))
-                    .addFormDataPart("label", buildMeta.versionName)
-                    .addFormDataPart("label", buildMeta.flavorDescription)
-                    .addFormDataPart("branch_name", buildMeta.gitBranchName)
-
-                userId?.let {
-                    matrixClientProvider.getOrNull(it)?.let { client ->
-                        val curveKey = client.encryptionService.deviceCurve25519()
-                        val edKey = client.encryptionService.deviceEd25519()
-                        if (curveKey != null && edKey != null) {
-                            builder.addFormDataPart("device_keys", "curve25519:$curveKey, ed25519:$edKey")
-                        }
-
-                        if (sendPushRules) {
-                            client.notificationSettingsService.getRawPushRules().getOrNull()?.let { pushRules ->
-                                val logLines = pushRules.lineSequence().count()
-
-                                if (totalLogLines + logLines < RageshakeConfig.MAX_LOG_LINES_SIZE) {
-                                    builder.addFormDataPart(
-                                        name = "file",
-                                        filename = "push_rules.json",
-                                        body = pushRules.toByteArray().toRequestBody(MimeTypes.Json.toMediaTypeOrNull())
-                                    )
-                                } else {
-                                    Timber.w("Could not upload push rules because it would exceed the max log lines size")
-                                }
-                            }
-                        }
-                    }
-                }
-
                 if (withDevicesLogs) {
-                    val files = getLogFiles().sortedByDescending { it.lastModified() }
-                    val filesBySize = files.groupByTo(mutableMapOf()) {
-                        it.length() < RageshakeConfig.MAX_LOG_CONTENT_SIZE
-                    }
-
-                    filesBySize[true].orEmpty().mapNotNullTo(gzippedFiles) { file ->
-                        val logLines = countLogLines(file)
-                        totalLogLines += logLines
-
-                        when {
-                            totalLogLines > RageshakeConfig.MAX_LOG_LINES_SIZE -> {
-                                // Add it to the list of omitted files too
-                                filesBySize.getOrPut(false) { mutableListOf() }.add(file)
-
-                                Timber.e(
-                                    "Could not upload file ${file.name} because it would exceed the max log lines size " +
-                                        "($totalLogLines/${RageshakeConfig.MAX_LOG_LINES_SIZE}"
-                                )
-
-                                totalLogLines -= logLines
-
+                    getLogFiles()
+                        .sortedByDescending { it.lastModified() }
+                        .filter { it.length() < RageshakeConfig.MAX_LOG_CONTENT_SIZE }
+                        .mapNotNull { file ->
+                            val size = file.length()
+                            if (totalSize + size > RageshakeConfig.MAX_LOG_UPLOAD_SIZE) {
+                                Timber.w("Could not include the file ${file.name}, the report would be too big")
                                 null
+                            } else {
+                                if (file.extension == "gz") file else tryOrNull { compressFile(file) }?.also { addAttachment(it, temporary = true) }
                             }
-                            file.extension == "gz" -> file
-                            else -> compressFile(file)
                         }
+                }
+                if (sendPushRules) {
+                    sessionStore.getLatestSession()?.userId?.let { UserId(it) }?.let { userId ->
+                        matrixClientProvider.getOrNull(userId)?.notificationSettingsService?.getRawPushRules()?.getOrNull()
+                    }?.let { pushRules ->
+                        File(baseLogDirectory, "push_rules.json").apply { writeBytes(pushRules.toByteArray()) }
+                            .let { addAttachment(it, temporary = true) }
                     }
-                    filesTooBig = filesBySize[false].orEmpty().map { it.name }
-                }
-
-                if (filesTooBig.isNotEmpty()) {
-                    builder.addFormDataPart("omitted_logs", filesTooBig.toString())
-                }
-
-                if (crashCallStack.isNotEmpty() && withCrashLogs) {
-                    builder.addFormDataPart("label", "crash")
-                }
-                currentTracingLogLevel?.let {
-                    builder.addFormDataPart("tracing_log_level", it)
-                }
-                if (buildMeta.isEnterpriseBuild) {
-                    builder.addFormDataPart("label", "Enterprise")
-                }
-                // add the gzipped files, don't cancel the whole upload if only some file failed to upload
-                var totalUploadedSize = 0L
-                var uploadedSomeLogs = false
-                for (file in gzippedFiles) {
-                    try {
-                        val requestBody = file.asRequestBody(MimeTypes.OctetStream.toMediaTypeOrNull())
-                        totalUploadedSize += requestBody.contentLength()
-                        // If we are about to upload more than the max request size, stop here
-                        if (totalUploadedSize > RageshakeConfig.MAX_LOG_UPLOAD_SIZE) {
-                            Timber.e("Could not upload file ${file.name} because it would exceed the max request size")
-                            break
-                        }
-                        builder.addFormDataPart("compressed-log", file.name, requestBody)
-                        uploadedSomeLogs = true
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Timber.e(e, "## sendBugReport() : fail to attach file ${file.name}")
-                    }
-                }
-                bugReportFiles.addAll(gzippedFiles)
-                if (gzippedFiles.isNotEmpty() && !uploadedSomeLogs) {
-                    serverError = "Couldn't upload any logs, please retry."
-                    return@withContext
                 }
                 if (withScreenshot) {
-                    screenshotHolder.getFileUri()
-                        ?.toUri()
-                        ?.toFile()
-                        ?.let { screenshotFile ->
-                            try {
-                                builder.addFormDataPart(
-                                    "file",
-                                    screenshotFile.name,
-                                    screenshotFile.asRequestBody(MimeTypes.OctetStream.toMediaTypeOrNull())
-                                )
-                            } catch (e: Exception) {
-                                Timber.e(e, "## sendBugReport() : fail to write screenshot")
-                            }
-                        }
+                    screenshotHolder.getFileUri()?.toUri()?.toFile()?.let { addAttachment(it, temporary = false) }
                 }
-                val requestBody = builder.build()
-                // add a progress listener
-                requestBody.setWriteListener { totalWritten, contentLength ->
-                    val percentage = if (-1L != contentLength) {
-                        if (totalWritten > contentLength) {
-                            100
-                        } else {
-                            (totalWritten * 100 / contentLength).toInt()
-                        }
-                    } else {
-                        0
-                    }
-                    Timber.v("## onWrite() : $percentage%")
-                    listener.onProgress(percentage)
-                }
-                // build the request
-                val request = Request.Builder()
-                    .url(url)
-                    .post(requestBody)
-                    .build()
-                var errorMessage: String? = null
-                // trigger the request
-                try {
-                    response = okHttpClient()
-                        .newCall(request)
-                        .execute()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Timber.e(e, "Error executing the request")
-                    errorMessage = e.localizedMessage
-                }
-                val responseCode = response?.code
-                // if the upload failed, try to retrieve the reason
-                if (responseCode != HttpURLConnection.HTTP_OK) {
-                    serverError = if (errorMessage != null) {
-                        "Failed with error $errorMessage"
-                    } else {
-                        val responseBody = response?.body
-                        if (responseBody == null) {
-                            "Failed with error $responseCode"
-                        } else {
-                            try {
-                                val inputStream = responseBody.byteStream()
-                                val serverErrorJson = inputStream.use {
-                                    it.readBytes().toString(Charsets.UTF_8)
-                                }
-                                try {
-                                    val responseJSON = JSONObject(serverErrorJson)
-                                    responseJSON.getString("error")
-                                } catch (e: CancellationException) {
-                                    throw e
-                                } catch (e: JSONException) {
-                                    Timber.e(e, "Json conversion failed")
-                                    "Failed with error $responseCode"
-                                }
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (e: Exception) {
-                                Timber.e(e, "## sendBugReport() : failed to parse error")
-                                "Failed with error $responseCode"
-                            }
-                        }
-                    }
-                }
+                report to attachments
             }
-            if (serverError == null) {
-                listener.onUploadSucceed()
-            } else {
-                listener.onUploadFailed(serverError)
+            listener.onProgress(50)
+            withContext(coroutineDispatchers.main) {
+                context.startActivity(shareIntent(report, attachments))
             }
+            listener.onProgress(100)
+            listener.onUploadSucceed()
+        } catch (e: CancellationException) {
+            listener.onUploadCancelled()
+            throw e
+        } catch (e: Exception) {
+            Timber.e(e, "## sendBugReport() : failed")
+            listener.onUploadFailed(e.localizedMessage)
         } finally {
             withContext(coroutineDispatchers.io) {
-                // delete the generated files when the bug report process has finished
-                for (file in bugReportFiles) {
-                    file.safeDelete()
-                }
-                response?.close()
+                temporaryFiles.forEach { it.safeDelete() }
             }
+        }
+    }
+
+    /** The share sheet with the report as text and, if any, its attachments in a zip archive. */
+    private fun shareIntent(report: String, attachments: List<File>): Intent {
+        val share = if (attachments.isEmpty()) {
+            Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, report)
+            }
+        } else {
+            val zip = File(context.cacheDir, "bugreport/valence-bugreport-${System.currentTimeMillis()}.zip")
+            zip.parentFile?.mkdirs()
+            ZipOutputStream(zip.outputStream().buffered()).use { output ->
+                attachments.forEach { file ->
+                    ZipEntry(file.name).apply { time = file.lastModified() }
+                        .let { entry ->
+                            output.putNextEntry(entry)
+                            file.inputStream().use { it.copyTo(output) }
+                            output.closeEntry()
+                        }
+                }
+            }
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", zip)
+            Intent(Intent.ACTION_SEND).apply {
+                type = "application/zip"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_TEXT, report)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        }
+        share.putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.screen_bug_report_email_subject, buildMeta.applicationName, buildMeta.versionName))
+        share.putExtra(Intent.EXTRA_EMAIL, arrayOf(BUG_REPORT_EMAIL))
+        return Intent.createChooser(share, context.getString(R.string.screen_bug_report_share_title)).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
     }
 

@@ -88,4 +88,15 @@
   <string name="screen_reset_encryption_password_placeholder">"Введите…"</string>
   <string name="screen_reset_encryption_password_subtitle">"Подтвердите, что вы хотите сбросить шифрование."</string>
   <string name="screen_reset_encryption_password_title">"Введите пароль от своего аккаунта, чтобы продолжить"</string>
+  <string name="screen_encryption_reset_bullet_4">"Все устройства, в которые вы вошли, потребуется подтвердить заново"</string>
+  <string name="screen_encryption_reset_no_chats_message">"Похоже, у вас ещё нет зашифрованных чатов. Если это так, можно безопасно сбросить цифровую личность."</string>
+  <string name="screen_encryption_reset_no_options_subtitle">"У вас нет доступа к другим подтверждённым устройствам или ключу восстановления, поэтому для дальнейшей работы с приложением потребуется сбросить цифровую личность."</string>
+  <string name="screen_encryption_reset_no_options_title">"Нужно сбросить цифровую личность"</string>
+  <string name="screen_encryption_reset_subtitle">"Если у вас нет доступа к другим подтверждённым устройствам и ключу восстановления, то для дальнейшей работы с приложением потребуется сбросить цифровую личность."</string>
+  <string name="screen_identity_confirmation_sign_out">"Выйти"</string>
+  <string name="screen_recovery_key_check_key_title">"Введите ключ восстановления"</string>
+  <string name="screen_recovery_key_check_subtitle">"Введите сохранённый ключ восстановления, чтобы убедиться, что он верен и активен."</string>
+  <string name="screen_recovery_key_check_success_title">"Ваш ключ восстановления активен"</string>
+  <string name="screen_recovery_key_check_title">"Проверьте ключ восстановления"</string>
+  <string name="screen_recovery_key_success_title">"Ваш новый ключ восстановления активен"</string>
 </resources>

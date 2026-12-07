@@ -91,11 +91,12 @@ class PreferencesRootPresenterTest {
     }
 
     @Test
-    fun `present - location settings are hidden when the location service is not available`() = runTest {
+    fun `present - location settings are shown even when no map provider is configured`() = runTest {
+        // Valence: location sharing and rendering no longer depend on a map provider, so the setting is always available.
         createPreferencesRootPresenter(
-            locationService = FakeLocationService(isServiceAvailable = false),
+            locationService = FakeLocationService(mapTilerConfig = null),
         ).test {
-            assertThat(awaitItem().showLocationSettings).isFalse()
+            assertThat(awaitItem().showLocationSettings).isTrue()
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -203,7 +204,6 @@ class PreferencesRootPresenterTest {
                     listOf(
                         FakeFeature(
                             key = "feature_1",
-                            title = "Feature 1",
                             isInLabs = true,
                             isFinished = false,
                         )

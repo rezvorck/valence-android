@@ -1,111 +1,61 @@
-[![Latest build](https://github.com/element-hq/element-x-android/actions/workflows/build.yml/badge.svg?query=branch%3Adevelop)](https://github.com/element-hq/element-x-android/actions/workflows/build.yml?query=branch%3Adevelop)
-[![codecov](https://codecov.io/github/element-hq/element-x-android/branch/develop/graph/badge.svg?token=ecwvia7amV)](https://codecov.io/github/element-hq/element-x-android)
-[![Element X Android Matrix room #element-x-android:matrix.org](https://img.shields.io/matrix/element-x-android:matrix.org.svg?label=%23element-x-android:matrix.org&logo=matrix&server_fqdn=matrix.org)](https://matrix.to/#/#element-x-android:matrix.org)
-[![Localazy](https://img.shields.io/endpoint?url=https%3A%2F%2Fconnect.localazy.com%2Fstatus%2Felement%2Fdata%3Fcontent%3Dall%26title%3Dlocalazy%26logo%3Dtrue)](https://localazy.com/p/element)
+# Valence
 
-# Element X Android
+**Valence** is a fast, lightweight, open-source [Matrix](https://matrix.org/) client for Android: an independent fork of
+[Element X](https://github.com/element-hq/element-x-android) with no analytics, no automatic crash reporting and no
+Google services.
 
-Element X Android is the next-generation [Matrix](https://matrix.org/) client provided by [Element](https://element.io/).
-
-Compared to the previous-generation [Element Classic](https://github.com/element-hq/element-android), the application is a total rewrite, using the [Matrix Rust SDK](https://github.com/matrix-org/matrix-rust-sdk) underneath and targeting devices running Android 7+. The UI layer is written using [Jetpack Compose](https://developer.android.com/jetpack/compose), and the navigation is managed using [Appyx](https://github.com/bumble-tech/appyx).
-
-[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=io.element.android.x)[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/io.element.android.x)
+* Website: <https://rezvorck.ru/valence/>
+* Downloads: [GitHub Releases](https://github.com/rezvorck/valence-android/releases) (APK per ABI, plus a universal one)
+* Support: Telegram [@rezvorck](https://t.me/rezvorck), Matrix [@rezvorck:matrix.org](https://matrix.to/#/@rezvorck:matrix.org),
+  rezvorck@gmail.com · bugs and feature requests in [issues](https://github.com/rezvorck/valence-android/issues)
+* Changelog: [CHANGES.md](CHANGES.md)
 
 ## Table of contents
 
 <!--- TOC -->
 
-* [Screenshots](#screenshots)
-* [Translations](#translations)
-* [Rust SDK](#rust-sdk)
-* [Status](#status)
-* [Minimum SDK version](#minimum-sdk-version)
+* [Differences from Element X](#differences-from-element-x)
+* [Building](#building)
 * [Contributing](#contributing)
-* [Build instructions](#build-instructions)
-* [Support](#support)
-* [Copyright and License](#copyright-and-license)
+* [License](#license)
 
 <!--- END -->
 
-## Screenshots
+## Differences from Element X
 
-Here are some screenshots of the application:
+* **Identity.** Application ID and OAuth redirect scheme `ru.rezvorck.valence` (the reverse-DNS of the website), app name
+  "Valence", version `1.0.0`, a single FOSS build: no gplay/fdroid/nightly variants and no Enterprise code.
+* **Privacy.** PostHog, Sentry and Firebase are removed. Push notifications use UnifiedPush only; without a distributor
+  app installed, Valence simply polls in the background. "Report a bug" never uploads anything by itself: it opens the
+  Android share sheet with the report text and, at your choice, logs, the crash log, a screenshot and the push rules.
+* **Lighter.** The experimental native calls and the MapLibre maps are gone (location sharing uses static map images when a
+  provider is configured and external map apps otherwise), as are the CI-only test modules. The embedded Element Call stays.
+* **Branding.** Valence launcher icons, welcome screen logo, sky-blue accents and a fully translated Russian interface.
 
-<!--
-Commands run before taking the screenshots:
-adb shell settings put system time_12_24 24
-adb shell am broadcast -a com.android.systemui.demo -e command enter
-adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1337
-adb shell am broadcast -a com.android.systemui.demo -e command network -e mobile show -e level 4
-adb shell am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4
-adb shell am broadcast -a com.android.systemui.demo -e command notifications -e visible false
-adb shell am broadcast -a com.android.systemui.demo -e command battery -e plugged false -e level 100
+## Building
 
-And to exit demo mode:
-adb shell am broadcast -a com.android.systemui.demo -e command exit
--->
+Requirements: JDK 21 and Android SDK platform 37 (`local.properties` → `sdk.dir`), or Android Studio. From the repository
+root:
 
-|<img src="./docs/images-lfs/screen_1_light.png" width="280" />|<img src="./docs/images-lfs/screen_2_light.png" width="280" />|<img src="./docs/images-lfs/screen_3_light.png" width="280" />|<img src="./docs/images-lfs/screen_4_light.png" width="280" />|
-|-|-|-|-|
-|<img src="./docs/images-lfs/screen_1_dark.png" width="280" />|<img src="./docs/images-lfs/screen_2_dark.png" width="280" />|<img src="./docs/images-lfs/screen_3_dark.png" width="280" />|<img src="./docs/images-lfs/screen_4_dark.png" width="280" />|
+```sh
+./gradlew assembleDebug      # app/build/outputs/apk/debug/
+./gradlew assembleRelease    # app/build/outputs/apk/release/ — R8, signed with the checked-in debug key
+```
 
-## Translations
-
-Element X Android supports many languages. You can help us to translate the app in your language by joining our [Localazy project](https://localazy.com/p/element). You can also help us to improve the existing translations.
-
-Note that for now, we keep control on the French and German translations.
-
-Translations can be checked screen per screen using our tool Element X Android Gallery, available at https://element-hq.github.io/element-x-android/. Note that this page is updated every Tuesday.
-
-More instructions about translating the application can be found at [CONTRIBUTING.md](CONTRIBUTING.md#strings).
-
-## Rust SDK
-
-Element X leverages the [Matrix Rust SDK](https://github.com/matrix-org/matrix-rust-sdk) through an FFI layer that the final client can directly import and use.
-
-We're doing this as a way to share code between platforms and while we've seen promising results it's still in the experimental stage and bound to change.
-
-## Status
-
-This project is actively developed and supported. New users are recommended to use Element X instead of the previous-generation app.
-
-## Minimum SDK version
-
-Element X Android requires a minimum SDK version of 24 (Android 7.0, Nougat). We aim to support devices running Android 7.0 and above, which covers a wide range of devices still in use today.
-
-Element Android Enterprise requires a minimum SDK version of 33 (Android 13, Tiramisu). For Element Enterprise, we support only devices that still receive security updates, which means devices running Android 13 and above. Android does not have a documented support policy, but some information can be found at [https://endoflife.date/android](https://endoflife.date/android).
+APKs are produced for `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` and a universal one. Release builds are minified and signed
+with `app/signature/debug.keystore`; there is no release keystore in the repository. `gradle.properties` caps the Gradle
+daemon at 5 GB with the Kotlin compiler running in-process, tuned for building on a phone with the
+[Gradle Android Builder](https://github.com/rezvorck/gradle-android-builder) plugin; on a machine with more memory raise
+`org.gradle.jvmargs` to speed things up.
 
 ## Contributing
 
-Want to get actively involved in the project? You're more than welcome! A good way to start is to check the issues that are labelled with the [good first issue](https://github.com/element-hq/element-x-android/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) label. Let us know by commenting the issue that you're starting working on it.
+Code conventions, the module layout and the rules for pull requests are in [AGENTS.md](AGENTS.md). English strings live in
+`values/localazy.xml` (new ones in `values/temporary.xml`), translations in `values-<lang>/translations.xml`; keep `%1$s`
+placeholders intact. Bug reports may contain Matrix IDs but never message content or credentials.
 
-But first make sure to read our [contribution guide](CONTRIBUTING.md) first.
+## License
 
-You can also come chat with the community in the Matrix [room](https://matrix.to/#/#element-x-android:matrix.org) dedicated to the project.
-
-## Build instructions
-
-Just clone the project and open it in Android Studio. Make sure to select the
-`app` configuration when building (as we also have sample apps in the project).
-
-To build against a local copy of the Rust SDK, see the [Developer
-onboarding](docs/_developer_onboarding.md#building-the-sdk-locally) instructions.
-
-## Support
-
-When you are experiencing an issue on Element X Android, please first search in [GitHub issues](https://github.com/element-hq/element-x-android/issues)
-and then in [#element-x-android:matrix.org](https://matrix.to/#/#element-x-android:matrix.org).
-If after your research you still have a question, ask at [#element-x-android:matrix.org](https://matrix.to/#/#element-x-android:matrix.org). Otherwise feel free to create a GitHub issue if you encounter a bug or a crash, by explaining clearly in detail what happened. You can also perform bug reporting from the application settings. This is especially recommended when you encounter a crash.
-
-## Copyright and License
-
-Copyright (c) 2025 Element Creations Ltd.
-Copyright (c) 2022 - 2025 New Vector Ltd.
-
-This software is dual licensed by Element Creations Ltd (Element). It can be used either:
-
-(1) for free under the terms of the GNU Affero General Public License (as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version); OR
-
-(2) under the terms of a paid-for Element Commercial License agreement between you and Element (the terms of which may vary depending on what you and Element have agreed to).
-
-Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the Licenses for the specific language governing permissions and limitations under the Licenses.
+AGPL-3.0-only, see [LICENSE](LICENSE) and [LICENSE-COMMERCIAL](LICENSE-COMMERCIAL) for the upstream notices. Based on
+Element X © Element Creations Ltd. / New Vector Ltd., fork changes © rezvorck — see [AUTHORS.md](AUTHORS.md). Valence is not
+affiliated with Element Creations Ltd.; Element and Element X are trademarks of their respective owners.

@@ -120,4 +120,46 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"История уведомлений"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Устранение неполадок"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Устранение неполадок с уведомлениями"</string>
+  <string name="screen_settings_message_text_size_adjust_size">"Настроить размер"</string>
+  <string name="screen_settings_message_text_size_default_description">"Размер текста по умолчанию: %1$d."</string>
+  <string name="screen_settings_message_text_size_title">"Размер текста сообщений"</string>
+  <!-- Developer options and application developer options -->
+  <string name="screen_developer_settings_mark_all_rooms_as_read_confirmation_title">"Вы уверены, что хотите отметить все комнаты как прочитанные?"</string>
+  <string name="screen_developer_settings_theme_section_title">"Тема"</string>
+  <string name="screen_developer_settings_change_brand_color">"Изменить фирменный цвет"</string>
+  <string name="screen_developer_settings_reset_brand_color">"Сбросить фирменный цвет"</string>
+  <string name="screen_developer_settings_cache_section_title">"Кэш"</string>
+  <string name="screen_developer_settings_database_sizes">"Размеры баз данных"</string>
+  <string name="screen_developer_settings_computing">"Вычисление…"</string>
+  <string name="screen_developer_settings_unknown">"Неизвестно"</string>
+  <string name="screen_developer_settings_vacuum_stores">"Уплотнить базы данных"</string>
+  <string name="screen_developer_settings_clear_cache">"Очистить кэш"</string>
+  <string name="screen_developer_settings_session_section_title">"Сессия"</string>
+  <string name="screen_developer_settings_room_list_section_title">"Список комнат"</string>
+  <string name="screen_developer_settings_mark_all_rooms_as_read">"Отметить все комнаты как прочитанные"</string>
+  <string name="screen_developer_settings_mark_all_rooms_as_read_description">"В каждой комнате, в которой вы состоите, будет отправлено приватное уведомление о прочтении и установлена отметка прочтения. Это длительная операция, которая может упереться в ограничения сервера. Она выполняется в фоне, но приложение должно оставаться запущенным до её завершения."</string>
+  <string name="screen_developer_settings_push_rules">"Правила push-уведомлений"</string>
+  <string name="screen_advanced_settings_title">"Параметры разработчика приложения"</string>
+  <string name="screen_advanced_settings_feature_flags_section_title">"Функциональные флаги"</string>
+  <string name="screen_advanced_settings_element_call_section_title">"Element Call"</string>
+  <string name="screen_advanced_settings_rust_sdk_section_title">"Rust SDK"</string>
+  <string name="screen_advanced_settings_tracing_log_level">"Уровень журнала трассировки"</string>
+  <string name="screen_advanced_settings_requires_app_reboot">"Требуется перезапуск приложения"</string>
+  <string name="screen_advanced_settings_trace_logs_section_title">"Журналы трассировки по функциям SDK"</string>
+  <string name="screen_advanced_settings_trace_pack_event_cache">"Кэш событий"</string>
+  <string name="screen_advanced_settings_trace_pack_send_queue">"Очередь отправки"</string>
+  <string name="screen_advanced_settings_trace_pack_timeline">"Лента"</string>
+  <string name="screen_advanced_settings_trace_pack_notification_client">"Клиент уведомлений"</string>
+  <string name="screen_advanced_settings_trace_pack_sync_profiling">"Профилирование синхронизации"</string>
+  <string name="screen_advanced_settings_trace_pack_latest_events">"Последние события"</string>
+  <string name="screen_advanced_settings_crash_section_title">"Сбой"</string>
+  <string name="screen_advanced_settings_crash_the_app">"Уронить приложение 💥"</string>
+  <string name="screen_advanced_settings_git_section_title">"Git"</string>
+  <string name="screen_advanced_settings_git_branch">"Ветка Git"</string>
+  <string name="screen_advanced_settings_git_sha">"Git SHA"</string>
+  <!-- Notification settings: "Activity" section -->
+  <string name="screen_notification_settings_activity_section_title">"Активность"</string>
+  <string name="screen_notification_settings_show_all_activity_title">"Показывать всю активность в списке комнат"</string>
+  <string name="screen_notification_settings_show_all_activity_subtitle">"Точки или число непрочитанных сообщений"</string>
+  <string name="screen_settings_add_account">"Добавить аккаунт"</string>
 </resources>

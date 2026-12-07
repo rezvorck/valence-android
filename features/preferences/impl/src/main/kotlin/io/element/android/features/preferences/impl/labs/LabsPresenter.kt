@@ -91,13 +91,15 @@ class LabsPresenter(
                     FeatureFlags.Threads -> stringProvider.getString(R.string.screen_labs_enable_threads)
                     FeatureFlags.SendGalleryMessages -> stringProvider.getString(R.string.screen_labs_enable_gallery)
                     FeatureFlags.Knock -> stringProvider.getString(R.string.screen_labs_enable_knocking)
-                    else -> enabledFeature.feature.title
+                    else -> stringProvider.getString(enabledFeature.feature.titleRes)
                 }
                 val description = when (enabledFeature.feature) {
                     FeatureFlags.Threads -> stringProvider.getString(R.string.screen_labs_enable_threads_description)
                     FeatureFlags.SendGalleryMessages -> stringProvider.getString(R.string.screen_labs_enable_gallery_description)
                     FeatureFlags.Knock -> stringProvider.getString(R.string.screen_labs_enable_knocking_description)
-                    else -> enabledFeature.feature.description
+                    else -> enabledFeature.feature.descriptionRes
+                        .takeIf { it != 0 }
+                        ?.let(stringProvider::getString)
                 }
                 val icon = when (enabledFeature.feature) {
                     FeatureFlags.Threads -> CompoundIcons.Threads()

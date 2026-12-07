@@ -1,5 +1,6 @@
 /*
- * Copyright (c) 2026 Element Creations Ltd.
+ * Copyright (c) 2025 Element Creations Ltd.
+ * Copyright 2023-2025 New Vector Ltd.
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial.
  * Please see LICENSE files in the repository root for full details.
@@ -14,7 +15,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
-import android.location.Location
 import android.location.LocationManager
 import android.os.Handler
 import android.os.HandlerThread
@@ -26,60 +26,83 @@ import androidx.core.location.LocationListenerCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.location.LocationRequestCompat
 import androidx.core.os.ExecutorCompat
+import io.element.android.features.location.api.Location
 import io.element.android.libraries.core.data.tryOrNull
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.flowOf
-import org.maplibre.compose.location.AndroidLocationBackend
-import org.maplibre.compose.location.LocationAccuracy
-import org.maplibre.compose.location.LocationEvent
-import org.maplibre.compose.location.LocationProvider
-import org.maplibre.compose.location.LocationRequest
-import org.maplibre.compose.location.LocationUnavailableReason
-import org.maplibre.compose.location.asMaplibreLocationUpdate
-import org.maplibre.spatialk.units.extensions.inMeters
-import java.util.ServiceLoader
+import kotlin.time.Duration
 
-/**
- * Creates the location provider to use.
- *
- * Mostly mirrors `createDefaultLocationProvider` from maplibre compose: any [AndroidLocationBackend]
- * registered through [ServiceLoader] takes precedence, highest [priority]
- * first. When no backend is available it falls back to [PlatformLocationProvider].
- */
-fun createLocationProvider(context: Context): LocationProvider {
-    val backend = tryOrNull {
-        ServiceLoader.load(AndroidLocationBackend::class.java)
-            .filter { it.isAvailable(context) }
-            .minWithOrNull(compareByDescending<AndroidLocationBackend> { it.priority }.thenBy { it.id })
+/** What the caller needs from the location updates. */
+data class LocationRequest(
+    /** Minimum interval between two updates. */
+    val minimumInterval: Duration,
+    /** Minimum distance between two updates, in meters. */
+    val minimumDistanceMeters: Double,
+    /**
+     * High accuracy is required for live location sharing: with a balanced quality, some providers (e.g. microG) never
+     * enable the GPS, so no update is received when no network location is available.
+     */
+    val highAccuracy: Boolean,
+)
+
+sealed interface LocationEvent {
+    data class Update(val location: Location) : LocationEvent
+
+    data class Unavailable(val reason: Reason) : LocationEvent
+
+    enum class Reason {
+        ServicesDisabled,
+        TemporarilyUnavailable,
+        PermissionDenied,
+        Unsupported,
+        Unknown,
     }
-    return backend?.createLocationProvider(context) ?: PlatformLocationProvider(context)
 }
+
+interface LocationProvider {
+    fun updates(request: LocationRequest): Flow<LocationEvent>
+}
+
+/** Creates the location provider: Android's own, without any fused backend. */
+fun createLocationProvider(context: Context): LocationProvider = PlatformLocationProvider(context)
 
 @Composable
 fun rememberLocationProvider(context: Context = LocalContext.current): LocationProvider {
     return remember(context) { createLocationProvider(context) }
 }
 
-class PlatformLocationProvider(
+/** A provider for a caller without the location permission, which reports the permission as denied. */
+class NotGrantedLocationProvider : LocationProvider {
+    override fun updates(request: LocationRequest): Flow<LocationEvent> {
+        return flowOf(LocationEvent.Unavailable(LocationEvent.Reason.PermissionDenied))
+    }
+}
+
+@Composable
+fun rememberNotGrantedLocationProvider(): NotGrantedLocationProvider {
+    return remember { NotGrantedLocationProvider() }
+}
+
+private class PlatformLocationProvider(
     private val context: Context,
 ) : LocationProvider {
     @SuppressLint("MissingPermission")
     override fun updates(request: LocationRequest): Flow<LocationEvent> = callbackFlow {
         if (!context.hasLocationPermission()) {
-            trySend(LocationEvent.Unavailable(LocationUnavailableReason.PermissionDenied))
+            trySend(LocationEvent.Unavailable(LocationEvent.Reason.PermissionDenied))
             close()
             return@callbackFlow
         }
         val locationManager = context.getSystemService(LocationManager::class.java)
         val listener = object : LocationListenerCompat {
-            override fun onLocationChanged(location: Location) {
-                trySend(location.asMaplibreLocationUpdate())
+            override fun onLocationChanged(location: android.location.Location) {
+                trySend(LocationEvent.Update(location.toApiLocation()))
             }
 
             override fun onProviderDisabled(provider: String) {
-                trySend(LocationEvent.Unavailable(LocationUnavailableReason.ServicesDisabled))
+                trySend(LocationEvent.Unavailable(LocationEvent.Reason.ServicesDisabled))
             }
         }
 
@@ -91,20 +114,26 @@ class PlatformLocationProvider(
                 registered = false
             }
             if (!LocationManagerCompat.isLocationEnabled(locationManager)) {
-                trySend(LocationEvent.Unavailable(LocationUnavailableReason.ServicesDisabled))
+                trySend(LocationEvent.Unavailable(LocationEvent.Reason.ServicesDisabled))
                 return
             }
             val provider = PROVIDERS_BY_PRIORITY.firstOrNull { LocationManagerCompat.hasProvider(locationManager, it) }
             if (provider == null) {
-                trySend(LocationEvent.Unavailable(LocationUnavailableReason.Unsupported))
+                trySend(LocationEvent.Unavailable(LocationEvent.Reason.Unsupported))
                 return
             }
             locationManager.getLastKnownLocation(provider)?.let { location ->
-                trySend(location.asMaplibreLocationUpdate())
+                trySend(LocationEvent.Update(location.toApiLocation()))
             }
             val locationRequestCompat = LocationRequestCompat.Builder(request.minimumInterval.inWholeMilliseconds)
-                .setQuality(request.accuracy.toLocationRequestQuality())
-                .setMinUpdateDistanceMeters(request.minimumDistance.inMeters.toFloat())
+                .setQuality(
+                    if (request.highAccuracy) {
+                        LocationRequestCompat.QUALITY_HIGH_ACCURACY
+                    } else {
+                        LocationRequestCompat.QUALITY_BALANCED_POWER_ACCURACY
+                    }
+                )
+                .setMinUpdateDistanceMeters(request.minimumDistanceMeters.toFloat())
                 .build()
             LocationManagerCompat.requestLocationUpdates(
                 locationManager,
@@ -123,10 +152,10 @@ class PlatformLocationProvider(
                 try {
                     refreshRegistration()
                 } catch (error: SecurityException) {
-                    trySend(LocationEvent.Unavailable(LocationUnavailableReason.PermissionDenied, error))
+                    trySend(LocationEvent.Unavailable(LocationEvent.Reason.PermissionDenied))
                     close()
                 } catch (error: IllegalArgumentException) {
-                    trySend(LocationEvent.Unavailable(reason = null, cause = error))
+                    trySend(LocationEvent.Unavailable(LocationEvent.Reason.Unknown))
                     close()
                 }
             }
@@ -144,10 +173,10 @@ class PlatformLocationProvider(
             )
             refreshRegistration()
         } catch (error: SecurityException) {
-            trySend(LocationEvent.Unavailable(LocationUnavailableReason.PermissionDenied, error))
+            trySend(LocationEvent.Unavailable(LocationEvent.Reason.PermissionDenied))
             close()
         } catch (error: IllegalArgumentException) {
-            trySend(LocationEvent.Unavailable(reason = null, cause = error))
+            trySend(LocationEvent.Unavailable(LocationEvent.Reason.Unknown))
             close()
         }
         awaitClose {
@@ -171,21 +200,10 @@ class PlatformLocationProvider(
 private fun Context.hasLocationPermission(): Boolean =
     checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
         PackageManager.PERMISSION_GRANTED ||
-        checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==
-        PackageManager.PERMISSION_GRANTED
+        checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
-private fun LocationAccuracy.toLocationRequestQuality(): Int = when (this) {
-    LocationAccuracy.BestForNavigation, LocationAccuracy.High -> LocationRequestCompat.QUALITY_HIGH_ACCURACY
-    LocationAccuracy.Balanced -> LocationRequestCompat.QUALITY_BALANCED_POWER_ACCURACY
-    LocationAccuracy.Low, LocationAccuracy.Lowest -> LocationRequestCompat.QUALITY_LOW_POWER
-}
-
-class NotGrantedLocationProvider : LocationProvider {
-    override fun updates(request: LocationRequest): Flow<LocationEvent> {
-        return flowOf(LocationEvent.Unavailable(LocationUnavailableReason.PermissionDenied))
-    }
-}
-@Composable
-fun rememberNotGrantedLocationProvider(): NotGrantedLocationProvider {
-    return remember { NotGrantedLocationProvider() }
-}
+private fun android.location.Location.toApiLocation(): Location = Location(
+    lat = latitude,
+    lon = longitude,
+    accuracy = if (hasAccuracy()) accuracy else null,
+)

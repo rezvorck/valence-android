@@ -22,7 +22,7 @@
   <string name="screen_onboarding_sign_up">"Създаване на акаунт"</string>
   <string name="screen_onboarding_welcome_back">"Добре дошли отново"</string>
   <string name="screen_onboarding_welcome_message">"Добре дошли в най-бързия %1$s досега. Супер зареден за скорост и простота."</string>
-  <string name="screen_onboarding_welcome_title">"Бъдете в стихията си"</string>
+  <string name="screen_onboarding_welcome_title">"Valence"</string>
   <string name="screen_qr_code_login_invalid_scan_state_retry_button">"Повторен опит"</string>
   <string name="screen_qr_code_login_verify_code_title">"Вашият код за потвърждение"</string>
   <string name="screen_server_confirmation_message_login_matrix_dot_org">"Matrix е отворена мрежа за сигурна, децентрализирана комуникация."</string>

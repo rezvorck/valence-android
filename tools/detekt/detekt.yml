@@ -333,10 +333,3 @@ Compose:
     active: true
   ModifierShouldBeForwardedToEveryBranch:
     active: true
-
-# Custom rules from :tests:detekt-rules. Since detekt 2, a rule only runs if it is listed in the configuration.
-ElementXRules:
-  RunCatchingNotAllowed:
-    active: true
-  ByPreferencesDataStoreNotAllowed:
-    active: true

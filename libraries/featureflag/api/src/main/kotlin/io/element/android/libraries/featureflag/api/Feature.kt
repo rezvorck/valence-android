@@ -8,39 +8,34 @@
 
 package io.element.android.libraries.featureflag.api
 
+import androidx.annotation.StringRes
 import io.element.android.libraries.core.meta.BuildMeta
 
-/**
- * Describes one feature flag: how it is identified, how it is presented in the developer options, and what it defaults to.
- */
 interface Feature {
     /**
      * Unique key to identify the feature.
      */
     val key: String
-
     /**
-     * Title to show in the UI. Not needed to be translated as it's only dev accessible.
+     * Title to show in the UI.
      */
-    val title: String
-
+    @get:StringRes
+    val titleRes: Int
     /**
-     * Optional description to give more context on the feature.
+     * Optional description to give more context on the feature. 0 when the feature has no description.
      */
-    val description: String?
-
+    @get:StringRes
+    val descriptionRes: Int
     /**
      * Calculate the default value of the feature (enabled or disabled) given a [BuildMeta].
      */
     val defaultValue: (BuildMeta) -> Boolean
-
     /**
      * Whether the feature is finished or not.
      * If false: the feature is still in development, it will appear in the developer options screen to be able to enable it and test it.
      * If true: the feature is finished, it will not appear in the developer options screen.
      */
     val isFinished: Boolean
-
     /**
      * Whether the feature is only available in Labs (and not in developer options).
      * Feature flags that set this to `true` can be enabled by any users, not only those that have enabled developer mode.

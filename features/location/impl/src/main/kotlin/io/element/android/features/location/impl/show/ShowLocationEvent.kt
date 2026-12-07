@@ -11,11 +11,11 @@ package io.element.android.features.location.impl.show
 import io.element.android.features.location.api.Location
 
 sealed interface ShowLocationEvent {
+    /** Opens the location in a map application. */
     data class Share(val location: Location) : ShowLocationEvent
-    data class TrackMyLocation(val enabled: Boolean) : ShowLocationEvent
-    data object DismissDialog : ShowLocationEvent
-    data object RequestPermissions : ShowLocationEvent
-    data object OpenAppSettings : ShowLocationEvent
-    data object OpenLocationSettings : ShowLocationEvent
+
+    /** Shows the given share on the map, in a live location screen with several sharers. */
+    data class Focus(val item: LocationShareItem) : ShowLocationEvent
+
     data object StopLocationSharing : ShowLocationEvent
 }

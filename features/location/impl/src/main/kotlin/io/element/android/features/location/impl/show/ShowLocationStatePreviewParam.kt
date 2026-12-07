@@ -11,8 +11,6 @@ package io.element.android.features.location.impl.show
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import io.element.android.features.enterprise.api.remoteconfig.MapTilerConfig
 import io.element.android.features.location.api.Location
-import io.element.android.features.location.impl.common.ui.LocationConstraintsDialogState
-import io.element.android.features.location.impl.common.userlocation.UserLocationState
 import io.element.android.libraries.designsystem.components.avatar.AvatarData
 import io.element.android.libraries.designsystem.components.avatar.AvatarSize
 import io.element.android.libraries.designsystem.preview.USER_NAME_ALICE
@@ -26,21 +24,9 @@ class ShowLocationStatePreviewParam : PreviewParameterProvider<ShowLocationState
             aShowLocationState(),
             aShowLocationState(isLive = true),
             aShowLocationState(isLive = true, locationShares = emptyList()),
-            aShowLocationState(
-                constraintsDialogState = LocationConstraintsDialogState.PermissionDenied,
-            ),
-            aShowLocationState(
-                constraintsDialogState = LocationConstraintsDialogState.PermissionRationale,
-            ),
-            aShowLocationState(
-                constraintsDialogState = LocationConstraintsDialogState.LocationServiceDisabled,
-            ),
-            aShowLocationState(isTrackMyLocation = true),
             aShowLocationState(mapTilerConfig = null),
         )
 }
-
-private const val APP_NAME = "ApplicationName"
 
 internal fun aPreviewMapTilerConfig() = MapTilerConfig(
     apiKey = "preview_api_key",
@@ -52,25 +38,15 @@ internal fun aPreviewMapTilerConfig() = MapTilerConfig(
 fun aShowLocationState(
     mapTilerConfig: MapTilerConfig? = aPreviewMapTilerConfig(),
     isLive: Boolean = false,
-    constraintsDialogState: LocationConstraintsDialogState = LocationConstraintsDialogState.None,
     locationShares: List<LocationShareItem> = listOf(aLocationShareItem(isLive = isLive)),
     focusedLocation: LocationShareItem? = locationShares.firstOrNull(),
-    isTrackMyLocation: Boolean = false,
-    userLocationState: UserLocationState = UserLocationState(null),
-    appName: String = APP_NAME,
-    hideUserLocationPuck: Boolean = false,
     eventSink: (ShowLocationEvent) -> Unit = {},
 ): ShowLocationState {
     return ShowLocationState(
         mapTilerConfig = mapTilerConfig,
-        dialogState = constraintsDialogState,
+        isLive = isLive,
         locationShares = locationShares.toImmutableList(),
         focusedLocation = focusedLocation,
-        isTrackMyLocation = isTrackMyLocation,
-        userLocationState = userLocationState,
-        hideUserLocationPuck = hideUserLocationPuck,
-        appName = appName,
-        isLive = isLive,
         eventSink = eventSink,
     )
 }

@@ -10,4 +10,5 @@
   <string name="screen_identity_use_another_device">"Использовать другое устройство"</string>
   <string name="screen_notification_optin_subtitle">"Вы можете изменить настройки позже."</string>
   <string name="screen_notification_optin_title">"Разрешите отправку уведомлений"</string>
+  <string name="screen_identity_confirmation_sign_out">"Выйти"</string>
 </resources>

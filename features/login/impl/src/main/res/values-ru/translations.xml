@@ -48,8 +48,8 @@
   <string name="screen_onboarding_sign_in_with_qr_code">"Войти с QR-кодом"</string>
   <string name="screen_onboarding_sign_up">"Создать аккаунт"</string>
   <string name="screen_onboarding_welcome_back">"С возвращением"</string>
-  <string name="screen_onboarding_welcome_message">"Добро пожаловать в быстрый и простой %1$s."</string>
-  <string name="screen_onboarding_welcome_title">"Элементарно."</string>
+  <string name="screen_onboarding_welcome_message">"Добро пожаловать в %1$s — быстрый и простой мессенджер для Matrix."</string>
+  <string name="screen_onboarding_welcome_title">"Valence"</string>
   <string name="screen_qr_code_login_connecting_subtitle">"Установление безопасного соединения"</string>
   <string name="screen_qr_code_login_connection_note_secure_state_description">"Не удалось установить безопасное соединение с новым устройством. Не беспокойтесь, существующие устройства в безопасности."</string>
   <string name="screen_qr_code_login_connection_note_secure_state_list_header">"Что теперь?"</string>
@@ -96,4 +96,7 @@
   <string name="screen_qr_code_login_verify_code_title">"Ваш код подтверждения"</string>
   <string name="screen_server_confirmation_message_login_matrix_dot_org">"Matrix — это открытая сеть для безопасной децентрализованной связи."</string>
   <string name="screen_server_confirmation_title_picker_mode">"Выберите сервер"</string>
+  <string name="error_account_already_logged_in_title">"Повторный вход"</string>
+  <string name="screen_onboarding_add_account_subtitle">"В приложение можно добавить несколько аккаунтов и легко переключаться между ними."</string>
+  <string name="screen_onboarding_add_account_title">"Войти в другой аккаунт"</string>
 </resources>

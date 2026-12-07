@@ -9,14 +9,11 @@
 @file:Suppress("UnstableApiUsage")
 
 import com.android.build.api.variant.BuildConfigField
-import com.android.build.api.variant.FilterConfiguration.FilterType.ABI
 import com.android.build.gradle.internal.tasks.factory.dependsOn
-import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
 import config.BuildTimeConfig
 import extension.AssetCopyTask
 import extension.GitBranchNameValueSource
 import extension.GitRevisionValueSource
-import extension.allEnterpriseImpl
 import extension.allFeaturesImpl
 import extension.allLibrariesImpl
 import extension.allServicesImpl
@@ -24,29 +21,37 @@ import extension.buildConfigFieldStr
 import extension.environmentOrGradleValue
 import extension.locales
 import extension.setupDependencyInjection
-import extension.setupSentryMappingUpload
 import extension.testCommonDependencies
 import java.util.Locale
 
 plugins {
     id("io.element.android-compose-application")
-    // When using precompiled plugins, we need to apply the firebase plugin like this
-    id(libs.plugins.firebaseAppDistribution.get().pluginId)
     id("kotlin-parcelize")
     alias(libs.plugins.licensee)
     alias(libs.plugins.kotlin.serialization)
-    // To be able to update the firebase.xml files, uncomment and build the project
-    // alias(libs.plugins.gms.google.services)
 }
 
 android {
-    namespace = "io.element.android.x"
+    namespace = "ru.rezvorck.valence"
 
     defaultConfig {
         applicationId = BuildTimeConfig.APPLICATION_ID
         targetSdk = Versions.TARGET_SDK
         versionCode = Versions.VERSION_CODE
         versionName = Versions.VERSION_NAME
+
+        // Valence has a single variant, without product flavors.
+        buildConfigFieldStr("SHORT_FLAVOR_DESCRIPTION", "F")
+        buildConfigFieldStr("FLAVOR_DESCRIPTION", "FOSS")
+
+        // Custom scheme for the OAuth redirect: the reverse-DNS of the application ID, which is also the reverse-DNS of the
+        // host of the client website, logo, terms and privacy policy URLs (rezvorck.ru), as the authentication servers (MAS)
+        // require for custom schemes.
+        resValue(
+            "string",
+            "login_redirect_scheme",
+            BuildTimeConfig.METADATA_HOST_REVERSED ?: BuildTimeConfig.APPLICATION_ID,
+        )
 
         // Used by the activity-alias ".ElementLinksActivity" in AndroidManifest.xml
         manifestPlaceholders["elementLinksEnabled"] = BuildTimeConfig.ELEMENT_LINKS_ENABLED.toString()
@@ -97,16 +102,6 @@ android {
             storeFile = file("./signature/debug.keystore")
             storePassword = "android"
         }
-        register("nightly") {
-            keyAlias = environmentOrGradleValue("ELEMENT_ANDROID_NIGHTLY_KEYID", "signing.element.nightly.keyId")
-            keyPassword = environmentOrGradleValue("ELEMENT_ANDROID_NIGHTLY_KEYPASSWORD", "signing.element.nightly.keyPassword")
-            storeFile = file(
-                environmentOrGradleValue("ELEMENT_ANDROID_NIGHTLY_STOREFILE", "signing.element.nightly.storeFile")
-                    ?.ifBlank { null }
-                    ?: "./signature/nightly.keystore"
-            )
-            storePassword = environmentOrGradleValue("ELEMENT_ANDROID_NIGHTLY_STOREPASSWORD", "signing.element.nightly.storePassword")
-        }
     }
 
     val baseAppName = BuildTimeConfig.APPLICATION_NAME
@@ -114,25 +109,15 @@ android {
     logger.warnInBox("Building ${defaultConfig.applicationId} ($baseAppName) [$buildType]")
 
     buildTypes {
-        val oAuthRedirectSchemeBase = BuildTimeConfig.METADATA_HOST_REVERSED ?: "io.element.android"
         getByName("debug") {
-            resValue("string", "app_name", "$baseAppName dbg")
-            resValue(
-                "string",
-                "login_redirect_scheme",
-                "$oAuthRedirectSchemeBase.debug",
-            )
-            applicationIdSuffix = ".debug"
+            // Same name as the release, the debug builds are told apart by their version name.
+            resValue("string", "app_name", baseAppName)
+            versionNameSuffix = "-debug"
             signingConfig = signingConfigs.getByName("debug")
         }
 
         getByName("release") {
             resValue("string", "app_name", baseAppName)
-            resValue(
-                "string",
-                "login_redirect_scheme",
-                oAuthRedirectSchemeBase,
-            )
             signingConfig = signingConfigs.getByName("debug")
 
             optimization {
@@ -145,65 +130,12 @@ android {
                 // as the former `keepRules.files` DSL is deprecated since AGP 9.
             }
         }
-
-        register("nightly") {
-            val release = getByName("release")
-            initWith(release)
-            applicationIdSuffix = ".nightly"
-            versionNameSuffix = "-nightly"
-            resValue("string", "app_name", "$baseAppName nightly")
-            resValue(
-                "string",
-                "login_redirect_scheme",
-                "$oAuthRedirectSchemeBase.nightly",
-            )
-            matchingFallbacks += listOf("release")
-            signingConfig = signingConfigs.getByName("nightly")
-
-            firebaseAppDistribution {
-                artifactType = "APK"
-                // We upload the universal APK to fix this error:
-                // "App Distribution found more than 1 output file for this variant.
-                // Please contact firebase-support@google.com for help using APK splits with App Distribution."
-                artifactPath = "$rootDir/app/build/outputs/apk/gplay/nightly/app-gplay-universal-nightly.apk"
-                // artifactType = "AAB"
-                // artifactPath = "$rootDir/app/build/outputs/bundle/nightly/app-nightly.aab"
-                releaseNotesFile = "tools/release/ReleaseNotesNightly.md"
-                groups = if (isEnterpriseBuild) {
-                    "enterprise-testers"
-                } else {
-                    "external-testers"
-                }
-                // This should not be required, but if I do not add the appId, I get this error:
-                // "App Distribution halted because it had a problem uploading the APK: [404] Requested entity was not found."
-                appId = if (isEnterpriseBuild) {
-                    "1:912726360885:android:3f7e1fe644d99d5a00427c"
-                } else {
-                    "1:912726360885:android:e17435e0beb0303000427c"
-                }
-            }
-        }
     }
 
     buildFeatures {
         buildConfig = true
         resValues = true
     }
-    flavorDimensions += "store"
-    productFlavors {
-        create("gplay") {
-            dimension = "store"
-            isDefault = true
-            buildConfigFieldStr("SHORT_FLAVOR_DESCRIPTION", "G")
-            buildConfigFieldStr("FLAVOR_DESCRIPTION", "GooglePlay")
-        }
-        create("fdroid") {
-            dimension = "store"
-            buildConfigFieldStr("SHORT_FLAVOR_DESCRIPTION", "F")
-            buildConfigFieldStr("FLAVOR_DESCRIPTION", "FDroid")
-        }
-    }
-
     packaging {
         resources.pickFirsts += setOf(
             "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
@@ -216,16 +148,6 @@ android {
 }
 
 androidComponents {
-    // map for the version codes last digit
-    // x86 must have greater values than arm
-    // 64 bits have greater value than 32 bits
-    val abiVersionCodes = mapOf(
-        "armeabi-v7a" to 1,
-        "arm64-v8a" to 2,
-        "x86" to 3,
-        "x86_64" to 4,
-    )
-
     // Keep the git info lazy: these providers are only evaluated when the BuildConfig task runs, so they're task inputs
     // and not configuration cache inputs. Calling `.get()` at configuration time would invalidate the configuration cache
     // on every commit or branch switch.
@@ -236,71 +158,42 @@ androidComponents {
         variant.buildConfigFields?.put("GIT_REVISION", gitRevision.map { BuildConfigField("String", "\"$it\"", null) })
         variant.buildConfigFields?.put("GIT_BRANCH_NAME", gitBranchName.map { BuildConfigField("String", "\"$it\"", null) })
 
-        // Register the R8 keep rules source folders for optimized build types (release, nightly).
+        // Register the R8 keep rules source folders for the optimized build type (release).
         // Replaces the deprecated `optimization.keepRules.files` DSL (AGP 9+).
         if (variant.buildType != "debug") {
             variant.sources.keepRules?.let { keepRules ->
                 // Common rules, always applied.
                 keepRules.addStaticSourceDirectory("proguard/common")
 
-                // F-Droid builds are not obfuscated. GPlay builds are obfuscated, as required by Google Play.
-                if (variant.flavorName == "fdroid") {
-                    keepRules.addStaticSourceDirectory("proguard/fdroid")
-                }
+                // Like the F-Droid builds of Element X, release builds are not obfuscated.
+                keepRules.addStaticSourceDirectory("proguard/release")
             }
         }
 
-        // Assigns a different version code for each output APK
-        // other than the universal APK.
-        variant.outputs.forEach { output ->
-            val name = output.filters.find { it.filterType == ABI }?.identifier
-
-            // Stores the value of abiCodes that is associated with the ABI for this variant.
-            val abiCode = abiVersionCodes[name] ?: 0
-            // Assigns the new version code to output.versionCode, which changes the version code
-            // for only the output APK, not for the variant itself.
-            output.versionCode.set((output.versionCode.orNull ?: 0) * 10 + abiCode)
-        }
     }
 
     val reportingExtension: ReportingExtension = project.extensions.getByType(ReportingExtension::class.java)
     configureLicensesTasks(reportingExtension)
 }
 
-// Upload the R8 mapping file to Sentry, for GPlay release and nightly builds built on the CI.
-setupSentryMappingUpload()
-
 setupDependencyInjection(generateNodeFactories = false)
 
 dependencies {
     allLibrariesImpl()
     allServicesImpl(project)
-    if (isEnterpriseBuild) {
-        allEnterpriseImpl(project)
-        implementation(projects.appicon.enterprise)
-    } else {
-        implementation(projects.features.enterprise.implFoss)
-        implementation(projects.appicon.element)
-    }
+    // Valence is FOSS only: the enterprise submodule (Element Pro) is not part of this fork.
+    implementation(projects.features.enterprise.implFoss)
+    implementation(projects.appicon.element)
     allFeaturesImpl(project)
     implementation(projects.features.migration.api)
     implementation(projects.appnav)
     implementation(projects.appconfig)
     implementation(projects.services.analytics.compose)
 
-    if (ModulesConfig.pushProvidersConfig.includeFirebase) {
-        "gplayImplementation"(projects.libraries.pushproviders.firebase)
-    }
+    // Push: UnifiedPush only, Valence does not ship the Firebase components (see BuildTimeConfig.PUSH_CONFIG_INCLUDE_*).
     if (ModulesConfig.pushProvidersConfig.includeUnifiedPush) {
         implementation(projects.libraries.pushproviders.unifiedpush)
     }
-
-    // The native call's PostHog client. F-Droid builds must not include PostHog, see https://github.com/element-hq/element-x-android/issues/7801
-    "gplayImplementation"(projects.features.callnative.posthog)
-
-    // Google Play Services fused location backend. Discovered at runtime via ServiceLoader by the
-    // location feature.
-    "gplayImplementation"(libs.maplibre.compose.location.runtime.gms)
 
     implementation(libs.appyx.core)
     implementation(libs.androidx.splash)

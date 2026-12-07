@@ -44,14 +44,11 @@ class DefaultShowLocationEntryPointTest {
                 presenterFactory = { mode ->
                     ShowLocationPresenter(
                         mode = mode,
-                        permissionsPresenterFactory = { FakePermissionsPresenter() },
                         locationActions = FakeLocationActions(),
-                        buildMeta = aBuildMeta(),
                         dateFormatter = FakeDateFormatter(),
                         stringProvider = FakeStringProvider(),
                         joinedRoom = joinedRoom,
                         liveLocationShareManager = FakeActiveLiveLocationShareManager(),
-                        userLocationStateFactory = FakeUserLocationStateFactory(),
                         locationService = FakeLocationService(),
                     )
                 },

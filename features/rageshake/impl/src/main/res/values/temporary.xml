@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_bug_report_share_title">"Send the bug report"</string>
+    <string name="screen_bug_report_email_subject">"%1$s %2$s bug report"</string>
+    <string name="screen_bug_report_destination">"Reports go to the Valence developer: Matrix @rezvorck:matrix.org, Telegram @rezvorck, email rezvorck@gmail.com."</string>
+</resources>

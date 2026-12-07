@@ -50,7 +50,7 @@ data class NotifiableMessageEvent(
     override val description: String = body.orEmpty()
 
     // Example of value:
-    // content://io.element.android.x.debug.notifications.fileprovider/downloads/temp/notif/matrix.org/XGItzSDOnSyXjYtOPfiKexDJ
+    // content://ru.rezvorck.valence.notifications.fileprovider/downloads/temp/notif/matrix.org/XGItzSDOnSyXjYtOPfiKexDJ
     val imageUri: Uri?
         get() = imageUriString?.toUri()
 }

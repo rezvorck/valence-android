@@ -1,6 +1,27 @@
-# AGENTS.md — Element X Android
+# AGENTS.md — Valence (fork of Element X Android)
 
-> **Repo:** `element-hq/element-x-android` — Android Matrix client (Compose UI + `matrix-rust-sdk`).
+> **Repo:** `rezvorck/valence-android` — Android Matrix client (Compose UI + `matrix-rust-sdk`), a fork of `element-hq/element-x-android`.
+
+## Valence fork notes
+
+* Identity: `applicationId`/namespace/OAuth scheme `ru.rezvorck.valence`, app name «Valence», version in `plugins/src/main/kotlin/Versions.kt`.
+  One FOSS build: no product flavors, no `nightly` build type, no Enterprise build in practice (the Gradle plumbing is kept but the
+  submodule is gone). Debug and release share the app name; debug has a `-debug` version suffix.
+* Never reintroduce PostHog, Sentry or Firebase: `ModulesConfig.analyticsConfig` is always `Disabled`, `BuildMeta.isElement()` stays
+  `false` for Valence (that is what disables Element's endpoints). Push is UnifiedPush only; without a distributor app the app just
+  polls in the background and shows no error dialog.
+* Bug reports (`DefaultBugReporter`) are shared through the Android share sheet (text + optional zip), never posted automatically.
+* OAuth client metadata (`BuildTimeConfig`) points at `https://rezvorck.ru/valence/`; the authentication servers require the redirect
+  scheme to be the reverse-DNS of that host and the logo/terms/privacy URLs to be https on the same host.
+* Strings: English in `values/localazy.xml`, other locales in `values-*/translations.xml`, new strings in `values/temporary.xml`;
+  all are edited directly (no Localazy sync). Keep `%1$s` placeholders. Brand copy is Valence, references to the Element ecosystem
+  (Element Call, Element Web/Desktop in the QR instructions, Element Classic) stay.
+* Memory: the build runs on a phone with `gradle.properties` tuned for it (Gradle 5 GB, Kotlin compiler in-process, 2 workers, no lint
+  in release). Do not add a separate Kotlin daemon heap.
+* `gradle/compat/` carries the sqlite-jdbc overlay needed by SQLDelight on the musl build host; `SqlDelightCompat.kt` wires it.
+
+---
+
 
 ---
 

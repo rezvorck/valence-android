@@ -36,15 +36,11 @@ val excludedKoverSubProjects = listOf(
     ":annotations",
     ":codegen",
     ":tests:testutils",
-    // Only used by the screenshot tests
-    ":tests:screenshotutils",
     // Exclude modules which are not Android libraries
     // See https://github.com/Kotlin/kotlinx-kover/issues/312
     ":libraries:core",
     ":libraries:coroutines",
     ":libraries:di",
-    ":tests:detekt-rules",
-    ":tests:konsist",
 ) + localAarProjects
 
 private fun Project.kover(any: Any) {
@@ -136,10 +132,10 @@ fun Project.setupKover() {
                         // Copied from Appyx
                         "io.element.android.libraries.architecture.appyx.SafeChildrenTransitionScope",
                         // DI-generated classes
-                        "io.element.android.x.di.*Impl",
-                        "io.element.android.x.di.*Impls",
-                        "io.element.android.x.di.*Mirror",
-                        "io.element.android.x.di.*Factory",
+                        "ru.rezvorck.valence.di.*Impl",
+                        "ru.rezvorck.valence.di.*Impls",
+                        "ru.rezvorck.valence.di.*Mirror",
+                        "ru.rezvorck.valence.di.*Factory",
                         $$"io.element.android.*$Metro*",
                         $$"io.element.android.*$Factory*",
                         $$"io.element.android.*$Impl*",
@@ -256,7 +252,7 @@ fun Project.setupKover() {
 
 fun KoverVariantCreateConfig.defaultVariants(project: Project) {
     if (project.path == ":app") {
-        addWithDependencies("gplayDebug")
+        addWithDependencies("debug")
     } else {
         addWithDependencies("debug", "jvm", optional = true)
     }

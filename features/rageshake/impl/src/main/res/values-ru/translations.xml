@@ -19,4 +19,7 @@
   <string name="screen_bug_report_send_notification_settings_description">"Если у Вас возникли проблемы с уведомлениями, загрузка настроек уведомлений может помочь нам определить причину проблемы. Обратите внимание, что эти правила могут содержать конфиденциальную информацию, такую ​​как Ваше отображаемое имя или ключевые слова, по которым должны срабатывать уведомления."</string>
   <string name="screen_bug_report_send_notification_settings_title">"Настройки отправки уведомлений"</string>
   <string name="screen_bug_report_view_logs">"Просмотр журналов"</string>
+  <string name="screen_bug_report_share_title">"Отправить отчёт об ошибке"</string>
+  <string name="screen_bug_report_email_subject">"Отчёт об ошибке %1$s %2$s"</string>
+  <string name="screen_bug_report_destination">"Отчёты получает разработчик Valence: Matrix @rezvorck:matrix.org, Telegram @rezvorck, почта rezvorck@gmail.com."</string>
 </resources>

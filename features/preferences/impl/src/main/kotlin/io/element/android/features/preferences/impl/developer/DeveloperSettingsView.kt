@@ -52,7 +52,7 @@ fun DeveloperSettingsView(
     }
     if (state.markAllRoomsAsReadAction.isConfirming()) {
         ConfirmationDialog(
-            title = "Are you sure you want to mark all the rooms as read?",
+            title = stringResource(R.string.screen_developer_settings_mark_all_rooms_as_read_confirmation_title),
             content = "",
             submitText = stringResource(CommonStrings.action_yes),
             onSubmitClick = { state.eventSink(DeveloperSettingsEvent.MarkAllRoomsAsRead(needsConfirmation = false)) },
@@ -78,7 +78,6 @@ fun DeveloperSettingsView(
         },
         title = stringResource(id = CommonStrings.common_developer_options)
     ) {
-        // Note: this is OK to hardcode strings in this debug screen.
         AppDeveloperSettingsView(
             state = state.appDeveloperSettingsState,
         )
@@ -93,10 +92,10 @@ fun DeveloperSettingsView(
         MarkAllRoomsAsReadCategory(state)
 
         if (state.isEnterpriseBuild) {
-            PreferenceCategory(title = "Theme") {
+            PreferenceCategory(title = stringResource(R.string.screen_developer_settings_theme_section_title)) {
                 ListItem(
                     content = {
-                        Text("Change brand color")
+                        Text(stringResource(R.string.screen_developer_settings_change_brand_color))
                     },
                     onClick = {
                         state.eventSink(DeveloperSettingsEvent.SetShowColorPicker(true))
@@ -104,7 +103,7 @@ fun DeveloperSettingsView(
                 )
                 ListItem(
                     content = {
-                        Text("Reset brand color")
+                        Text(stringResource(R.string.screen_developer_settings_reset_brand_color))
                     },
                     onClick = {
                         state.eventSink(DeveloperSettingsEvent.ChangeBrandColor(null))
@@ -116,12 +115,12 @@ fun DeveloperSettingsView(
         extraOptions()
 
         val cache = state.cacheSize
-        PreferenceCategory(title = "Cache") {
+        PreferenceCategory(title = stringResource(R.string.screen_developer_settings_cache_section_title)) {
             ListItem(
-                content = { Text("Database sizes") },
+                content = { Text(stringResource(R.string.screen_developer_settings_database_sizes)) },
                 supportingContent = {
                     if (state.databaseSizes.isLoading()) {
-                        Text("Computing...")
+                        Text(stringResource(R.string.screen_developer_settings_computing))
                     } else {
                         val dbSizes = state.databaseSizes.dataOrNull()
                         if (dbSizes != null && dbSizes.isNotEmpty()) {
@@ -131,14 +130,14 @@ fun DeveloperSettingsView(
                                 }
                             }
                         } else {
-                            Text("Unknown")
+                            Text(stringResource(R.string.screen_developer_settings_unknown))
                         }
                     }
                 }
             )
             ListItem(
                 content = {
-                    Text("Vacuum stores")
+                    Text(stringResource(R.string.screen_developer_settings_vacuum_stores))
                 },
                 onClick = {
                     state.eventSink(DeveloperSettingsEvent.VacuumStores)
@@ -146,7 +145,7 @@ fun DeveloperSettingsView(
             )
             ListItem(
                 content = {
-                    Text("Clear cache")
+                    Text(stringResource(R.string.screen_developer_settings_clear_cache))
                 },
                 trailingContent = if (state.cacheSize.isLoading() || state.clearCacheAction.isLoading()) {
                     ListItemContent.Custom {
@@ -187,9 +186,9 @@ private fun SessionCategory(
     deviceId: DeviceId,
     onCopyToClipboard: (String) -> Unit,
 ) {
-    PreferenceCategory(title = "Session") {
+    PreferenceCategory(title = stringResource(R.string.screen_developer_settings_session_section_title)) {
         ListItem(
-            content = { Text("DeviceId") },
+            content = { Text(stringResource(CommonStrings.common_device_id)) },
             supportingContent = { Text(text = deviceId.value) },
             onClick = { onCopyToClipboard(deviceId.value) }
         )
@@ -198,18 +197,14 @@ private fun SessionCategory(
 
 @Composable
 private fun MarkAllRoomsAsReadCategory(state: DeveloperSettingsState) {
-    PreferenceCategory(title = "Room list") {
+    PreferenceCategory(title = stringResource(R.string.screen_developer_settings_room_list_section_title)) {
         ListItem(
             content = {
-                Text("Mark all rooms as read")
+                Text(stringResource(R.string.screen_developer_settings_mark_all_rooms_as_read))
             },
             supportingContent = {
                 Text(
-                    text = """
-                        This will send a private read receipt and a read marker in every room you are part of. 
-                        It's a long running operation that might get rate limited.
-                        It will run in the background but the app must be alive for it to finish.
-                        """.trimIndent(),
+                    text = stringResource(R.string.screen_developer_settings_mark_all_rooms_as_read_description),
                     style = ElementTheme.typography.fontBodySmRegular,
                     color = ElementTheme.colors.textSecondary,
                 )
@@ -230,7 +225,7 @@ private fun NotificationCategory(
     PreferenceCategory(title = stringResource(id = R.string.screen_notification_settings_title)) {
         ListItem(
             content = {
-                Text("Push rules")
+                Text(stringResource(R.string.screen_developer_settings_push_rules))
             },
             onClick = onPushRulesClick,
         )

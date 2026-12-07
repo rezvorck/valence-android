@@ -16,13 +16,8 @@ import io.element.android.features.enterprise.test.remoteconfig.aMapTilerConfig
 import io.element.android.features.location.api.Location
 import io.element.android.features.location.api.LocationService
 import io.element.android.features.location.api.ShowLocationMode
-import io.element.android.features.location.impl.aPermissionsState
-import io.element.android.features.location.impl.common.FakeUserLocationStateFactory
 import io.element.android.features.location.impl.common.actions.FakeLocationActions
-import io.element.android.features.location.impl.common.permissions.FakePermissionsPresenter
 import io.element.android.features.location.impl.common.permissions.PermissionsEvent
-import io.element.android.features.location.impl.common.permissions.PermissionsState
-import io.element.android.features.location.impl.common.ui.LocationConstraintsDialogState
 import io.element.android.features.location.test.FakeActiveLiveLocationShareManager
 import io.element.android.features.location.test.FakeLocationService
 import io.element.android.libraries.dateformatter.test.FakeDateFormatter
@@ -31,7 +26,6 @@ import io.element.android.libraries.matrix.api.room.JoinedRoom
 import io.element.android.libraries.matrix.api.room.location.AssetType
 import io.element.android.libraries.matrix.api.room.location.LiveLocationShare
 import io.element.android.libraries.matrix.test.A_USER_ID
-import io.element.android.libraries.matrix.test.core.aBuildMeta
 import io.element.android.libraries.matrix.test.room.FakeJoinedRoom
 import io.element.android.libraries.matrix.test.room.location.aLiveLocationShare
 import io.element.android.services.toolbox.test.strings.FakeStringProvider
@@ -49,9 +43,7 @@ class ShowLocationPresenterTest {
     @get:Rule
     val warmUpRule = WarmUpRule()
 
-    private val fakePermissionsPresenter = FakePermissionsPresenter()
     private val fakeLocationActions = FakeLocationActions()
-    private val fakeBuildMeta = aBuildMeta(applicationName = "app name")
     private val fakeDateFormatter = FakeDateFormatter()
     private val location = Location(1.23, 4.56, 7.8f)
 
@@ -70,14 +62,11 @@ class ShowLocationPresenterTest {
         locationService: LocationService = FakeLocationService(mapTilerConfig = aMapTilerConfig()),
     ) = ShowLocationPresenter(
         mode = mode,
-        permissionsPresenterFactory = { fakePermissionsPresenter },
         locationActions = locationActions,
-        buildMeta = fakeBuildMeta,
         dateFormatter = fakeDateFormatter,
         stringProvider = FakeStringProvider(),
         joinedRoom = joinedRoom,
         liveLocationShareManager = liveLocationShareManager,
-        userLocationStateFactory = FakeUserLocationStateFactory(),
         locationService = locationService,
     )
 
@@ -92,35 +81,6 @@ class ShowLocationPresenterTest {
     }
 
     @Test
-    fun `does not track user location on initial state with partial location permission`() = runTest {
-        fakePermissionsPresenter.givenState(aPermissionsState(permissions = PermissionsState.Permissions.SomeGranted))
-
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            assertThat(awaitItem().isTrackMyLocation).isFalse()
-            assertThat(fakePermissionsPresenter.events).isEmpty()
-            cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-    @Test
-    fun `does not request location permission on initial state`() = runTest {
-        fakePermissionsPresenter.givenState(
-            aPermissionsState(
-                permissions = PermissionsState.Permissions.NoneGranted,
-                permissionsRequested = false,
-            )
-        )
-
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            assertThat(awaitItem().isTrackMyLocation).isFalse()
-            assertThat(fakePermissionsPresenter.events).isEmpty()
-            cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-    @Test
     fun `uses action to share location`() = runTest {
         val presenter = createShowLocationPresenter()
         presenter.test {
@@ -130,234 +90,6 @@ class ShowLocationPresenterTest {
             assertThat(fakeLocationActions.sharedLocation).isEqualTo(location)
 
             cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-    @Test
-    fun `centers on user location`() = runTest {
-        fakePermissionsPresenter.givenState(aPermissionsState(permissions = PermissionsState.Permissions.AllGranted))
-
-        val presenter = createShowLocationPresenter()
-
-        presenter.test {
-            val initialState = awaitItem()
-            assertThat(initialState.isTrackMyLocation).isFalse()
-
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(true))
-            val trackMyLocationState = awaitItem()
-
-            assertThat(trackMyLocationState.isTrackMyLocation).isTrue()
-
-            // Swipe the map to switch mode
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(false))
-            val trackLocationDisabledState = awaitItem()
-            assertThat(trackLocationDisabledState.dialogState).isEqualTo(LocationConstraintsDialogState.None)
-            assertThat(trackLocationDisabledState.isTrackMyLocation).isFalse()
-        }
-    }
-
-    @Test
-    fun `rationale dialog dismiss`() = runTest {
-        fakePermissionsPresenter.givenState(
-            aPermissionsState(
-                permissions = PermissionsState.Permissions.NoneGranted,
-                shouldShowRationale = true,
-            )
-        )
-
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            // Skip initial state
-            val initialState = awaitItem()
-
-            // Click on the button to switch mode
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(true))
-            val trackLocationState = awaitItem()
-            assertThat(trackLocationState.dialogState).isEqualTo(LocationConstraintsDialogState.PermissionRationale)
-            assertThat(trackLocationState.isTrackMyLocation).isFalse()
-
-            // Dismiss the dialog
-            initialState.eventSink(ShowLocationEvent.DismissDialog)
-            val dialogDismissedState = awaitItem()
-            assertThat(dialogDismissedState.dialogState).isEqualTo(LocationConstraintsDialogState.None)
-            assertThat(dialogDismissedState.isTrackMyLocation).isFalse()
-        }
-    }
-
-    @Test
-    fun `rationale dialog continue`() = runTest {
-        fakePermissionsPresenter.givenState(
-            aPermissionsState(
-                permissions = PermissionsState.Permissions.NoneGranted,
-                shouldShowRationale = true,
-            )
-        )
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            // Skip initial state
-            val initialState = awaitItem()
-
-            // Click on the button to switch mode
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(true))
-            val trackLocationState = awaitItem()
-            assertThat(trackLocationState.dialogState).isEqualTo(LocationConstraintsDialogState.PermissionRationale)
-            assertThat(trackLocationState.isTrackMyLocation).isFalse()
-
-            // Continue the dialog sends permission request to the permissions presenter
-            trackLocationState.eventSink(ShowLocationEvent.RequestPermissions)
-            assertThat(fakePermissionsPresenter.events.last()).isEqualTo(PermissionsEvent.RequestPermissions)
-        }
-    }
-
-    @Test
-    fun `TrackMyLocation with permissions not yet requested triggers permission request`() = runTest {
-        fakePermissionsPresenter.givenState(
-            aPermissionsState(
-                permissions = PermissionsState.Permissions.NoneGranted,
-                shouldShowRationale = false,
-                permissionsRequested = false,
-            )
-        )
-
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            val initialState = awaitItem()
-
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(true))
-
-            assertThat(fakePermissionsPresenter.events).contains(PermissionsEvent.RequestPermissions)
-            cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-    @Test
-    fun `starts tracking user location after requested permission is granted`() = runTest {
-        fakePermissionsPresenter.givenState(
-            aPermissionsState(
-                permissions = PermissionsState.Permissions.NoneGranted,
-                shouldShowRationale = false,
-                permissionsRequested = false,
-            )
-        )
-
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            val initialState = awaitItem()
-
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(true))
-            assertThat(fakePermissionsPresenter.events).contains(PermissionsEvent.RequestPermissions)
-
-            fakePermissionsPresenter.givenState(aPermissionsState(permissions = PermissionsState.Permissions.AllGranted))
-            assertThat(awaitItem().isTrackMyLocation).isFalse()
-            assertThat(awaitItem().isTrackMyLocation).isTrue()
-        }
-    }
-
-    @Test
-    fun `permission denied dialog dismiss`() = runTest {
-        fakePermissionsPresenter.givenState(
-            aPermissionsState(
-                permissions = PermissionsState.Permissions.NoneGranted,
-                shouldShowRationale = false,
-                permissionsRequested = true,
-            )
-        )
-
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            // Skip initial state
-            val initialState = awaitItem()
-
-            // Click on the button to switch mode
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(true))
-            val trackLocationState = awaitItem()
-            assertThat(trackLocationState.dialogState).isEqualTo(LocationConstraintsDialogState.PermissionDenied)
-            assertThat(trackLocationState.isTrackMyLocation).isFalse()
-
-            // Dismiss the dialog
-            initialState.eventSink(ShowLocationEvent.DismissDialog)
-            val dialogDismissedState = awaitItem()
-            assertThat(dialogDismissedState.dialogState).isEqualTo(LocationConstraintsDialogState.None)
-            assertThat(dialogDismissedState.isTrackMyLocation).isFalse()
-        }
-    }
-
-    @Test
-    fun `open settings activity`() = runTest {
-        fakePermissionsPresenter.givenState(
-            aPermissionsState(
-                permissions = PermissionsState.Permissions.NoneGranted,
-                shouldShowRationale = false,
-                permissionsRequested = true,
-            )
-        )
-
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            // Skip initial state
-            val initialState = awaitItem()
-
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(true))
-            val dialogShownState = awaitItem()
-
-            // Open settings
-            dialogShownState.eventSink(ShowLocationEvent.OpenAppSettings)
-            val settingsOpenedState = awaitItem()
-
-            assertThat(settingsOpenedState.dialogState).isEqualTo(LocationConstraintsDialogState.None)
-            assertThat(fakeLocationActions.openSettingsInvocationsCount).isEqualTo(1)
-        }
-    }
-
-    @Test
-    fun `application name is in state`() = runTest {
-        moleculeFlow(RecompositionMode.Immediate) {
-            createShowLocationPresenter().present()
-        }.test {
-            val initialState = awaitItem()
-            assertThat(initialState.appName).isEqualTo("app name")
-
-            cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-    @Test
-    fun `location service disabled shows dialog`() = runTest {
-        fakePermissionsPresenter.givenState(aPermissionsState(permissions = PermissionsState.Permissions.AllGranted))
-        fakeLocationActions.givenLocationEnabled(false)
-
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            val initialState = awaitItem()
-
-            // Try to track location when location services are disabled
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(true))
-            val dialogShownState = awaitItem()
-
-            assertThat(dialogShownState.dialogState).isEqualTo(LocationConstraintsDialogState.LocationServiceDisabled)
-            assertThat(dialogShownState.isTrackMyLocation).isFalse()
-        }
-    }
-
-    @Test
-    fun `open location settings from dialog`() = runTest {
-        fakePermissionsPresenter.givenState(aPermissionsState(permissions = PermissionsState.Permissions.AllGranted))
-        fakeLocationActions.givenLocationEnabled(false)
-
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            val initialState = awaitItem()
-
-            initialState.eventSink(ShowLocationEvent.TrackMyLocation(true))
-            val dialogShownState = awaitItem()
-            assertThat(dialogShownState.dialogState).isEqualTo(LocationConstraintsDialogState.LocationServiceDisabled)
-
-            // Open location settings
-            dialogShownState.eventSink(ShowLocationEvent.OpenLocationSettings)
-            val settingsOpenedState = awaitItem()
-
-            assertThat(settingsOpenedState.dialogState).isEqualTo(LocationConstraintsDialogState.None)
-            assertThat(fakeLocationActions.openLocationSettingsInvocationsCount).isEqualTo(1)
         }
     }
 
@@ -501,54 +233,4 @@ class ShowLocationPresenterTest {
         }
     }
 
-    @Test
-    fun `static mode never hides user location puck`() = runTest {
-        val presenter = createShowLocationPresenter()
-        presenter.test {
-            val state = awaitItem()
-            assertThat(state.hideUserLocationPuck).isFalse()
-
-            cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-    @Test
-    fun `live mode does not hide user location puck when not sharing`() = runTest {
-        val presenter = createShowLocationPresenter(
-            mode = ShowLocationMode.Live(senderId = A_USER_ID),
-        )
-        presenter.test {
-            val state = awaitItem()
-            assertThat(state.hideUserLocationPuck).isFalse()
-
-            cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-    @Test
-    fun `live mode user location state uses own share position when sharing`() = runTest {
-        val ownLiveLocationShare = aLiveLocationShare()
-        val fakeRoom = FakeJoinedRoom(
-            liveLocationSharesFlow = MutableStateFlow(listOf(ownLiveLocationShare))
-        )
-        val manager = FakeActiveLiveLocationShareManager(
-            startShareLambda = { _, _ -> Result.success(Unit) }
-        )
-        manager.startShare(fakeRoom.roomId, 1.hours)
-
-        val presenter = createShowLocationPresenter(
-            mode = ShowLocationMode.Live(senderId = A_USER_ID),
-            joinedRoom = fakeRoom,
-            liveLocationShareManager = manager,
-        )
-        val ownLocation = ownLiveLocationShare.lastLocation?.geoUri?.let(Location::fromGeoUri)
-        presenter.test {
-            skipItems(1)
-            val state = awaitItem()
-            assertThat(state.hideUserLocationPuck).isTrue()
-            val location = requireNotNull(state.userLocationState.location)
-            assertThat(location.position.latitude).isEqualTo(ownLocation?.lat)
-            assertThat(location.position.longitude).isEqualTo(ownLocation?.lon)
-        }
-    }
 }

@@ -21,8 +21,6 @@ sealed interface ShareLocationEvent {
     data object AcceptLiveLocationDisclaimer : ShareLocationEvent
     data class StartLiveLocationShare(val duration: Duration) : ShareLocationEvent
 
-    data object StartTrackingUserLocation : ShareLocationEvent
-    data object StopTrackingUserLocation : ShareLocationEvent
     data object DismissDialog : ShareLocationEvent
 
     data object RequestPermissions : ShareLocationEvent

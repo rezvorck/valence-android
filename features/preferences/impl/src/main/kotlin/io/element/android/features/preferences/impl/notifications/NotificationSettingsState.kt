@@ -80,7 +80,10 @@ data class NotificationSettingsState(
 
     /**
      * Whether the advanced settings should be shown.
-     * This is true if the current push distributor is in a failure state or if there are multiple push distributors available.
+     * This is true if there are multiple push distributors available, or if the current push distributor is in a failure
+     * state while at least one distributor is available to fix it. Valence has no push distributor app preinstalled and
+     * falls back to background polling, so without any distributor the section would only show an unfixable error.
      */
-    val showAdvancedSettings: Boolean = currentPushDistributor.isFailure() || availablePushDistributors.size > 1
+    val showAdvancedSettings: Boolean = availablePushDistributors.size > 1 ||
+        (currentPushDistributor.isFailure() && availablePushDistributors.isNotEmpty())
 }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Developer options (screen_developer_settings_*) and application developer options (screen_advanced_settings_*) -->
+    <string name="screen_developer_settings_mark_all_rooms_as_read_confirmation_title">"Are you sure you want to mark all the rooms as read?"</string>
+    <string name="screen_developer_settings_theme_section_title">"Theme"</string>
+    <string name="screen_developer_settings_change_brand_color">"Change brand color"</string>
+    <string name="screen_developer_settings_reset_brand_color">"Reset brand color"</string>
+    <string name="screen_developer_settings_cache_section_title">"Cache"</string>
+    <string name="screen_developer_settings_database_sizes">"Database sizes"</string>
+    <string name="screen_developer_settings_computing">"Computing…"</string>
+    <string name="screen_developer_settings_unknown">"Unknown"</string>
+    <string name="screen_developer_settings_vacuum_stores">"Vacuum stores"</string>
+    <string name="screen_developer_settings_clear_cache">"Clear cache"</string>
+    <string name="screen_developer_settings_session_section_title">"Session"</string>
+    <string name="screen_developer_settings_room_list_section_title">"Room list"</string>
+    <string name="screen_developer_settings_mark_all_rooms_as_read">"Mark all rooms as read"</string>
+    <string name="screen_developer_settings_mark_all_rooms_as_read_description">"This will send a private read receipt and a read marker in every room you are part of. It\'s a long running operation that might get rate limited. It will run in the background but the app must be alive for it to finish."</string>
+    <string name="screen_developer_settings_push_rules">"Push rules"</string>
+    <string name="screen_advanced_settings_title">"Application developer options"</string>
+    <string name="screen_advanced_settings_feature_flags_section_title">"Feature flags"</string>
+    <string name="screen_advanced_settings_element_call_section_title">"Element Call"</string>
+    <string name="screen_advanced_settings_rust_sdk_section_title">"Rust SDK"</string>
+    <string name="screen_advanced_settings_tracing_log_level">"Tracing log level"</string>
+    <string name="screen_advanced_settings_requires_app_reboot">"Requires app reboot"</string>
+    <string name="screen_advanced_settings_trace_logs_section_title">"Enable trace logs per SDK feature"</string>
+    <string name="screen_advanced_settings_trace_pack_event_cache">"Event Cache"</string>
+    <string name="screen_advanced_settings_trace_pack_send_queue">"Send Queue"</string>
+    <string name="screen_advanced_settings_trace_pack_timeline">"Timeline"</string>
+    <string name="screen_advanced_settings_trace_pack_notification_client">"Notification Client"</string>
+    <string name="screen_advanced_settings_trace_pack_sync_profiling">"Sync Profiling"</string>
+    <string name="screen_advanced_settings_trace_pack_latest_events">"Latest Events"</string>
+    <string name="screen_advanced_settings_crash_section_title">"Crash"</string>
+    <string name="screen_advanced_settings_crash_the_app">"Crash the app 💥"</string>
+    <string name="screen_advanced_settings_git_section_title">"Git"</string>
+    <string name="screen_advanced_settings_git_branch">"Git branch"</string>
+    <string name="screen_advanced_settings_git_sha">"Git SHA"</string>
+</resources>

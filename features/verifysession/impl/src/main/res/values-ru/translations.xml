@@ -38,4 +38,6 @@
   <string name="screen_session_verification_waiting_other_user_title">"Ожидание другого пользователя"</string>
   <string name="screen_session_verification_waiting_subtitle">"После принятия запроса вы сможете продолжить проверку."</string>
   <string name="screen_session_verification_waiting_to_accept_title">"Ожидание принятия запроса"</string>
+  <string name="screen_identity_confirmation_sign_out">"Выйти"</string>
+  <string name="screen_session_verification_user_requesting_verification">"Пользователь, запрашивающий подтверждение:"</string>
 </resources>

@@ -9,7 +9,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
-        android:name=".ElementXApplication"
+        android:name=".ValenceApplication"
         android:allowBackup="false"
         android:appCategory="social"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -21,7 +21,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.ElementX"
+        android:theme="@style/Theme.Valence"
         tools:targetApi="33">
 
         <meta-data
@@ -55,7 +55,7 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.ElementX.Splash"
+            android:theme="@style/Theme.Valence.Splash"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

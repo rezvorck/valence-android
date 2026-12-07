@@ -21,19 +21,16 @@ import org.junit.Test
 class DefaultFeatureFlagServiceTest {
     private val aFeature = FakeFeature(
         key = "test_feature",
-        title = "Test Feature",
     )
 
     @Test
     fun `given service without provider when feature is checked then it returns the default value`() = runTest {
         val featureWithDefaultToFalse = FakeFeature(
             key = "test_feature",
-            title = "Test Feature",
             defaultValue = { false }
         )
         val featureWithDefaultToTrue = FakeFeature(
             key = "test_feature_2",
-            title = "Test Feature 2",
             defaultValue = { true }
         )
         val buildMeta = aBuildMeta()
@@ -103,25 +100,21 @@ class DefaultFeatureFlagServiceTest {
     fun `getAvailableFeatures should return expected features`() {
         val aFinishedLabFeature = FakeFeature(
             key = "finished_lab_feature",
-            title = "Finished Lab Feature",
             isFinished = true,
             isInLabs = true,
         )
         val aFinishedDevFeature = FakeFeature(
             key = "finished_dev_feature",
-            title = "Finished Dev Feature",
             isFinished = true,
             isInLabs = false,
         )
         val anUnfinishedLabFeature = FakeFeature(
             key = "unfinished_lab_feature",
-            title = "Unfinished Lab Feature",
             isFinished = false,
             isInLabs = true,
         )
         val anUnfinishedDevFeature = FakeFeature(
             key = "unfinished_dev_feature",
-            title = "Unfinished Dev Feature",
             isFinished = false,
             isInLabs = false,
         )

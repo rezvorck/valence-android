@@ -83,7 +83,9 @@ private fun Throwable.getReason(): String? {
             }
         }
         is PusherRegistrationFailure.AccountNotVerified -> null
-        is PusherRegistrationFailure.NoDistributorsAvailable -> "No distributors available"
+        // Valence only has UnifiedPush: without a distributor app installed, the notifications are simply fetched
+        // while the app runs in the background. Nothing the user could fix in the notification settings.
+        is PusherRegistrationFailure.NoDistributorsAvailable -> null
         is PusherRegistrationFailure.NoProvidersAvailable -> "No providers available"
         else -> "Other error: $message"
     }

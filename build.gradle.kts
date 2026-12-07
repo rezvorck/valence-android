@@ -38,8 +38,7 @@ dependencyAnalysis {
 
 // Register quality check tasks.
 tasks.register("runQualityChecks") {
-    dependsOn(":tests:konsist:testDebugUnitTest")
-    dependsOn(":app:lintGplayDebug")
+    dependsOn(":app:lintDebug")
     // The quality checks of the other projects are run by their own `runQualityChecks` task, see `configureCommonQualityChecks`.
     dependsOn("checkDocs")
     // Note: settings.gradle.kts makes sure all checks run even if some fail
@@ -47,12 +46,12 @@ tasks.register("runQualityChecks") {
 
 // Register Markdown documentation check task.
 tasks.register("checkDocs", Exec::class.java) {
-    inputs.files("./*.md", "docs/**/*.md")
+    inputs.files("./*.md")
     commandLine("python3", "tools/docs/generate_toc.py", "--verify", *inputs.files.map { it.path }.toTypedArray())
 }
 
 // Register Markdown documentation TOC generation task.
 tasks.register("generateDocsToc", Exec::class.java) {
-    inputs.files("./*.md", "docs/**/*.md")
+    inputs.files("./*.md")
     commandLine("python3", "tools/docs/generate_toc.py", *inputs.files.map { it.path }.toTypedArray())
 }

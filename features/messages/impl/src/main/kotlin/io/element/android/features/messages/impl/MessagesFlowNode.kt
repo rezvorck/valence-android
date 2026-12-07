@@ -38,7 +38,6 @@ import io.element.android.features.call.api.ElementCallEntryPoint
 import io.element.android.features.forward.api.ForwardEntryPoint
 import io.element.android.features.knockrequests.api.list.KnockRequestsListEntryPoint
 import io.element.android.features.location.api.LocationService
-import io.element.android.features.location.api.RenderingMapsNotSupportedDialog
 import io.element.android.features.location.api.ShareLocationEntryPoint
 import io.element.android.features.location.api.ShowLocationEntryPoint
 import io.element.android.features.location.api.ShowLocationMode
@@ -77,7 +76,6 @@ import io.element.android.features.messages.impl.timeline.model.event.blurHash
 import io.element.android.features.messages.impl.timeline.model.event.duration
 import io.element.android.features.poll.api.create.CreatePollEntryPoint
 import io.element.android.features.poll.api.create.CreatePollMode
-import io.element.android.libraries.androidutils.system.DeviceHasVulkanSupport
 import io.element.android.libraries.architecture.BackstackView
 import io.element.android.libraries.architecture.BaseFlowNode
 import io.element.android.libraries.architecture.OverlayView
@@ -155,7 +153,6 @@ class MessagesFlowNode(
     private val knockRequestsListEntryPoint: KnockRequestsListEntryPoint,
     private val dateFormatter: DateFormatter,
     private val coroutineDispatchers: CoroutineDispatchers,
-    private val hasVulkanSupport: DeviceHasVulkanSupport,
 ) : BaseFlowNode<MessagesFlowNode.NavTarget>(
     backstack = BackStack(
         initialElement = plugins.filterIsInstance<MessagesEntryPoint.Params>().first().initialTarget.toNavTarget(),
@@ -233,7 +230,6 @@ class MessagesFlowNode(
     private val callback: MessagesEntryPoint.Callback = callback()
     private val asyncIndicatorState = AsyncIndicatorState()
 
-    private var displayVulkanNotSupportedError by mutableStateOf(false)
 
     override fun onBuilt() {
         super.onBuilt()
@@ -330,11 +326,7 @@ class MessagesFlowNode(
                     }
 
                     override fun navigateToSendLocation() {
-                        if (hasVulkanSupport()) {
-                            backstack.push(NavTarget.SendLocation(Timeline.Mode.Live))
-                        } else {
-                            displayVulkanNotSupportedError = true
-                        }
+                        backstack.push(NavTarget.SendLocation(Timeline.Mode.Live))
                     }
 
                     override fun navigateToCreatePoll() {
@@ -346,11 +338,7 @@ class MessagesFlowNode(
                     }
 
                     override fun navigateToCurrentLiveLocation() {
-                        if (hasVulkanSupport()) {
-                            backstack.push(NavTarget.LocationViewer(ShowLocationMode.Live(senderId = sessionId)))
-                        } else {
-                            displayVulkanNotSupportedError = true
-                        }
+                        backstack.push(NavTarget.LocationViewer(ShowLocationMode.Live(senderId = sessionId)))
                     }
 
                     override fun navigateToRoomCall(roomId: RoomId, isAudioCall: Boolean) {
@@ -651,11 +639,7 @@ class MessagesFlowNode(
                     }
 
                     override fun navigateToSendLocation() {
-                        if (hasVulkanSupport()) {
-                            backstack.push(NavTarget.SendLocation(Timeline.Mode.Thread(navTarget.threadRootId)))
-                        } else {
-                            displayVulkanNotSupportedError = true
-                        }
+                        backstack.push(NavTarget.SendLocation(Timeline.Mode.Thread(navTarget.threadRootId)))
                     }
 
                     override fun navigateToCreatePoll() {
@@ -667,11 +651,7 @@ class MessagesFlowNode(
                     }
 
                     override fun navigateToCurrentLiveLocation() {
-                        if (hasVulkanSupport()) {
-                            backstack.push(NavTarget.LocationViewer(ShowLocationMode.Live(senderId = sessionId)))
-                        } else {
-                            displayVulkanNotSupportedError = true
-                        }
+                        backstack.push(NavTarget.LocationViewer(ShowLocationMode.Live(senderId = sessionId)))
                     }
 
                     override fun navigateToRoomCall(roomId: RoomId, isAudioCall: Boolean) {
@@ -791,23 +771,18 @@ class MessagesFlowNode(
                 )
             }
             is TimelineItemLocationContent -> {
-                if (hasVulkanSupport()) {
-                    val mode = when (event.content.mode) {
-                        is TimelineItemLocationContent.Mode.Live -> ShowLocationMode.Live(event.senderId)
-                        is TimelineItemLocationContent.Mode.Static -> ShowLocationMode.Static(
-                            location = event.content.mode.location,
-                            senderName = event.safeSenderName,
-                            senderId = event.senderId,
-                            senderAvatarUrl = event.senderAvatar.url,
-                            timestamp = event.sentTimeMillis,
-                            assetType = event.content.assetType,
-                        )
-                    }
-                    NavTarget.LocationViewer(mode = mode).takeIf { locationService.isServiceAvailable().value }
-                } else {
-                    displayVulkanNotSupportedError = true
-                    null
+                val mode = when (event.content.mode) {
+                    is TimelineItemLocationContent.Mode.Live -> ShowLocationMode.Live(event.senderId)
+                    is TimelineItemLocationContent.Mode.Static -> ShowLocationMode.Static(
+                        location = event.content.mode.location,
+                        senderName = event.safeSenderName,
+                        senderId = event.senderId,
+                        senderAvatarUrl = event.senderAvatar.url,
+                        timestamp = event.sentTimeMillis,
+                        assetType = event.content.assetType,
+                    )
                 }
+                NavTarget.LocationViewer(mode = mode).takeIf { locationService.isServiceAvailable().value }
             }
             is TimelineItemVoiceContent,
             is TimelineItemStickerContent,
@@ -996,10 +971,6 @@ class MessagesFlowNode(
     @Composable
     override fun View(modifier: Modifier) {
         mentionSpanTheme.updateStyles()
-
-        if (displayVulkanNotSupportedError) {
-            RenderingMapsNotSupportedDialog { displayVulkanNotSupportedError = false }
-        }
 
         // The State instances are passed as is, so the provided value stays the same when the display names change
         val userDisplayNames = roomMemberProfilesCache.displayNames.collectAsState()

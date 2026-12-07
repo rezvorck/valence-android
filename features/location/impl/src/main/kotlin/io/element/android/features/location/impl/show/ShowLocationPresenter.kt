@@ -9,7 +9,6 @@
 package io.element.android.features.location.impl.show
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -26,27 +25,15 @@ import io.element.android.features.location.api.Location
 import io.element.android.features.location.api.LocationService
 import io.element.android.features.location.api.ShowLocationMode
 import io.element.android.features.location.api.live.ActiveLiveLocationShareManager
-import io.element.android.features.location.api.live.isCurrentlySharing
 import io.element.android.features.location.impl.R
-import io.element.android.features.location.impl.common.LocationConstraintsCheck
-import io.element.android.features.location.impl.common.MapDefaults
-import io.element.android.features.location.impl.common.SendLiveLocationPermissions
 import io.element.android.features.location.impl.common.actions.LocationActions
-import io.element.android.features.location.impl.common.checkLocationConstraints
-import io.element.android.features.location.impl.common.permissions.PermissionsEvent
-import io.element.android.features.location.impl.common.permissions.PermissionsPresenter
-import io.element.android.features.location.impl.common.permissions.PermissionsState
-import io.element.android.features.location.impl.common.toDialogState
-import io.element.android.features.location.impl.common.ui.LocationConstraintsDialogState
-import io.element.android.features.location.impl.common.userlocation.UserLocationState
-import io.element.android.features.location.impl.common.userlocation.toLocationMeasurement
 import io.element.android.libraries.architecture.Presenter
 import io.element.android.libraries.core.coroutine.mapState
-import io.element.android.libraries.core.meta.BuildMeta
 import io.element.android.libraries.dateformatter.api.DateFormatter
 import io.element.android.libraries.dateformatter.api.DateFormatterMode
 import io.element.android.libraries.designsystem.components.avatar.AvatarData
 import io.element.android.libraries.designsystem.components.avatar.AvatarSize
+import io.element.android.libraries.matrix.api.core.UserId
 import io.element.android.libraries.matrix.api.room.JoinedRoom
 import io.element.android.libraries.matrix.api.room.getBestName
 import io.element.android.libraries.matrix.api.room.joinedRoomMembers
@@ -59,78 +46,29 @@ import kotlinx.coroutines.launch
 @AssistedInject
 class ShowLocationPresenter(
     @Assisted private val mode: ShowLocationMode,
-    permissionsPresenterFactory: PermissionsPresenter.Factory,
     private val locationActions: LocationActions,
-    private val buildMeta: BuildMeta,
     private val dateFormatter: DateFormatter,
     private val stringProvider: StringProvider,
     private val joinedRoom: JoinedRoom,
     private val liveLocationShareManager: ActiveLiveLocationShareManager,
-    private val userLocationStateFactory: UserLocationState.Factory,
     private val locationService: LocationService,
 ) : Presenter<ShowLocationState> {
-    @AssistedFactory fun interface Factory {
+    @AssistedFactory
+    fun interface Factory {
         fun create(mode: ShowLocationMode): ShowLocationPresenter
     }
-
-    private val permissionsPresenter = permissionsPresenterFactory.create(MapDefaults.permissions)
 
     @Composable
     override fun present(): ShowLocationState {
         val coroutineScope = rememberCoroutineScope()
-        val permissionsState: PermissionsState = permissionsPresenter.present()
-        var isTrackMyLocation by remember { mutableStateOf(false) }
-        var isTrackMyLocationRequested by remember { mutableStateOf(false) }
-        val appName by remember { derivedStateOf { buildMeta.applicationName } }
-        var dialogState: LocationConstraintsDialogState by remember {
-            mutableStateOf(LocationConstraintsDialogState.None)
-        }
-
         val mapTilerConfig by locationService.mapTilerConfig.collectAsState()
-
-        fun checkLocationConstraints() {
-            val locationConstraints = checkLocationConstraints(
-                permissionsState = permissionsState,
-                locationActions = locationActions,
-                // No need to check SendLiveLocationPermissions here
-                sendLiveLocationPermissions = SendLiveLocationPermissions.GRANTED
-            )
-            if (locationConstraints is LocationConstraintsCheck.PermissionShouldBeRequested) {
-                permissionsState.eventSink(PermissionsEvent.RequestPermissions)
-            }
-            isTrackMyLocation = locationConstraints is LocationConstraintsCheck.Success
-            dialogState = locationConstraints.toDialogState()
-        }
-
-        LaunchedEffect(permissionsState) {
-            if (isTrackMyLocationRequested) {
-                checkLocationConstraints()
-            }
-        }
+        // The share the user tapped in the sheet, if any: it is shown on the map instead of the default one.
+        var focusedUserId by remember { mutableStateOf<UserId?>(null) }
 
         fun handleEvent(event: ShowLocationEvent) {
             when (event) {
-                is ShowLocationEvent.Share -> {
-                    locationActions.share(event.location, null)
-                }
-                is ShowLocationEvent.TrackMyLocation -> {
-                    isTrackMyLocationRequested = event.enabled
-                    if (event.enabled) {
-                        checkLocationConstraints()
-                    } else {
-                        isTrackMyLocation = false
-                    }
-                }
-                ShowLocationEvent.DismissDialog -> dialogState = LocationConstraintsDialogState.None
-                ShowLocationEvent.OpenAppSettings -> {
-                    locationActions.openAppSettings()
-                    dialogState = LocationConstraintsDialogState.None
-                }
-                ShowLocationEvent.OpenLocationSettings -> {
-                    locationActions.openLocationSettings()
-                    dialogState = LocationConstraintsDialogState.None
-                }
-                ShowLocationEvent.RequestPermissions -> permissionsState.eventSink(PermissionsEvent.RequestPermissions)
+                is ShowLocationEvent.Share -> locationActions.share(event.location, null)
+                is ShowLocationEvent.Focus -> focusedUserId = event.item.userId
                 ShowLocationEvent.StopLocationSharing -> coroutineScope.launch {
                     liveLocationShareManager.stopShare(joinedRoom.roomId)
                 }
@@ -203,33 +141,21 @@ class ShowLocationPresenter(
         }
 
         val updatedLocationShares by rememberUpdatedState(locationShares)
+        val updatedFocusedUserId by rememberUpdatedState(focusedUserId)
         val focusedLocation by remember {
             derivedStateOf {
-                when (mode) {
-                    is ShowLocationMode.Static -> updatedLocationShares.firstOrNull()
-                    is ShowLocationMode.Live -> updatedLocationShares.firstOrNull { it.userId == mode.senderId }
-                }
+                // The share the user tapped, else the one of the sender the screen was opened for, else the first one.
+                val defaultUserId = (mode as? ShowLocationMode.Live)?.senderId
+                val userId = updatedFocusedUserId ?: defaultUserId
+                updatedLocationShares.firstOrNull { it.userId == userId } ?: updatedLocationShares.firstOrNull()
             }
         }
-        val isCurrentlySharing by liveLocationShareManager.isCurrentlySharing(roomId = joinedRoom.roomId).collectAsState()
-        val hideUserLocationPuck = mode is ShowLocationMode.Live && isCurrentlySharing
-        val userLocationState = if (hideUserLocationPuck) {
-            // When sharing with this device, use the user LocationShareItem as source of data instead of the device.
-            val ownLocationShare by remember { derivedStateOf { updatedLocationShares.find { it.isOwnUser }?.location?.toLocationMeasurement() } }
-            UserLocationState(ownLocationShare)
-        } else {
-            userLocationStateFactory.create(hasLocationPermission = permissionsState.isAnyGranted)
-        }
+
         return ShowLocationState(
             mapTilerConfig = mapTilerConfig,
-            dialogState = dialogState,
+            isLive = mode is ShowLocationMode.Live,
             locationShares = locationShares,
             focusedLocation = focusedLocation,
-            isTrackMyLocation = isTrackMyLocation,
-            userLocationState = userLocationState,
-            isLive = mode is ShowLocationMode.Live,
-            appName = appName,
-            hideUserLocationPuck = hideUserLocationPuck,
             eventSink = ::handleEvent,
         )
     }

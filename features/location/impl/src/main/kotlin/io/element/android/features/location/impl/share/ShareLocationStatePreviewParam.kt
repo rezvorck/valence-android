@@ -27,36 +27,28 @@ class ShareLocationStatePreviewParam : PreviewParameterProvider<ShareLocationSta
         get() = sequenceOf(
             aShareLocationState(
                 dialogState = ShareLocationState.Dialog.None,
-                trackUserPosition = false,
             ),
             aShareLocationState(
                 dialogState = ShareLocationState.Dialog.Constraints(LocationConstraintsDialogState.PermissionDenied),
-                trackUserPosition = false,
             ),
             aShareLocationState(
                 dialogState = ShareLocationState.Dialog.Constraints(LocationConstraintsDialogState.PermissionRationale),
-                trackUserPosition = false,
             ),
             aShareLocationState(
                 dialogState = ShareLocationState.Dialog.Constraints(LocationConstraintsDialogState.LocationServiceDisabled),
-                trackUserPosition = false,
             ),
             aShareLocationState(
                 dialogState = ShareLocationState.Dialog.None,
-                trackUserPosition = false,
             ),
             aShareLocationState(
                 dialogState = ShareLocationState.Dialog.None,
-                trackUserPosition = true,
             ),
             aShareLocationState(
                 dialogState = ShareLocationState.Dialog.None,
-                trackUserPosition = true,
                 canShareLiveLocation = true,
             ),
             aShareLocationState(
                 dialogState = ShareLocationState.Dialog.LiveLocationDisclaimer,
-                trackUserPosition = true,
                 canShareLiveLocation = true,
             ),
             aShareLocationState(
@@ -67,7 +59,6 @@ class ShareLocationStatePreviewParam : PreviewParameterProvider<ShareLocationSta
                         LiveLocationDuration(8.hours, "8 hours"),
                     )
                 ),
-                trackUserPosition = true,
                 canShareLiveLocation = true,
             ),
             aShareLocationState(
@@ -80,7 +71,6 @@ fun aShareLocationState(
     mapTilerConfig: MapTilerConfig? = aPreviewMapTilerConfig(),
     currentUser: MatrixUser = MatrixUser(UserId("@user:matrix.org")),
     dialogState: ShareLocationState.Dialog = ShareLocationState.Dialog.None,
-    trackUserPosition: Boolean = false,
     userLocationState: UserLocationState = UserLocationState(null),
     canShareLiveLocation: Boolean = false,
     appName: String = APP_NAME,
@@ -91,7 +81,6 @@ fun aShareLocationState(
         mapTilerConfig = mapTilerConfig,
         currentUser = currentUser,
         dialogState = dialogState,
-        trackUserLocation = trackUserPosition,
         userLocationState = userLocationState,
         canShareLiveLocation = canShareLiveLocation,
         appName = appName,

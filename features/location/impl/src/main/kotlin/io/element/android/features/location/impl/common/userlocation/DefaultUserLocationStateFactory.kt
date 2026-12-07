@@ -1,5 +1,6 @@
 /*
- * Copyright (c) 2026 Element Creations Ltd.
+ * Copyright (c) 2025 Element Creations Ltd.
+ * Copyright 2023-2025 New Vector Ltd.
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial.
  * Please see LICENSE files in the repository root for full details.
@@ -14,16 +15,10 @@ import androidx.compose.runtime.remember
 import dev.zacsweers.metro.ContributesBinding
 import io.element.android.libraries.di.RoomScope
 import kotlinx.coroutines.flow.mapNotNull
-import org.maplibre.compose.location.LocationAccuracy
-import org.maplibre.compose.location.LocationEvent
-import org.maplibre.compose.location.LocationRequest
-import org.maplibre.spatialk.units.extensions.meters
 import kotlin.time.Duration.Companion.seconds
 
 @ContributesBinding(RoomScope::class)
 class DefaultUserLocationStateFactory : UserLocationState.Factory {
-    // LocationEvent is kept open by the library with an internal subtype, so an else branch is required
-    @Suppress("ElseCaseInsteadOfExhaustiveWhen")
     @Composable
     override fun create(hasLocationPermission: Boolean): UserLocationState {
         val locationProvider = if (hasLocationPermission) {
@@ -32,18 +27,16 @@ class DefaultUserLocationStateFactory : UserLocationState.Factory {
             rememberNotGrantedLocationProvider()
         }
         val locationFlow = remember(locationProvider) {
-            val locationRequest = LocationRequest {
-                accuracy = LocationAccuracy.High
-                minimumInterval = 5.seconds
-                minimumDistance = 5.meters
-            }
             locationProvider
-                .updates(locationRequest)
+                .updates(
+                    LocationRequest(
+                        minimumInterval = 5.seconds,
+                        minimumDistanceMeters = 5.0,
+                        highAccuracy = true,
+                    )
+                )
                 .mapNotNull { event ->
-                    when (event) {
-                        is LocationEvent.Update -> event.measurement
-                        else -> null
-                    }
+                    (event as? LocationEvent.Update)?.location
                 }
         }
         val location by locationFlow.collectAsState(null)

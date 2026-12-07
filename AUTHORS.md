@@ -14,4 +14,4 @@ Feel free to add your name below, when you contribute to the project!
 
 Name      | Matrix ID                   | GitHub
 ----------|-----------------------------|--------------------------------------
-name      | @name:matrix.org            | [githubID](https://github.com/githubID)
+rezvorck  | @rezvorck:matrix.org        | [rezvorck](https://github.com/rezvorck) (Valence fork)

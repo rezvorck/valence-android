@@ -107,7 +107,7 @@ internal fun HtmlMessageContentWithMentionDisplayNamesPreview() = ElementPreview
     CompositionLocalProvider(
         LocalMentionDisplayNames provides MentionDisplayNames(
             users = persistentMapOf(alice to "Alice"),
-            rooms = persistentMapOf(room to "Element X Android"),
+            rooms = persistentMapOf(room to "Valence Android"),
             userStatuses = persistentMapOf(alice to "🎧"),
         )
     ) {

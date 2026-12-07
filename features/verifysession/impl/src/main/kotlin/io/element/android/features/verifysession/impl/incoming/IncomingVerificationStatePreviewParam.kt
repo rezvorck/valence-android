@@ -56,7 +56,7 @@ internal fun aStepInitial(
         displayName = USER_NAME_BOB,
         avatarUrl = null,
     ),
-    deviceDisplayName = "Element X Android",
+    deviceDisplayName = "Valence Android",
     deviceId = DeviceId("ILAKNDNASDLK"),
     formattedSignInTime = "12:34",
     isWaiting = isWaiting,

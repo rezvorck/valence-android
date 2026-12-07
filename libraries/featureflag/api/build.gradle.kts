@@ -16,5 +16,6 @@ android {
 
 dependencies {
     implementation(projects.libraries.core)
+    implementation(libs.androidx.annotationjvm)
     implementation(libs.coroutines.core)
 }
