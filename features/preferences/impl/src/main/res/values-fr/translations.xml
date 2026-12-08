@@ -126,4 +126,19 @@ Si vous continuez, il est possible que certains de vos paramètres soient modifi
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Historique des Push"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Dépannage"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Dépanner les notifications"</string>
+  <string name="screen_settings_accent_color">"Couleur du thème"</string>
+  <string name="screen_settings_accent_color_description">"Couleur d\'accent de l\'interface et de l\'icône du lanceur"</string>
+  <string name="screen_settings_accent_color_standard">"Standard"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Rouge"</string>
+  <string name="screen_settings_accent_color_pink">"Rose"</string>
+  <string name="screen_settings_accent_color_orange">"Orange"</string>
+  <string name="screen_settings_accent_color_yellow">"Jaune"</string>
+  <string name="screen_settings_accent_color_green">"Vert"</string>
+  <string name="screen_settings_accent_color_blue">"Bleu"</string>
+  <string name="screen_settings_accent_color_purple">"Violet"</string>
+  <string name="screen_settings_accent_color_lilac">"Lilas"</string>
+  <string name="screen_settings_accent_color_restart_title">"Redémarrer pour actualiser l\'icône"</string>
+  <string name="screen_settings_accent_color_restart_content">"La nouvelle couleur est déjà appliquée à l\'interface. Redémarrez l\'application pour actualiser l\'icône du lanceur."</string>
+  <string name="screen_settings_accent_color_restart_action">"Redémarrer"</string>
 </resources>

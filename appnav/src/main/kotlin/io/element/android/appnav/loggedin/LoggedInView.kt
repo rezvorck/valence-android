@@ -23,6 +23,7 @@ import io.element.android.libraries.designsystem.preview.PreviewsDayNight
 import io.element.android.libraries.matrix.api.exception.isNetworkError
 import io.element.android.libraries.permissions.api.localnetwork.LocalNetworkPermissionDialogView
 import io.element.android.libraries.push.api.PusherRegistrationFailure
+import kotlinx.coroutines.TimeoutCancellationException
 import io.element.android.libraries.ui.strings.CommonStrings
 
 @Composable
@@ -87,6 +88,9 @@ private fun Throwable.getReason(): String? {
         // while the app runs in the background. Nothing the user could fix in the notification settings.
         is PusherRegistrationFailure.NoDistributorsAvailable -> null
         is PusherRegistrationFailure.NoProvidersAvailable -> "No providers available"
+        // The distributor did not answer in time. Its endpoint is still expected: when it arrives, onNewEndpoint registers
+        // the pusher, so there is nothing for the user to fix here. The notification settings still report the failure.
+        is TimeoutCancellationException -> null
         else -> "Other error: $message"
     }
 }

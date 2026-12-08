@@ -43,6 +43,7 @@ class InMemoryAppPreferencesStore(
     private val isOtherAccountsExpanded = MutableStateFlow(isOtherAccountsExpanded)
     private val customElementCallBaseUrl = MutableStateFlow(customElementCallBaseUrl)
     private val theme = MutableStateFlow(theme)
+    private val accentColor = MutableStateFlow<String?>(null)
     private val messageTextSize = MutableStateFlow(messageTextSize)
     private val liveLocationMinimumDistanceUpdate = MutableStateFlow(liveLocationMinimumDistanceUpdate)
     private val logLevel = MutableStateFlow(logLevel)
@@ -87,6 +88,14 @@ class InMemoryAppPreferencesStore(
 
     override fun getThemeFlow(): Flow<String?> {
         return theme
+    }
+
+    override suspend fun setAccentColor(accentColor: String) {
+        this.accentColor.value = accentColor
+    }
+
+    override fun getAccentColorFlow(): Flow<String?> {
+        return accentColor
     }
 
     override suspend fun setMessageTextSize(sizeSp: Int) {

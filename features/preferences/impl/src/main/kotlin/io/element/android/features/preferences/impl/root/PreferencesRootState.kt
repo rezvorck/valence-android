@@ -24,6 +24,8 @@ data class PreferencesRootState(
     val myUser: MatrixUser,
     val theme: ThemeOption,
     val messageTextSize: Int,
+    val accentColor: AccentColorOption,
+    val showAccentRestartDialog: Boolean,
     val preferencesAccountState: PreferencesAccountState,
     val availableThemeOptions: ImmutableList<ThemeOption>,
     val userStatusState: UserStatusState?,

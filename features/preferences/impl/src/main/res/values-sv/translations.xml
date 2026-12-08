@@ -72,4 +72,19 @@ Om du fortsätter kan vissa av dina inställningar ändras."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Push-historik"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Felsök"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Felsök aviseringar"</string>
+  <string name="screen_settings_accent_color">"Temafärg"</string>
+  <string name="screen_settings_accent_color_description">"Accentfärg för gränssnittet och ikonen i startskärmen"</string>
+  <string name="screen_settings_accent_color_standard">"Standard"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Röd"</string>
+  <string name="screen_settings_accent_color_pink">"Rosa"</string>
+  <string name="screen_settings_accent_color_orange">"Orange"</string>
+  <string name="screen_settings_accent_color_yellow">"Gul"</string>
+  <string name="screen_settings_accent_color_green">"Grön"</string>
+  <string name="screen_settings_accent_color_blue">"Blå"</string>
+  <string name="screen_settings_accent_color_purple">"Lila"</string>
+  <string name="screen_settings_accent_color_lilac">"Syren"</string>
+  <string name="screen_settings_accent_color_restart_title">"Starta om för att uppdatera ikonen"</string>
+  <string name="screen_settings_accent_color_restart_content">"Den nya färgen används redan i gränssnittet. Starta om appen för att uppdatera ikonen i startskärmen."</string>
+  <string name="screen_settings_accent_color_restart_action">"Starta om"</string>
 </resources>

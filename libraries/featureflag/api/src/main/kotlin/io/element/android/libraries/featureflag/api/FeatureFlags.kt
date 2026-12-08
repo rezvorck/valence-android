@@ -71,7 +71,8 @@ enum class FeatureFlags(
         key = "feature.multi_account",
         titleRes = R.string.feature_flag_multi_account_title,
         descriptionRes = R.string.feature_flag_multi_account_description,
-        defaultValue = { false },
+        // Valence: enabled by default (the owner's decision); still listed and switchable in the developer options.
+        defaultValue = { true },
         isFinished = false,
     ),
     QrCodeLogin(
@@ -85,7 +86,8 @@ enum class FeatureFlags(
         key = "feature.allow_black_theme",
         titleRes = R.string.feature_flag_allow_black_theme_title,
         descriptionRes = R.string.feature_flag_allow_black_theme_description,
-        defaultValue = { false },
+        // Valence: enabled by default (the owner's decision); still listed and switchable in the developer options.
+        defaultValue = { true },
         isFinished = false,
     ),
     ValidateNetworkWhenSchedulingNotificationFetching(

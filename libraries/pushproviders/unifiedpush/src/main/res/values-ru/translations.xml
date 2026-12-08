@@ -8,4 +8,10 @@
     <item quantity="many">"%1$d провайдеров найдено: %2$s."</item>
   </plurals>
   <string name="troubleshoot_notifications_test_unified_push_title">"Проверка UnifiedPush"</string>
+  <string name="troubleshoot_notifications_test_push_gateway_title">"Проверка push-шлюза"</string>
+  <string name="troubleshoot_notifications_test_push_gateway_description">"Убедитесь, что push-шлюз работоспособен."</string>
+  <string name="troubleshoot_notifications_test_push_gateway_no_provider">"Push-провайдер не выбран"</string>
+  <string name="troubleshoot_notifications_test_push_gateway_success">"%1$s — это Matrix-шлюз."</string>
+  <string name="troubleshoot_notifications_test_push_gateway_failure">"%1$s — не Matrix-шлюз."</string>
+  <string name="troubleshoot_notifications_test_push_gateway_error">"Не удалось проверить шлюз %1$s: %2$s"</string>
 </resources>

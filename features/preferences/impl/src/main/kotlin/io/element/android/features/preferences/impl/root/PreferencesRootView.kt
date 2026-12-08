@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -34,6 +35,7 @@ import io.element.android.libraries.architecture.AsyncAction
 import io.element.android.libraries.architecture.coverage.ExcludeFromCoverage
 import io.element.android.libraries.designsystem.components.async.AsyncActionIndicator
 import io.element.android.libraries.designsystem.components.async.AsyncIndicator
+import io.element.android.libraries.designsystem.components.dialogs.ConfirmationDialog
 import io.element.android.libraries.designsystem.components.list.ListItemContent
 import io.element.android.libraries.designsystem.components.preferences.PreferenceCategory
 import io.element.android.libraries.designsystem.components.preferences.PreferenceDropdown
@@ -56,7 +58,9 @@ import io.element.android.libraries.matrix.ui.components.switchaccount.AccountSw
 import io.element.android.libraries.testtags.TestTags
 import io.element.android.libraries.testtags.testTag
 import io.element.android.libraries.ui.strings.CommonStrings
+import kotlinx.collections.immutable.toImmutableList
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun PreferencesRootView(
     state: PreferencesRootState,
@@ -84,6 +88,17 @@ fun PreferencesRootView(
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = rememberSnackbarHostState(snackbarMessage = state.snackbarMessage)
+
+    if (state.showAccentRestartDialog) {
+        ConfirmationDialog(
+            title = stringResource(R.string.screen_settings_accent_color_restart_title),
+            content = stringResource(R.string.screen_settings_accent_color_restart_content),
+            submitText = stringResource(R.string.screen_settings_accent_color_restart_action),
+            cancelText = stringResource(CommonStrings.action_not_now),
+            onSubmitClick = { state.eventSink(PreferencesRootEvent.RestartApp) },
+            onDismiss = { state.eventSink(PreferencesRootEvent.DismissAccentRestartDialog) },
+        )
+    }
 
     Box(modifier = modifier) {
         // Include pref from other modules
@@ -229,6 +244,15 @@ private fun AppSettingsSection(
             onSelectOption = { themeOption ->
                 state.eventSink(PreferencesRootEvent.SetTheme(themeOption))
             }
+        )
+        PreferenceDropdown(
+            icon = CompoundIcons.Circle(),
+            dropDownIcon = CompoundIcons.ChevronUpDown(),
+            title = stringResource(R.string.screen_settings_accent_color),
+            supportingText = stringResource(R.string.screen_settings_accent_color_description),
+            selectedOption = state.accentColor,
+            options = AccentColorOption.entries.toImmutableList(),
+            onSelectOption = { accent -> state.eventSink(PreferencesRootEvent.SetAccentColor(accent)) },
         )
         ListItem(
             content = { Text(stringResource(id = R.string.screen_settings_message_text_size_title)) },

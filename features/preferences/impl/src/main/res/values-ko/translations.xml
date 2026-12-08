@@ -104,4 +104,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"푸시 기록"</string>
   <string name="troubleshoot_notifications_entry_point_section">"문제 해결"</string>
   <string name="troubleshoot_notifications_entry_point_title">"문제 해결 알림"</string>
+  <string name="screen_settings_accent_color">"테마 색상"</string>
+  <string name="screen_settings_accent_color_description">"인터페이스와 런처 아이콘의 강조 색상"</string>
+  <string name="screen_settings_accent_color_standard">"기본"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"빨간색"</string>
+  <string name="screen_settings_accent_color_pink">"분홍색"</string>
+  <string name="screen_settings_accent_color_orange">"주황색"</string>
+  <string name="screen_settings_accent_color_yellow">"노란색"</string>
+  <string name="screen_settings_accent_color_green">"초록색"</string>
+  <string name="screen_settings_accent_color_blue">"파란색"</string>
+  <string name="screen_settings_accent_color_purple">"보라색"</string>
+  <string name="screen_settings_accent_color_lilac">"연보라색"</string>
+  <string name="screen_settings_accent_color_restart_title">"아이콘을 업데이트하려면 다시 시작하세요"</string>
+  <string name="screen_settings_accent_color_restart_content">"새 색상은 인터페이스에 이미 적용되었습니다. 런처 아이콘을 업데이트하려면 앱을 다시 시작하세요."</string>
+  <string name="screen_settings_accent_color_restart_action">"다시 시작"</string>
 </resources>

@@ -80,4 +80,19 @@ Ak budete pokračovať, niektoré z vašich nastavení sa môžu zmeniť."</stri
   <string name="troubleshoot_notifications_entry_point_push_history_title">"História push oznámení"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Riešenie problémov"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Oznámenia riešení problémov"</string>
+  <string name="screen_settings_accent_color">"Farba motívu"</string>
+  <string name="screen_settings_accent_color_description">"Farba zvýraznenia rozhrania a ikony v launcheri"</string>
+  <string name="screen_settings_accent_color_standard">"Štandardná"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Červená"</string>
+  <string name="screen_settings_accent_color_pink">"Ružová"</string>
+  <string name="screen_settings_accent_color_orange">"Oranžová"</string>
+  <string name="screen_settings_accent_color_yellow">"Žltá"</string>
+  <string name="screen_settings_accent_color_green">"Zelená"</string>
+  <string name="screen_settings_accent_color_blue">"Modrá"</string>
+  <string name="screen_settings_accent_color_purple">"Fialová"</string>
+  <string name="screen_settings_accent_color_lilac">"Svetlofialová"</string>
+  <string name="screen_settings_accent_color_restart_title">"Reštartujte na aktualizáciu ikony"</string>
+  <string name="screen_settings_accent_color_restart_content">"Nová farba sa už používa v rozhraní. Reštartujte aplikáciu na aktualizáciu ikony v launcheri."</string>
+  <string name="screen_settings_accent_color_restart_action">"Reštartovať"</string>
 </resources>

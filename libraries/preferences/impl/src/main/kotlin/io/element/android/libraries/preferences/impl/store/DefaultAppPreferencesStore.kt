@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.map
 private val developerModeKey = booleanPreferencesKey("developerMode")
 private val customElementCallBaseUrlKey = stringPreferencesKey("elementCallBaseUrl")
 private val themeKey = stringPreferencesKey("theme")
+private val accentColorKey = stringPreferencesKey("accentColor")
 private val messageTextSizeKey = intPreferencesKey("messageTextSize")
 private val hideInviteAvatarsKey = booleanPreferencesKey("hideInviteAvatars")
 private val otherAccountsExpandedKey = booleanPreferencesKey("otherAccountsExpanded")
@@ -97,6 +98,18 @@ class DefaultAppPreferencesStore(
     override fun getThemeFlow(): Flow<String?> {
         return store.data.map { prefs ->
             prefs[themeKey]
+        }
+    }
+
+    override suspend fun setAccentColor(accentColor: String) {
+        store.edit { prefs ->
+            prefs[accentColorKey] = accentColor
+        }
+    }
+
+    override fun getAccentColorFlow(): Flow<String?> {
+        return store.data.map { prefs ->
+            prefs[accentColorKey]
         }
     }
 

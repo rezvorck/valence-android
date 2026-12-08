@@ -112,4 +112,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Ιστορικό push"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Αντιμετώπιση προβλημάτων"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Αντιμετώπιση προβλημάτων ειδοποιήσεων"</string>
+  <string name="screen_settings_accent_color">"Χρώμα θέματος"</string>
+  <string name="screen_settings_accent_color_description">"Χρώμα έμφασης της διεπαφής και του εικονιδίου στον launcher"</string>
+  <string name="screen_settings_accent_color_standard">"Προεπιλογή"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Κόκκινο"</string>
+  <string name="screen_settings_accent_color_pink">"Ροζ"</string>
+  <string name="screen_settings_accent_color_orange">"Πορτοκαλί"</string>
+  <string name="screen_settings_accent_color_yellow">"Κίτρινο"</string>
+  <string name="screen_settings_accent_color_green">"Πράσινο"</string>
+  <string name="screen_settings_accent_color_blue">"Μπλε"</string>
+  <string name="screen_settings_accent_color_purple">"Μοβ"</string>
+  <string name="screen_settings_accent_color_lilac">"Παστελάτη"</string>
+  <string name="screen_settings_accent_color_restart_title">"Επανεκκίνηση για ενημέρωση του εικονιδίου"</string>
+  <string name="screen_settings_accent_color_restart_content">"Το νέο χρώμα εφαρμόζεται ήδη στη διεπαφή. Επανεκκινήστε την εφαρμογή για να ενημερωθεί το εικονίδιο στον launcher."</string>
+  <string name="screen_settings_accent_color_restart_action">"Επανεκκίνηση"</string>
 </resources>

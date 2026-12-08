@@ -54,4 +54,19 @@
   <string name="theme_dark">"Iluna"</string>
   <string name="theme_light">"Argia"</string>
   <string name="theme_system">"Sistema"</string>
+  <string name="screen_settings_accent_color">"Gaiaren kolorea"</string>
+  <string name="screen_settings_accent_color_description">"Interfazearen eta abiarazlearen ikonoaren azentu-kolorea"</string>
+  <string name="screen_settings_accent_color_standard">"Estandarra"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Gorria"</string>
+  <string name="screen_settings_accent_color_pink">"Arrosa"</string>
+  <string name="screen_settings_accent_color_orange">"Laranja"</string>
+  <string name="screen_settings_accent_color_yellow">"Horia"</string>
+  <string name="screen_settings_accent_color_green">"Berdea"</string>
+  <string name="screen_settings_accent_color_blue">"Urdina"</string>
+  <string name="screen_settings_accent_color_purple">"Morea"</string>
+  <string name="screen_settings_accent_color_lilac">"Lila"</string>
+  <string name="screen_settings_accent_color_restart_title">"Berrabiarazi ikonoa eguneratzeko"</string>
+  <string name="screen_settings_accent_color_restart_content">"Kolore berria interfazean aplikatuta dago jada. Berrabiarazi aplikazioa abiarazlearen ikonoa eguneratzeko."</string>
+  <string name="screen_settings_accent_color_restart_action">"Berrabiarazi"</string>
 </resources>

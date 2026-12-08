@@ -112,4 +112,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"تاریخچهٔ آگاهی‌های ارسالی"</string>
   <string name="troubleshoot_notifications_entry_point_section">"رفع‌اشکال"</string>
   <string name="troubleshoot_notifications_entry_point_title">"رفع‌اشکال آگاهی‌ها"</string>
+  <string name="screen_settings_accent_color">"رنگ زمینه"</string>
+  <string name="screen_settings_accent_color_description">"رنگ تأکید رابط کاربری و نماد برنامه در راه‌انداز"</string>
+  <string name="screen_settings_accent_color_standard">"استاندارد"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"قرمز"</string>
+  <string name="screen_settings_accent_color_pink">"صورتی"</string>
+  <string name="screen_settings_accent_color_orange">"نارنجی"</string>
+  <string name="screen_settings_accent_color_yellow">"زرد"</string>
+  <string name="screen_settings_accent_color_green">"سبز"</string>
+  <string name="screen_settings_accent_color_blue">"آبی"</string>
+  <string name="screen_settings_accent_color_purple">"بنفش"</string>
+  <string name="screen_settings_accent_color_lilac">"یاسی"</string>
+  <string name="screen_settings_accent_color_restart_title">"برای به‌روزرسانی نماد، برنامه را دوباره راه‌اندازی کنید"</string>
+  <string name="screen_settings_accent_color_restart_content">"رنگ جدید همین حالا در رابط کاربری اعمال شده است. برای به‌روزرسانی نماد در راه‌انداز، برنامه را دوباره راه‌اندازی کنید."</string>
+  <string name="screen_settings_accent_color_restart_action">"راه‌اندازی مجدد"</string>
 </resources>

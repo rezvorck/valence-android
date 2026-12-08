@@ -63,4 +63,19 @@ Nếu bạn tiếp tục, một số cài đặt của bạn có thể thay đ�
   <string name="theme_system">"Hệ thống"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Khắc phục sự cố"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Khắc phục sự cố thông báo"</string>
+  <string name="screen_settings_accent_color">"Màu chủ đề"</string>
+  <string name="screen_settings_accent_color_description">"Màu nhấn của giao diện và biểu tượng trình khởi chạy"</string>
+  <string name="screen_settings_accent_color_standard">"Tiêu chuẩn"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Đỏ"</string>
+  <string name="screen_settings_accent_color_pink">"Hồng"</string>
+  <string name="screen_settings_accent_color_orange">"Cam"</string>
+  <string name="screen_settings_accent_color_yellow">"Vàng"</string>
+  <string name="screen_settings_accent_color_green">"Xanh lá"</string>
+  <string name="screen_settings_accent_color_blue">"Xanh dương"</string>
+  <string name="screen_settings_accent_color_purple">"Tím"</string>
+  <string name="screen_settings_accent_color_lilac">"Tím nhạt"</string>
+  <string name="screen_settings_accent_color_restart_title">"Khởi động lại để cập nhật biểu tượng"</string>
+  <string name="screen_settings_accent_color_restart_content">"Màu mới đã được áp dụng cho giao diện. Khởi động lại ứng dụng để cập nhật biểu tượng trình khởi chạy."</string>
+  <string name="screen_settings_accent_color_restart_action">"Khởi động lại"</string>
 </resources>

@@ -127,4 +127,19 @@ Niektóre ustawienia mogą ulec zmianie, jeśli kontynuujesz."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Historia powiadomień Push"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Rozwiązywanie problemów"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Rozwiązywanie problemów powiadomień"</string>
+  <string name="screen_settings_accent_color">"Kolor motywu"</string>
+  <string name="screen_settings_accent_color_description">"Kolor akcentu interfejsu i ikony na ekranie głównym"</string>
+  <string name="screen_settings_accent_color_standard">"Standardowy"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Czerwony"</string>
+  <string name="screen_settings_accent_color_pink">"Różowy"</string>
+  <string name="screen_settings_accent_color_orange">"Pomarańczowy"</string>
+  <string name="screen_settings_accent_color_yellow">"Żółty"</string>
+  <string name="screen_settings_accent_color_green">"Zielony"</string>
+  <string name="screen_settings_accent_color_blue">"Niebieski"</string>
+  <string name="screen_settings_accent_color_purple">"Fioletowy"</string>
+  <string name="screen_settings_accent_color_lilac">"Liliowy"</string>
+  <string name="screen_settings_accent_color_restart_title">"Uruchom ponownie, aby zaktualizować ikonę"</string>
+  <string name="screen_settings_accent_color_restart_content">"Nowy kolor jest już zastosowany w interfejsie. Uruchom aplikację ponownie, aby zaktualizować ikonę na ekranie głównym."</string>
+  <string name="screen_settings_accent_color_restart_action">"Uruchom ponownie"</string>
 </resources>

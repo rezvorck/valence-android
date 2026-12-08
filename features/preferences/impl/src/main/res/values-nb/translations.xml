@@ -111,4 +111,19 @@ Hvis du fortsetter, kan noen av innstillingene dine endres."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Push-historikk"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Feilsøk"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Feilsøk varsler"</string>
+  <string name="screen_settings_accent_color">"Temafarge"</string>
+  <string name="screen_settings_accent_color_description">"Aksentfarge for grensesnittet og ikonet i startskjermen"</string>
+  <string name="screen_settings_accent_color_standard">"Standard"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Rød"</string>
+  <string name="screen_settings_accent_color_pink">"Rosa"</string>
+  <string name="screen_settings_accent_color_orange">"Oransje"</string>
+  <string name="screen_settings_accent_color_yellow">"Gul"</string>
+  <string name="screen_settings_accent_color_green">"Grønn"</string>
+  <string name="screen_settings_accent_color_blue">"Blå"</string>
+  <string name="screen_settings_accent_color_purple">"Lilla"</string>
+  <string name="screen_settings_accent_color_lilac">"Syrin"</string>
+  <string name="screen_settings_accent_color_restart_title">"Start på nytt for å oppdatere ikonet"</string>
+  <string name="screen_settings_accent_color_restart_content">"Den nye fargen brukes allerede i grensesnittet. Start appen på nytt for å oppdatere ikonet i startskjermen."</string>
+  <string name="screen_settings_accent_color_restart_action">"Start på nytt"</string>
 </resources>

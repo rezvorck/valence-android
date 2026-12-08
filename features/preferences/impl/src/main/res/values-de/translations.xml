@@ -123,4 +123,19 @@ Wenn du fortfährst, können sich einige deiner Einstellungen ändern."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Verlauf pushen"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Fehlerbehebung"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Fehlerbehebung für Benachrichtigungen"</string>
+  <string name="screen_settings_accent_color">"Farbschema"</string>
+  <string name="screen_settings_accent_color_description">"Akzentfarbe der Oberfläche und des Launcher-Symbols"</string>
+  <string name="screen_settings_accent_color_standard">"Standard"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Rot"</string>
+  <string name="screen_settings_accent_color_pink">"Rosa"</string>
+  <string name="screen_settings_accent_color_orange">"Orange"</string>
+  <string name="screen_settings_accent_color_yellow">"Gelb"</string>
+  <string name="screen_settings_accent_color_green">"Grün"</string>
+  <string name="screen_settings_accent_color_blue">"Blau"</string>
+  <string name="screen_settings_accent_color_purple">"Violett"</string>
+  <string name="screen_settings_accent_color_lilac">"Flieder"</string>
+  <string name="screen_settings_accent_color_restart_title">"Zum Aktualisieren des Symbols neu starten"</string>
+  <string name="screen_settings_accent_color_restart_content">"Die neue Farbe ist in der Oberfläche bereits aktiv. Starte die App neu, um das Launcher-Symbol zu aktualisieren."</string>
+  <string name="screen_settings_accent_color_restart_action">"Neu starten"</string>
 </resources>

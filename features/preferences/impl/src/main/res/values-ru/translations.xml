@@ -162,4 +162,19 @@
   <string name="screen_notification_settings_show_all_activity_title">"Показывать всю активность в списке комнат"</string>
   <string name="screen_notification_settings_show_all_activity_subtitle">"Точки или число непрочитанных сообщений"</string>
   <string name="screen_settings_add_account">"Добавить аккаунт"</string>
+  <string name="screen_settings_accent_color">"Цвет оформления"</string>
+  <string name="screen_settings_accent_color_description">"Цвет акцента интерфейса и иконки в лаунчере"</string>
+  <string name="screen_settings_accent_color_standard">"Стандартное"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Красное"</string>
+  <string name="screen_settings_accent_color_pink">"Розовое"</string>
+  <string name="screen_settings_accent_color_orange">"Оранжевое"</string>
+  <string name="screen_settings_accent_color_yellow">"Жёлтое"</string>
+  <string name="screen_settings_accent_color_green">"Зелёное"</string>
+  <string name="screen_settings_accent_color_blue">"Синее"</string>
+  <string name="screen_settings_accent_color_purple">"Фиолетовое"</string>
+  <string name="screen_settings_accent_color_lilac">"Сиреневое"</string>
+  <string name="screen_settings_accent_color_restart_title">"Перезапустите, чтобы обновить иконку"</string>
+  <string name="screen_settings_accent_color_restart_content">"Новый цвет уже применён к интерфейсу. Перезапустите приложение, чтобы обновить иконку в лаунчере."</string>
+  <string name="screen_settings_accent_color_restart_action">"Перезапустить"</string>
 </resources>

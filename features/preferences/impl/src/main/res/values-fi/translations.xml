@@ -123,4 +123,19 @@ Jos jatkat, jotkin asetukset saattavat muuttua."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Push-historia"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Vianmääritys"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Ilmoitusten vianmääritys"</string>
+  <string name="screen_settings_accent_color">"Teeman väri"</string>
+  <string name="screen_settings_accent_color_description">"Käyttöliittymän ja käynnistyskuvakkeen korostusväri"</string>
+  <string name="screen_settings_accent_color_standard">"Vakio"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Punainen"</string>
+  <string name="screen_settings_accent_color_pink">"Vaaleanpunainen"</string>
+  <string name="screen_settings_accent_color_orange">"Oranssi"</string>
+  <string name="screen_settings_accent_color_yellow">"Keltainen"</string>
+  <string name="screen_settings_accent_color_green">"Vihreä"</string>
+  <string name="screen_settings_accent_color_blue">"Sininen"</string>
+  <string name="screen_settings_accent_color_purple">"Violetti"</string>
+  <string name="screen_settings_accent_color_lilac">"Syreeni"</string>
+  <string name="screen_settings_accent_color_restart_title">"Käynnistä uudelleen päivittääksesi kuvakkeen"</string>
+  <string name="screen_settings_accent_color_restart_content">"Uusi väri on jo käytössä käyttöliittymässä. Käynnistä sovellus uudelleen päivittääksesi kuvakkeen."</string>
+  <string name="screen_settings_accent_color_restart_action">"Käynnistä uudelleen"</string>
 </resources>

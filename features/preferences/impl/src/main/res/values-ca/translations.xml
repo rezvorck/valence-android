@@ -61,4 +61,19 @@ Si continues, és possible que alguna de les teves configuracions canviï."</str
   <string name="theme_system">"Sistema"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Soluciona problemes"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Resolució de problemes de notificacions"</string>
+  <string name="screen_settings_accent_color">"Color del tema"</string>
+  <string name="screen_settings_accent_color_description">"Color d\'accentu de la interfície i de la icona del llançador"</string>
+  <string name="screen_settings_accent_color_standard">"Estàndard"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Vermell"</string>
+  <string name="screen_settings_accent_color_pink">"Rosa"</string>
+  <string name="screen_settings_accent_color_orange">"Taronja"</string>
+  <string name="screen_settings_accent_color_yellow">"Groc"</string>
+  <string name="screen_settings_accent_color_green">"Verd"</string>
+  <string name="screen_settings_accent_color_blue">"Blau"</string>
+  <string name="screen_settings_accent_color_purple">"Violeta"</string>
+  <string name="screen_settings_accent_color_lilac">"Lilà"</string>
+  <string name="screen_settings_accent_color_restart_title">"Reinicia per actualitzar la icona"</string>
+  <string name="screen_settings_accent_color_restart_content">"El nou color ja s\'aplica a la interfície. Reinicia l\'aplicació per actualitzar la icona del llançador."</string>
+  <string name="screen_settings_accent_color_restart_action">"Reinicia"</string>
 </resources>

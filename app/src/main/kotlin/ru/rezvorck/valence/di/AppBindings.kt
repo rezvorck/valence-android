@@ -23,6 +23,7 @@ import io.element.android.libraries.di.identifiers.SentrySdkDsn
 import io.element.android.libraries.featureflag.api.FeatureFlagService
 import io.element.android.libraries.matrix.api.platform.InitPlatformService
 import io.element.android.libraries.matrix.api.tracing.TracingService
+import io.element.android.features.preferences.impl.root.AccentColorApplier
 import io.element.android.libraries.preferences.api.store.AppPreferencesStore
 import io.element.android.services.analytics.api.AnalyticsService
 
@@ -39,6 +40,8 @@ interface AppBindings {
     fun lockScreenService(): LockScreenService
 
     fun preferencesStore(): AppPreferencesStore
+
+    fun accentColorApplier(): AccentColorApplier
 
     fun migrationEntryPoint(): MigrationEntryPoint
 

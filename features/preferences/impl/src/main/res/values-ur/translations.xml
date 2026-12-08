@@ -54,4 +54,19 @@
   <string name="theme_system">"نظام"</string>
   <string name="troubleshoot_notifications_entry_point_section">"ازالہ کریں"</string>
   <string name="troubleshoot_notifications_entry_point_title">"اطلاعات کا ازالہ کریں"</string>
+  <string name="screen_settings_accent_color">"تھیم کا رنگ"</string>
+  <string name="screen_settings_accent_color_description">"انٹرفیس اور لانچر آئیکن کا نمایاں رنگ"</string>
+  <string name="screen_settings_accent_color_standard">"معیاری"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"سرخ"</string>
+  <string name="screen_settings_accent_color_pink">"گلابی"</string>
+  <string name="screen_settings_accent_color_orange">"نارنجی"</string>
+  <string name="screen_settings_accent_color_yellow">"پیلا"</string>
+  <string name="screen_settings_accent_color_green">"سبز"</string>
+  <string name="screen_settings_accent_color_blue">"نیلا"</string>
+  <string name="screen_settings_accent_color_purple">"بنفشی"</string>
+  <string name="screen_settings_accent_color_lilac">"جامنی"</string>
+  <string name="screen_settings_accent_color_restart_title">"آئیکن اپ ڈیٹ کرنے کے لیے دوبارہ شروع کریں"</string>
+  <string name="screen_settings_accent_color_restart_content">"نیا رنگ انٹرفیس پر لاگو ہو چکا ہے۔ لانچر آئیکن اپ ڈیٹ کرنے کے لیے ایپ دوبارہ شروع کریں۔"</string>
+  <string name="screen_settings_accent_color_restart_action">"دوبارہ شروع کریں"</string>
 </resources>

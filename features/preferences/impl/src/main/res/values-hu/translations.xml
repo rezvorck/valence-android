@@ -126,4 +126,19 @@ Ha folytatja, egyes beállítások megváltozhatnak."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Leküldéses értesítések előzmények"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Hibaelhárítás"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Értesítések hibaelhárítása"</string>
+  <string name="screen_settings_accent_color">"Témaszín"</string>
+  <string name="screen_settings_accent_color_description">"A felület és a launcher ikonjának kiemelőszíne"</string>
+  <string name="screen_settings_accent_color_standard">"Alapértelmezett"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Piros"</string>
+  <string name="screen_settings_accent_color_pink">"Rózsaszín"</string>
+  <string name="screen_settings_accent_color_orange">"Narancs"</string>
+  <string name="screen_settings_accent_color_yellow">"Sárga"</string>
+  <string name="screen_settings_accent_color_green">"Zöld"</string>
+  <string name="screen_settings_accent_color_blue">"Kék"</string>
+  <string name="screen_settings_accent_color_purple">"Lila"</string>
+  <string name="screen_settings_accent_color_lilac">"Orgona"</string>
+  <string name="screen_settings_accent_color_restart_title">"Indítsa újra az ikon frissítéséhez"</string>
+  <string name="screen_settings_accent_color_restart_content">"Az új szín már érvényes a felületen. Az ikon frissítéséhez indítsa újra az alkalmazást."</string>
+  <string name="screen_settings_accent_color_restart_action">"Újraindítás"</string>
 </resources>

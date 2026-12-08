@@ -24,7 +24,7 @@ Google services.
 ## Differences from Element X
 
 * **Identity.** Application ID and OAuth redirect scheme `ru.rezvorck.valence` (the reverse-DNS of the website), app name
-  "Valence", version `1.0.0`, a single FOSS build: no gplay/fdroid/nightly variants and no Enterprise code.
+  "Valence", version `1.0.1`, a single FOSS build: no gplay/fdroid/nightly variants and no Enterprise code.
 * **Privacy.** PostHog, Sentry and Firebase are removed. Push notifications use UnifiedPush only; without a distributor
   app installed, Valence simply polls in the background. "Report a bug" never uploads anything by itself: it opens the
   Android share sheet with the report text and, at your choice, logs, the crash log, a screenshot and the push rules.
@@ -39,11 +39,12 @@ root:
 
 ```sh
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/
-./gradlew assembleRelease    # app/build/outputs/apk/release/ — R8, signed with the checked-in debug key
+./gradlew assembleRelease    # app/build/outputs/apk/release/ — R8, unsigned (sign it yourself)
 ```
 
-APKs are produced for `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` and a universal one. Release builds are minified and signed
-with `app/signature/debug.keystore`; there is no release keystore in the repository. `gradle.properties` caps the Gradle
+APKs are produced for `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` and a universal one. Release builds are minified and left
+**unsigned** (`app-*-release-unsigned.apk`): sign them yourself, e.g. `apksigner sign --ks release.jks --out app-signed.apk app-unsigned.apk`.
+For quick on-device checks build the debug variant (`assembleDebug`, a few minutes). `gradle.properties` caps the Gradle
 daemon at 5 GB with the Kotlin compiler running in-process, tuned for building on a phone with the
 [Gradle Android Builder](https://github.com/rezvorck/gradle-android-builder) plugin; on a machine with more memory raise
 `org.gradle.jvmargs` to speed things up.

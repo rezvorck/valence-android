@@ -125,4 +125,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"推送历史"</string>
   <string name="troubleshoot_notifications_entry_point_section">"排查问题"</string>
   <string name="troubleshoot_notifications_entry_point_title">"排查通知问题"</string>
+  <string name="screen_settings_accent_color">"主题颜色"</string>
+  <string name="screen_settings_accent_color_description">"界面和启动器图标的强调色"</string>
+  <string name="screen_settings_accent_color_standard">"标准"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"红色"</string>
+  <string name="screen_settings_accent_color_pink">"粉色"</string>
+  <string name="screen_settings_accent_color_orange">"橙色"</string>
+  <string name="screen_settings_accent_color_yellow">"黄色"</string>
+  <string name="screen_settings_accent_color_green">"绿色"</string>
+  <string name="screen_settings_accent_color_blue">"蓝色"</string>
+  <string name="screen_settings_accent_color_purple">"紫色"</string>
+  <string name="screen_settings_accent_color_lilac">"淡紫色"</string>
+  <string name="screen_settings_accent_color_restart_title">"重启以更新图标"</string>
+  <string name="screen_settings_accent_color_restart_content">"新颜色已应用于界面。重启应用以更新启动器图标。"</string>
+  <string name="screen_settings_accent_color_restart_action">"重启"</string>
 </resources>

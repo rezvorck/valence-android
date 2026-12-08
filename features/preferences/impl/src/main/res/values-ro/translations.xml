@@ -124,4 +124,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Istoricul notificărilor push"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Depanați"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Depanați notificările"</string>
+  <string name="screen_settings_accent_color">"Culoarea temei"</string>
+  <string name="screen_settings_accent_color_description">"Culoarea de accent a interfeței și a pictogramei din lansator"</string>
+  <string name="screen_settings_accent_color_standard">"Standard"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Roșu"</string>
+  <string name="screen_settings_accent_color_pink">"Roz"</string>
+  <string name="screen_settings_accent_color_orange">"Portocaliu"</string>
+  <string name="screen_settings_accent_color_yellow">"Galben"</string>
+  <string name="screen_settings_accent_color_green">"Verde"</string>
+  <string name="screen_settings_accent_color_blue">"Albastru"</string>
+  <string name="screen_settings_accent_color_purple">"Violet"</string>
+  <string name="screen_settings_accent_color_lilac">"Seringă"</string>
+  <string name="screen_settings_accent_color_restart_title">"Reporniți pentru a actualiza pictograma"</string>
+  <string name="screen_settings_accent_color_restart_content">"Noua culoare este deja aplicată în interfață. Reporniți aplicația pentru a actualiza pictograma din lansator."</string>
+  <string name="screen_settings_accent_color_restart_action">"Reporniți"</string>
 </resources>

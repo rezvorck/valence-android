@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Valence accent: the only colour of the logo to substitute (background, atoms, atom shadows). -->
+    <color name="valence_accent">#FF0284C7</color>
+    <color name="valence_accent_dark">#FF0369A1</color>
+    <!-- Launcher icons of the "Theme colour" presets (AccentColor), one activity-alias each in the manifest. -->
+    <color name="valence_accent_red">#FFC70202</color>
+    <color name="valence_accent_pink">#FFC70244</color>
+    <color name="valence_accent_orange">#FFC75402</color>
+    <color name="valence_accent_yellow">#FFC7A602</color>
+    <color name="valence_accent_green">#FF02C744</color>
+    <color name="valence_accent_blue">#FF0233C7</color>
+    <color name="valence_accent_purple">#FF7502C7</color>
+    <color name="valence_accent_lilac">#FFC702B7</color>
+</resources>

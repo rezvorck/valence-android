@@ -13,9 +13,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import dev.zacsweers.metro.Inject
 import io.element.android.compound.theme.Theme
 import io.element.android.compound.theme.mapToTheme
@@ -65,6 +67,7 @@ class PreferencesRootPresenter(
     private val sessionStore: SessionStore,
     private val matrixClientProvider: MatrixClientProvider,
     private val appPreferencesStore: AppPreferencesStore,
+    private val accentColorApplier: AccentColorApplier,
     private val userStatusPresenter: Presenter<UserStatusState>,
     private val preferencesAccountPresenter: Presenter<PreferencesAccountState>,
     @SessionCoroutineScope
@@ -99,6 +102,19 @@ class PreferencesRootPresenter(
         val messageTextSize by remember {
             appPreferencesStore.getMessageTextSizeFlow()
         }.collectAsState(initial = MessageTextSize.DEFAULT)
+
+        val accentPreference by remember {
+            appPreferencesStore.getAccentColorFlow()
+        }.collectAsState(initial = null)
+        val accentColor = AccentColorOption.fromPreference(accentPreference)
+        var showAccentRestartDialog by remember { mutableStateOf(false) }
+
+        fun applyAccentColor(value: String) {
+            sessionCoroutineScope.launch { appPreferencesStore.setAccentColor(value) }
+            // The interface re-colours itself through the preference; the launcher icon follows after a restart.
+            accentColorApplier.applyLauncherIconForPreference(value)
+            showAccentRestartDialog = true
+        }
 
         val otherSessions by remember {
             sessionStore.sessionsFlow()
@@ -158,6 +174,9 @@ class PreferencesRootPresenter(
                         ThemeOption.Light -> appPreferencesStore.setTheme(Theme.Light.name)
                     }
                 }
+                is PreferencesRootEvent.SetAccentColor -> applyAccentColor(event.accent.accent.id)
+                PreferencesRootEvent.DismissAccentRestartDialog -> showAccentRestartDialog = false
+                PreferencesRootEvent.RestartApp -> accentColorApplier.restartApp()
             }
         }
 
@@ -166,6 +185,8 @@ class PreferencesRootPresenter(
             userStatusState = userStatusState,
             preferencesAccountState = preferencesAccountState,
             theme = themeOption,
+            accentColor = accentColor,
+            showAccentRestartDialog = showAccentRestartDialog,
             messageTextSize = messageTextSize,
             availableThemeOptions = availableThemeOptions,
             version = remember { versionFormatter.get() },

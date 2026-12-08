@@ -112,4 +112,19 @@ Si continúas, es posible que algunos de tus ajustes cambien."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Historial de notificaciones push"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Solucionar problemas"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Solucionar problemas con las notificaciones"</string>
+  <string name="screen_settings_accent_color">"Color del tema"</string>
+  <string name="screen_settings_accent_color_description">"Color de acento de la interfaz y del icono del lanzador"</string>
+  <string name="screen_settings_accent_color_standard">"Estándar"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Rojo"</string>
+  <string name="screen_settings_accent_color_pink">"Rosa"</string>
+  <string name="screen_settings_accent_color_orange">"Naranja"</string>
+  <string name="screen_settings_accent_color_yellow">"Amarillo"</string>
+  <string name="screen_settings_accent_color_green">"Verde"</string>
+  <string name="screen_settings_accent_color_blue">"Azul"</string>
+  <string name="screen_settings_accent_color_purple">"Morado"</string>
+  <string name="screen_settings_accent_color_lilac">"Lila"</string>
+  <string name="screen_settings_accent_color_restart_title">"Reinicia para actualizar el icono"</string>
+  <string name="screen_settings_accent_color_restart_content">"El nuevo color ya se aplica a la interfaz. Reinicia la aplicación para actualizar el icono del lanzador."</string>
+  <string name="screen_settings_accent_color_restart_action">"Reiniciar"</string>
 </resources>

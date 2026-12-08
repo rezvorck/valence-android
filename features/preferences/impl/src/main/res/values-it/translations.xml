@@ -121,4 +121,19 @@ Se procedi, alcune delle tue impostazioni potrebbero cambiare."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Cronologia push"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Risoluzione dei problemi"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Risoluzione di problemi delle notifiche"</string>
+  <string name="screen_settings_accent_color">"Colore del tema"</string>
+  <string name="screen_settings_accent_color_description">"Colore principale dell\'interfaccia e dell\'icona del launcher"</string>
+  <string name="screen_settings_accent_color_standard">"Standard"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Rosso"</string>
+  <string name="screen_settings_accent_color_pink">"Rosa"</string>
+  <string name="screen_settings_accent_color_orange">"Arancione"</string>
+  <string name="screen_settings_accent_color_yellow">"Giallo"</string>
+  <string name="screen_settings_accent_color_green">"Verde"</string>
+  <string name="screen_settings_accent_color_blue">"Blu"</string>
+  <string name="screen_settings_accent_color_purple">"Viola"</string>
+  <string name="screen_settings_accent_color_lilac">"Lilla"</string>
+  <string name="screen_settings_accent_color_restart_title">"Riavvia per aggiornare l\'icona"</string>
+  <string name="screen_settings_accent_color_restart_content">"Il nuovo colore è già applicato all\'interfaccia. Riavvia l\'app per aggiornare l\'icona del launcher."</string>
+  <string name="screen_settings_accent_color_restart_action">"Riavvia"</string>
 </resources>

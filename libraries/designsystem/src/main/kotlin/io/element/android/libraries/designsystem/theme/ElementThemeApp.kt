@@ -16,9 +16,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalContext
+import io.element.android.compound.theme.AccentColor
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.theme.Theme
+import io.element.android.compound.theme.hueOf
 import io.element.android.compound.theme.mapToTheme
+import io.element.android.compound.theme.systemAccentColor
+import io.element.android.compound.theme.withAccentHue
 import io.element.android.compound.tokens.generated.SemanticColors
 import io.element.android.libraries.core.meta.BuildMeta
 import io.element.android.libraries.core.meta.BuildType
@@ -76,14 +81,30 @@ fun ElementThemeApp(
             }
         )
     }
+    // Valence: the "Theme colour" setting (AccentColor) re-colours the accent family of both Compound schemes; Monet
+    // takes the hue from the system's dynamic colour and also enables the Material You Material scheme.
+    val accentPreference by remember {
+        appPreferencesStore.getAccentColorFlow()
+    }.collectAsState(initial = null)
+    val context = LocalContext.current
+    val accent = AccentColor.byId(accentPreference)
+    val accentHue = when (accent) {
+        AccentColor.Standard -> null
+        // The system's dynamic accent, when available (Android 12+); the Material scheme follows it too.
+        AccentColor.Monet -> remember(accent) { systemAccentColor(context)?.let(::hueOf) }
+        else -> accent.hue
+    }
+    val lightScheme = remember(accentHue) { compoundLight.withAccentHue(accentHue) }
+    val darkScheme = remember(accentHue) { compoundDark.withAccentHue(accentHue) }
     CompositionLocalProvider(
         LocalBuildMeta provides buildMeta,
     ) {
         ElementTheme(
             theme = theme,
+            dynamicColor = accent == AccentColor.Monet,
             content = content,
-            compoundLight = compoundLight,
-            compoundDark = compoundDark,
+            compoundLight = lightScheme,
+            compoundDark = darkScheme,
         )
     }
 }

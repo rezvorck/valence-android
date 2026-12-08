@@ -59,4 +59,19 @@
   <string name="theme_system">"Системен"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Отстраняване на неизправности"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Отстраняване на неизправности с известията"</string>
+  <string name="screen_settings_accent_color">"Цвят на темата"</string>
+  <string name="screen_settings_accent_color_description">"Акцентен цвят на интерфейса и иконата в лаунчера"</string>
+  <string name="screen_settings_accent_color_standard">"Стандартно"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Червено"</string>
+  <string name="screen_settings_accent_color_pink">"Розово"</string>
+  <string name="screen_settings_accent_color_orange">"Оранжево"</string>
+  <string name="screen_settings_accent_color_yellow">"Жълто"</string>
+  <string name="screen_settings_accent_color_green">"Зелено"</string>
+  <string name="screen_settings_accent_color_blue">"Синьо"</string>
+  <string name="screen_settings_accent_color_purple">"Виолетово"</string>
+  <string name="screen_settings_accent_color_lilac">"Люляково"</string>
+  <string name="screen_settings_accent_color_restart_title">"Рестартирайте, за да обновите иконата"</string>
+  <string name="screen_settings_accent_color_restart_content">"Новият цвят вече е приложен към интерфейса. Рестартирайте приложението, за да обновите иконата в лаунчера."</string>
+  <string name="screen_settings_accent_color_restart_action">"Рестартиране"</string>
 </resources>

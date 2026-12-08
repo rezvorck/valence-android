@@ -12,3 +12,8 @@ plugins {
 android {
     namespace = "io.element.android.appicon.element"
 }
+
+dependencies {
+    // @color/valence_accent of the adaptive icon layers lives in the design system module.
+    implementation(projects.libraries.designsystem)
+}

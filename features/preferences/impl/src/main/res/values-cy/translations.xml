@@ -72,4 +72,19 @@ Os ewch ymlaen, efallai y bydd rhai o\'ch gosodiadau\'n newid."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Hanes gwthio"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Datrys Problemau"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Hysbysiadau datrys problemau"</string>
+  <string name="screen_settings_accent_color">"Lliw\'r thema"</string>
+  <string name="screen_settings_accent_color_description">"Lliw acr y rhyngwyneb ac eicon y lanchydd"</string>
+  <string name="screen_settings_accent_color_standard">"Safonol"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Coch"</string>
+  <string name="screen_settings_accent_color_pink">"Pinc"</string>
+  <string name="screen_settings_accent_color_orange">"Oren"</string>
+  <string name="screen_settings_accent_color_yellow">"Melyn"</string>
+  <string name="screen_settings_accent_color_green">"Gwyrdd"</string>
+  <string name="screen_settings_accent_color_blue">"Glas"</string>
+  <string name="screen_settings_accent_color_purple">"Porffor"</string>
+  <string name="screen_settings_accent_color_lilac">"Lyla"</string>
+  <string name="screen_settings_accent_color_restart_title">"Ailgychwynnwch i ddiweddaru\'r eicon"</string>
+  <string name="screen_settings_accent_color_restart_content">"Mae\'r lliw newydd eisoes yn weithredol yn y rhyngwyneb. Ailgychwynnwch yr ap i ddiweddaru eicon y lanchydd."</string>
+  <string name="screen_settings_accent_color_restart_action">"Ailgyrchwynnu"</string>
 </resources>

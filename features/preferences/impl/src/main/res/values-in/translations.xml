@@ -124,4 +124,19 @@ Jika Anda melanjutkan, beberapa pengaturan Anda dapat berubah."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Riwayat dorongan"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Pemecahan masalah"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Pecahkan masalah notifikasi"</string>
+  <string name="screen_settings_accent_color">"Warna tema"</string>
+  <string name="screen_settings_accent_color_description">"Warna aksen antarmuka dan ikon peluncur"</string>
+  <string name="screen_settings_accent_color_standard">"Standar"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Merah"</string>
+  <string name="screen_settings_accent_color_pink">"Merah muda"</string>
+  <string name="screen_settings_accent_color_orange">"Oranye"</string>
+  <string name="screen_settings_accent_color_yellow">"Kuning"</string>
+  <string name="screen_settings_accent_color_green">"Hijau"</string>
+  <string name="screen_settings_accent_color_blue">"Biru"</string>
+  <string name="screen_settings_accent_color_purple">"Ungu"</string>
+  <string name="screen_settings_accent_color_lilac">"Ungu muda"</string>
+  <string name="screen_settings_accent_color_restart_title">"Mulai ulang untuk memperbarui ikon"</string>
+  <string name="screen_settings_accent_color_restart_content">"Warna baru sudah diterapkan ke antarmuka. Mulai ulang aplikasi untuk memperbarui ikon peluncur."</string>
+  <string name="screen_settings_accent_color_restart_action">"Mulai ulang"</string>
 </resources>

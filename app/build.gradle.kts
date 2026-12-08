@@ -118,7 +118,7 @@ android {
 
         getByName("release") {
             resValue("string", "app_name", baseAppName)
-            signingConfig = signingConfigs.getByName("debug")
+            // Valence: release APKs are left unsigned (app-*-release-unsigned.apk); the maintainer signs them himself.
 
             optimization {
                 enable = true

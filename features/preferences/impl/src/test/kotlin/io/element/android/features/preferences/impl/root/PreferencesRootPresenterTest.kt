@@ -78,8 +78,10 @@ class PreferencesRootPresenterTest {
             assertThat(initialState.preferencesAccountState).isEqualTo(aPreferencesAccountState())
             val loadedState = awaitItem()
             assertThat(loadedState.theme).isEqualTo(ThemeOption.System)
+            // Valence: the multi accounts and black theme flags are enabled by default (and finished: hidden from the developer options).
+            assertThat(loadedState.isMultiAccountEnabled).isTrue()
             assertThat(loadedState.availableThemeOptions).isEqualTo(
-                listOf(ThemeOption.System, ThemeOption.Light, ThemeOption.Dark).toImmutableList()
+                listOf(ThemeOption.System, ThemeOption.Light, ThemeOption.Dark, ThemeOption.Black).toImmutableList()
             )
             assertThat(loadedState.userStatusState).isNotNull()
             assertThat(loadedState.showAnalyticsSettings).isFalse()
@@ -400,6 +402,7 @@ class PreferencesRootPresenterTest {
         appPreferencesStore: AppPreferencesStore = InMemoryAppPreferencesStore(),
         locationService: LocationService = FakeLocationService(isServiceAvailable = true),
         matrixClientProvider: MatrixClientProvider = FakeMatrixClientProvider(),
+        accentColorApplier: AccentColorApplier = FakeAccentColorApplier(),
     ) = PreferencesRootPresenter(
         matrixClient = matrixClient,
         analyticsService = FakeAnalyticsService(),
@@ -411,6 +414,7 @@ class PreferencesRootPresenterTest {
         sessionStore = sessionStore,
         matrixClientProvider = matrixClientProvider,
         appPreferencesStore = appPreferencesStore,
+        accentColorApplier = accentColorApplier,
         userStatusPresenter = { aUserStatusState() },
         preferencesAccountPresenter = { aPreferencesAccountState() },
         sessionCoroutineScope = this,

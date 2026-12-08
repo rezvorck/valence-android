@@ -45,6 +45,14 @@ interface AppPreferencesStore {
     fun getThemeFlow(): Flow<String?>
 
     /**
+     * @param accentColor the id of the chosen theme colour preset (see AccentColor).
+     */
+    suspend fun setAccentColor(accentColor: String)
+
+    /** The chosen theme colour, or `null` when the standard one is used. */
+    fun getAccentColorFlow(): Flow<String?>
+
+    /**
      * @param sizeSp the size in sp of the message text in the timeline, within [MessageTextSize.range].
      */
     suspend fun setMessageTextSize(sizeSp: Int)

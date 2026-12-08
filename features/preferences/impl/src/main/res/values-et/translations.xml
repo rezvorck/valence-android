@@ -126,4 +126,19 @@ Kui sa jätkad muutmist, siis võivad muutuda ka need peidetud eelistused."</str
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Tõuketeadete ajalugu"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Veaotsing"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Teavituste veaotsing"</string>
+  <string name="screen_settings_accent_color">"Teema värv"</string>
+  <string name="screen_settings_accent_color_description">"Liidese ja käivitaja ikooni aktsentvärv"</string>
+  <string name="screen_settings_accent_color_standard">"Standardne"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Punane"</string>
+  <string name="screen_settings_accent_color_pink">"Roosa"</string>
+  <string name="screen_settings_accent_color_orange">"Oranž"</string>
+  <string name="screen_settings_accent_color_yellow">"Kollane"</string>
+  <string name="screen_settings_accent_color_green">"Roheline"</string>
+  <string name="screen_settings_accent_color_blue">"Sinine"</string>
+  <string name="screen_settings_accent_color_purple">"Violetne"</string>
+  <string name="screen_settings_accent_color_lilac">"Sireli"</string>
+  <string name="screen_settings_accent_color_restart_title">"Ikooni värskendamiseks taaskäivitage"</string>
+  <string name="screen_settings_accent_color_restart_content">"Uus värv on liideses juba rakendatud. Taaskäivitage rakendus, et värskendada ikooni käivitajas."</string>
+  <string name="screen_settings_accent_color_restart_action">"Taaskäivita"</string>
 </resources>

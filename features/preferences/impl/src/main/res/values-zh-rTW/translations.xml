@@ -122,4 +122,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"推播通知歷史紀錄"</string>
   <string name="troubleshoot_notifications_entry_point_section">"疑難排解"</string>
   <string name="troubleshoot_notifications_entry_point_title">"疑難排解通知"</string>
+  <string name="screen_settings_accent_color">"主題顏色"</string>
+  <string name="screen_settings_accent_color_description">"介面與啟動器圖示的強調色"</string>
+  <string name="screen_settings_accent_color_standard">"標準"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"紅色"</string>
+  <string name="screen_settings_accent_color_pink">"粉紅色"</string>
+  <string name="screen_settings_accent_color_orange">"橘色"</string>
+  <string name="screen_settings_accent_color_yellow">"黃色"</string>
+  <string name="screen_settings_accent_color_green">"綠色"</string>
+  <string name="screen_settings_accent_color_blue">"藍色"</string>
+  <string name="screen_settings_accent_color_purple">"紫色"</string>
+  <string name="screen_settings_accent_color_lilac">"淡紫色"</string>
+  <string name="screen_settings_accent_color_restart_title">"重新啟動以更新圖示"</string>
+  <string name="screen_settings_accent_color_restart_content">"新顏色已套用至介面。重新啟動應用程式以更新啟動器圖示。"</string>
+  <string name="screen_settings_accent_color_restart_action">"重新啟動"</string>
 </resources>

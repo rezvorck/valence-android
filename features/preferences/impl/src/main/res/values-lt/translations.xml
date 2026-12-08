@@ -7,4 +7,19 @@
   <string name="screen_notification_settings_system_notifications_action_required_content_link">"sistemos nustatymai"</string>
   <string name="screen_notification_settings_title">"Pranešimai"</string>
   <string name="settings_version_number">"Versija: %1$s (%2$s)"</string>
+  <string name="screen_settings_accent_color">"Temos spalva"</string>
+  <string name="screen_settings_accent_color_description">"Sąsajos ir paleidimo piktogramos pagrindinė spalva"</string>
+  <string name="screen_settings_accent_color_standard">"Standartinė"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Raudona"</string>
+  <string name="screen_settings_accent_color_pink">"Rožinė"</string>
+  <string name="screen_settings_accent_color_orange">"Oranžinė"</string>
+  <string name="screen_settings_accent_color_yellow">"Geltona"</string>
+  <string name="screen_settings_accent_color_green">"Žalia"</string>
+  <string name="screen_settings_accent_color_blue">"Mėlyna"</string>
+  <string name="screen_settings_accent_color_purple">"Violetinė"</string>
+  <string name="screen_settings_accent_color_lilac">"Alyvinė"</string>
+  <string name="screen_settings_accent_color_restart_title">"Iš naujo paleiskite, kad atnaujintumėte piktogramą"</string>
+  <string name="screen_settings_accent_color_restart_content">"Nauja spalva sąsajoje jau taikoma. Iš naujo paleiskite programą, kad atnaujintumėte piktogramą paleidimo programoje."</string>
+  <string name="screen_settings_accent_color_restart_action">"Paleisti iš naujo"</string>
 </resources>

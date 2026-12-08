@@ -104,4 +104,19 @@ Davom ettirsangiz, baʼzi sozlamalaringiz oʻzgarishi mumkin."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Bildirishnoma tarixi"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Muammolarni bartaraf etish"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Bildirishnomalar bilan bog‘liq muammolarni bartaraf etish"</string>
+  <string name="screen_settings_accent_color">"Mavzu rangi"</string>
+  <string name="screen_settings_accent_color_description">"Interfeys va launcher belgisining aksent rangi"</string>
+  <string name="screen_settings_accent_color_standard">"Standart"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Qizil"</string>
+  <string name="screen_settings_accent_color_pink">"Pushti"</string>
+  <string name="screen_settings_accent_color_orange">"Apelsin"</string>
+  <string name="screen_settings_accent_color_yellow">"Sariq"</string>
+  <string name="screen_settings_accent_color_green">"Yashil"</string>
+  <string name="screen_settings_accent_color_blue">"Ko‘k"</string>
+  <string name="screen_settings_accent_color_purple">"Binafsha"</string>
+  <string name="screen_settings_accent_color_lilac">"Lila"</string>
+  <string name="screen_settings_accent_color_restart_title">"Belgini yangilash uchun qayta ishga tushiring"</string>
+  <string name="screen_settings_accent_color_restart_content">"Yangi rang interfeysda allaqachon qo‘llanilmoqda. Launcherdagi belgini yangilash uchun ilovani qayta ishga tushiring."</string>
+  <string name="screen_settings_accent_color_restart_action">"Qayta ishga tushirish"</string>
 </resources>

@@ -86,4 +86,19 @@ Hvis du fortsætter, kan nogle af dine indstillinger blive ændret."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Push-historik"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Fejlfind"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Fejlfinding af meddelelser"</string>
+  <string name="screen_settings_accent_color">"Temafarve"</string>
+  <string name="screen_settings_accent_color_description">"Accentfarve for brugerfladen og ikonet i launcherappen"</string>
+  <string name="screen_settings_accent_color_standard">"Standard"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Rød"</string>
+  <string name="screen_settings_accent_color_pink">"Lyserød"</string>
+  <string name="screen_settings_accent_color_orange">"Orange"</string>
+  <string name="screen_settings_accent_color_yellow">"Gul"</string>
+  <string name="screen_settings_accent_color_green">"Grøn"</string>
+  <string name="screen_settings_accent_color_blue">"Blå"</string>
+  <string name="screen_settings_accent_color_purple">"Lilla"</string>
+  <string name="screen_settings_accent_color_lilac">"Syren"</string>
+  <string name="screen_settings_accent_color_restart_title">"Genstart for at opdatere ikonet"</string>
+  <string name="screen_settings_accent_color_restart_content">"Den nye farve bruges allerede i brugerfladen. Genstart appen for at opdatere ikonet i launcherappen."</string>
+  <string name="screen_settings_accent_color_restart_action">"Genstart"</string>
 </resources>

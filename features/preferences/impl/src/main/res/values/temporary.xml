@@ -34,4 +34,20 @@
     <string name="screen_advanced_settings_git_section_title">"Git"</string>
     <string name="screen_advanced_settings_git_branch">"Git branch"</string>
     <string name="screen_advanced_settings_git_sha">"Git SHA"</string>
+    <!-- Theme colour (Valence): accent presets of the interface and the launcher icon -->
+    <string name="screen_settings_accent_color">"Theme colour"</string>
+    <string name="screen_settings_accent_color_description">"Accent colour of the interface and the launcher icon"</string>
+    <string name="screen_settings_accent_color_standard">"Standard"</string>
+    <string name="screen_settings_accent_color_monet">"Monet"</string>
+    <string name="screen_settings_accent_color_red">"Red"</string>
+    <string name="screen_settings_accent_color_pink">"Pink"</string>
+    <string name="screen_settings_accent_color_orange">"Orange"</string>
+    <string name="screen_settings_accent_color_yellow">"Yellow"</string>
+    <string name="screen_settings_accent_color_green">"Green"</string>
+    <string name="screen_settings_accent_color_blue">"Blue"</string>
+    <string name="screen_settings_accent_color_purple">"Purple"</string>
+    <string name="screen_settings_accent_color_lilac">"Lilac"</string>
+    <string name="screen_settings_accent_color_restart_title">"Restart to update the icon"</string>
+    <string name="screen_settings_accent_color_restart_content">"The new colour is already applied to the interface. Restart the app to update the launcher icon."</string>
+    <string name="screen_settings_accent_color_restart_action">"Restart"</string>
 </resources>

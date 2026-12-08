@@ -42,6 +42,7 @@ import io.element.android.libraries.designsystem.utils.snackbar.LocalSnackbarDis
 import io.element.android.services.analytics.compose.LocalAnalyticsService
 import ru.rezvorck.valence.di.AppBindings
 import ru.rezvorck.valence.intent.SafeUriHandler
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -67,6 +68,13 @@ class MainActivity : NodeActivity() {
             lifecycleScope.launch {
                 it.onAppStartup(activity)
             }
+        }
+        // Valence: the launcher icon of the "Monet" theme colour follows the wallpaper, which may have changed since the
+        // last run - re-apply the stored choice (the alias of the closest preset).
+        lifecycleScope.launch {
+            appBindings.accentColorApplier().applyLauncherIconForPreference(
+                appBindings.preferencesStore().getAccentColorFlow().first()
+            )
         }
     }
 

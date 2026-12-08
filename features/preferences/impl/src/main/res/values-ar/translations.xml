@@ -116,4 +116,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"سجل الإشعارات الفورية"</string>
   <string name="troubleshoot_notifications_entry_point_section">"استكشاف الأخطاء وإصلاحها"</string>
   <string name="troubleshoot_notifications_entry_point_title">"استكشاف أخطاء الإشعارات وإصلاحها"</string>
+  <string name="screen_settings_accent_color">"لون السمة"</string>
+  <string name="screen_settings_accent_color_description">"لون تمييز الواجهة وأيقونة المشغّل"</string>
+  <string name="screen_settings_accent_color_standard">"قياسي"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"أحمر"</string>
+  <string name="screen_settings_accent_color_pink">"وردي"</string>
+  <string name="screen_settings_accent_color_orange">"برتقالي"</string>
+  <string name="screen_settings_accent_color_yellow">"أصفر"</string>
+  <string name="screen_settings_accent_color_green">"أخضر"</string>
+  <string name="screen_settings_accent_color_blue">"أزرق"</string>
+  <string name="screen_settings_accent_color_purple">"بنفسجي"</string>
+  <string name="screen_settings_accent_color_lilac">"أرجواني فاتح"</string>
+  <string name="screen_settings_accent_color_restart_title">"أعد التشغيل لتحديث الأيقونة"</string>
+  <string name="screen_settings_accent_color_restart_content">"اللون الجديد مطبّق على الواجهة بالفعل. أعد تشغيل التطبيق لتحديث أيقونة المشغّل."</string>
+  <string name="screen_settings_accent_color_restart_action">"إعادة التشغيل"</string>
 </resources>

@@ -125,4 +125,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"プッシュ履歴"</string>
   <string name="troubleshoot_notifications_entry_point_section">"トラブルシューティング"</string>
   <string name="troubleshoot_notifications_entry_point_title">"通知のトラブルシューティング"</string>
+  <string name="screen_settings_accent_color">"テーマカラー"</string>
+  <string name="screen_settings_accent_color_description">"インターフェースとランチャーアイコンのアクセントカラー"</string>
+  <string name="screen_settings_accent_color_standard">"標準"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"赤"</string>
+  <string name="screen_settings_accent_color_pink">"ピンク"</string>
+  <string name="screen_settings_accent_color_orange">"オレンジ"</string>
+  <string name="screen_settings_accent_color_yellow">"黄"</string>
+  <string name="screen_settings_accent_color_green">"緑"</string>
+  <string name="screen_settings_accent_color_blue">"青"</string>
+  <string name="screen_settings_accent_color_purple">"紫"</string>
+  <string name="screen_settings_accent_color_lilac">"ライラック"</string>
+  <string name="screen_settings_accent_color_restart_title">"アイコンを更新するには再起動してください"</string>
+  <string name="screen_settings_accent_color_restart_content">"新しい色はインターフェースに既に適用されています。ランチャーアイコンを更新するにはアプリを再起動してください。"</string>
+  <string name="screen_settings_accent_color_restart_action">"再起動"</string>
 </resources>

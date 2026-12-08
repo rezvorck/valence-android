@@ -124,4 +124,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Гісторыя push-апавяшчэнняў"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Выпраўленне непаладак"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Выпраўленне непаладак з апавяшчэннямі"</string>
+  <string name="screen_settings_accent_color">"Колер афармлення"</string>
+  <string name="screen_settings_accent_color_description">"Колер акцэнту інтэрфейсу і значка ў лаўнчары"</string>
+  <string name="screen_settings_accent_color_standard">"Стандартнае"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Чырвонае"</string>
+  <string name="screen_settings_accent_color_pink">"Ружовае"</string>
+  <string name="screen_settings_accent_color_orange">"Аранжавае"</string>
+  <string name="screen_settings_accent_color_yellow">"Жоўтае"</string>
+  <string name="screen_settings_accent_color_green">"Зялёнае"</string>
+  <string name="screen_settings_accent_color_blue">"Сіняе"</string>
+  <string name="screen_settings_accent_color_purple">"Фіялетае"</string>
+  <string name="screen_settings_accent_color_lilac">"Бузковае"</string>
+  <string name="screen_settings_accent_color_restart_title">"Перазапусціце, каб абнавіць значок"</string>
+  <string name="screen_settings_accent_color_restart_content">"Новы колер ужо ўжыты да інтэрфейсу. Перазапусціце праграму, каб абнавіць значок у лаўнчары."</string>
+  <string name="screen_settings_accent_color_restart_action">"Перазапусціць"</string>
 </resources>

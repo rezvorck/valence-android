@@ -127,4 +127,19 @@
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Історія push-сповіщень"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Усунення несправностей"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Усунення неполадок сповіщень"</string>
+  <string name="screen_settings_accent_color">"Колір оформлення"</string>
+  <string name="screen_settings_accent_color_description">"Колір акценту інтерфейсу та значка в лаунчері"</string>
+  <string name="screen_settings_accent_color_standard">"Стандартне"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Червоне"</string>
+  <string name="screen_settings_accent_color_pink">"Рожеве"</string>
+  <string name="screen_settings_accent_color_orange">"Помаранчеве"</string>
+  <string name="screen_settings_accent_color_yellow">"Жовте"</string>
+  <string name="screen_settings_accent_color_green">"Зелене"</string>
+  <string name="screen_settings_accent_color_blue">"Синє"</string>
+  <string name="screen_settings_accent_color_purple">"Фіолетове"</string>
+  <string name="screen_settings_accent_color_lilac">"Бузкове"</string>
+  <string name="screen_settings_accent_color_restart_title">"Перезапустіть, щоб оновити значок"</string>
+  <string name="screen_settings_accent_color_restart_content">"Новий колір уже застосовано до інтерфейсу. Перезапустіть застосунок, щоб оновити значок у лаунчері."</string>
+  <string name="screen_settings_accent_color_restart_action">"Перезапустити"</string>
 </resources>

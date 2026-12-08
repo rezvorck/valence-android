@@ -51,4 +51,19 @@
   <string name="theme_system">"სისტემა"</string>
   <string name="troubleshoot_notifications_entry_point_section">"პრობლემების გადაჭრა"</string>
   <string name="troubleshoot_notifications_entry_point_title">"პრობლემების გადაჭრის შეტყობინებები"</string>
+  <string name="screen_settings_accent_color">"თემის ფერი"</string>
+  <string name="screen_settings_accent_color_description">"ინტერფეისისა და გამშვების ხატულას აქცენტის ფერი"</string>
+  <string name="screen_settings_accent_color_standard">"სტანდარტული"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"წითელი"</string>
+  <string name="screen_settings_accent_color_pink">"ვარდისფერი"</string>
+  <string name="screen_settings_accent_color_orange">"ნარინჯისფერი"</string>
+  <string name="screen_settings_accent_color_yellow">"ყვითელი"</string>
+  <string name="screen_settings_accent_color_green">"მწვანე"</string>
+  <string name="screen_settings_accent_color_blue">"ლურჯი"</string>
+  <string name="screen_settings_accent_color_purple">"იისფერი"</string>
+  <string name="screen_settings_accent_color_lilac">"ღია იისფერი"</string>
+  <string name="screen_settings_accent_color_restart_title">"ხატულას განახლებისთვის გადატვირთეთ"</string>
+  <string name="screen_settings_accent_color_restart_content">"ახალი ფერი ინტერფეისზე უკვე გამოიყენება. გამშვების ხატულას განახლებისთვის გადატვირთეთ აპლიკაცია."</string>
+  <string name="screen_settings_accent_color_restart_action">"გადატვირთვა"</string>
 </resources>

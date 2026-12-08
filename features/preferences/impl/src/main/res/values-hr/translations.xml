@@ -124,4 +124,19 @@ Ako nastavite, neke od vaših postavki mogu se promijeniti."</string>
   <string name="troubleshoot_notifications_entry_point_push_history_title">"Povijest push obavijesti"</string>
   <string name="troubleshoot_notifications_entry_point_section">"Rješavanje problema"</string>
   <string name="troubleshoot_notifications_entry_point_title">"Rješavanje problema s obavijestima"</string>
+  <string name="screen_settings_accent_color">"Boja teme"</string>
+  <string name="screen_settings_accent_color_description">"Boja isticanja sučelja i ikone u pokretaču"</string>
+  <string name="screen_settings_accent_color_standard">"Standardna"</string>
+  <string name="screen_settings_accent_color_monet">"Monet"</string>
+  <string name="screen_settings_accent_color_red">"Crvena"</string>
+  <string name="screen_settings_accent_color_pink">"Roza"</string>
+  <string name="screen_settings_accent_color_orange">"Narančasta"</string>
+  <string name="screen_settings_accent_color_yellow">"Žuta"</string>
+  <string name="screen_settings_accent_color_green">"Zelena"</string>
+  <string name="screen_settings_accent_color_blue">"Plava"</string>
+  <string name="screen_settings_accent_color_purple">"Ljubičasta"</string>
+  <string name="screen_settings_accent_color_lilac">"Ljiljasta"</string>
+  <string name="screen_settings_accent_color_restart_title">"Ponovno pokrenite za ažuriranje ikone"</string>
+  <string name="screen_settings_accent_color_restart_content">"Nova boja već je primijenjena u sučelju. Ponovno pokrenite aplikaciju da biste ažurirali ikonu u pokretaču."</string>
+  <string name="screen_settings_accent_color_restart_action">"Ponovno pokreni"</string>
 </resources>
